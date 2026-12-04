@@ -22,6 +22,16 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 
 ## 界面预览
 
+### Antigravity Web Studio — 透明玻璃主界面、主题调色板与实时议会室
+
+| 主工作台（动漫人物头像 · 透明玻璃卡片 · 趴框桌宠 · 代码/公式） | 主题调色板（15 套开源护眼主题 · 日夜自动双绑定） |
+| :---: | :---: |
+| ![Studio Main Workspace](docs/assets/screenshots/studio-main-workspace.png) | ![Theme Palette](docs/assets/screenshots/studio-theme-palette.png) |
+
+| 深度 UI 装扮（OKLCH · 头像大小 · 壁纸透明度/模糊 · 5 款桌宠） | 多模型实时讨论室（AG-UI 流式直播 · 交叉评审 · 中途插话） |
+| :---: | :---: |
+| ![Theme Customization](docs/assets/screenshots/studio-theme-customization.png) | ![Live Council Room](docs/assets/screenshots/studio-council-room.png) |
+
 ### 小果 TPS 性能遥测看板（`apps/xiaoguo-panel`，脱敏演示数据）
 
 | 总览仪表舱（深色 · TPS / TTFT / 实时状态） | 多模型对比（实测矩阵与会话聚合分栏） |
@@ -37,6 +47,16 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 | 暗夜黑猫 | 银发少女 | 围巾柴犬 | 粉发猫娘 | 像素三花猫 |
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="apps/antigravity-web/static/mascots/black-cat.png" width="96" alt="Black Cat" /> | <img src="apps/antigravity-web/static/mascots/silver-girl.png" width="96" alt="Silver Girl" /> | <img src="apps/antigravity-web/static/mascots/shiba.png" width="96" alt="Shiba" /> | <img src="apps/antigravity-web/static/mascots/catgirl.png" width="96" alt="Catgirl" /> | <img src="apps/antigravity-web/static/mascots/pixel-cat.png" width="96" alt="Pixel Cat" /> |
+
+---
+
+## 为什么选择 Antigravity Studio？（三大核心优势）
+
+| 核心维度 | 我们的独特优势 | 对比普通自托管聊天前端 |
+| :--- | :--- | :--- |
+| **🎨 极致美观与自由 UI 定制** | 内置 15 套开源主题、OKLCH 强调色、Material You 传图取色；支持**自定义动漫/照片人物头像与大小滑块（20–64px）**、**原画无损壁纸（0–100% 通透度 + 0–24px 玻璃模糊自由调节）**、**聊天气泡与底部输入框独立配色**，以及 **5 款透明趴框桌宠**（趴框探头 / 圆形徽章双样式）。 | 大多数开源前端只有死板的黑白切换，既不能调透明度与输入框配色，也不支持动漫头像尺寸与桌宠装扮。 |
+| **⚖️ 多模型实时议会室（Council Room）** | 2–5 家异构模型并发**独立初见 → 匿名交叉挑刺 → 主席汇总裁决**，消除单模型幻觉与盲区；AG-UI 逐字流式直播零闪烁，支持**讨论中途随时插话**（平滑排入下一轮或一键打断转向），每张卡片实时显示耗时与 Token。 | 单模型容易一本正经胡说八道；传统多 Agent 方案则是黑盒干等半天吐一大坨 JSON，无法围观也无法中途纠偏。 |
+| **⚡ 小果 TPS 性能与掉缓存看板** | 零运行时依赖（仅需 Node 22.5+ 离线直跑），精准追踪 **Decode / E2E TPS**、**首字延迟 TTFT**、**Prompt Cache 掉缓存归因**、**10 通道上下文拆解**与多代理链路，严格区分逐次实测与会话聚合口径，支持零 iframe Shadow DOM 嵌入主界面。 | 普通用量统计只给一个模糊的总 Token 数，根本看不出为什么突然变慢、为什么掉缓存、哪家模型长上下文更稳。 |
 
 ---
 

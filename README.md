@@ -22,6 +22,16 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 
 ## Visual Preview
 
+### Antigravity Web Studio — Glass UI, Theme Studio & Live Council Room
+
+| Main Workspace (Anime Avatar · Glass Cards · Dock Mascot · KaTeX) | Theme Palette (15 Open-Source Themes · Auto Day/Night) |
+| :---: | :---: |
+| ![Studio Main Workspace](docs/assets/screenshots/studio-main-workspace.png) | ![Theme Palette](docs/assets/screenshots/studio-theme-palette.png) |
+
+| Deep UI Customization (OKLCH · Avatar Size · Opacity/Blur · 5 Mascots) | Live Multi-Model Council Room (AG-UI Streaming · Interjection) |
+| :---: | :---: |
+| ![Theme Customization](docs/assets/screenshots/studio-theme-customization.png) | ![Live Council Room](docs/assets/screenshots/studio-council-room.png) |
+
 ### Telemetry & Diagnostics Dashboard (`apps/xiaoguo-panel`, synthetic demo data)
 
 | Overview Cockpit (Dark · TPS / TTFT / Live State) | Multi-Model Comparison (Measured vs Aggregated) |
@@ -37,6 +47,16 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 | Black Cat | Silver Girl | Shiba | Catgirl | Pixel Cat |
 | :---: | :---: | :---: | :---: | :---: |
 | <img src="apps/antigravity-web/static/mascots/black-cat.png" width="96" alt="Black Cat" /> | <img src="apps/antigravity-web/static/mascots/silver-girl.png" width="96" alt="Silver Girl" /> | <img src="apps/antigravity-web/static/mascots/shiba.png" width="96" alt="Shiba" /> | <img src="apps/antigravity-web/static/mascots/catgirl.png" width="96" alt="Catgirl" /> | <img src="apps/antigravity-web/static/mascots/pixel-cat.png" width="96" alt="Pixel Cat" /> |
+
+---
+
+## Why Antigravity Studio? (3 Core Advantages)
+
+| Pillar | What Makes It Stand Out | Compared to Typical Chat UIs |
+| :--- | :--- | :--- |
+| **🎨 Deep Visual & UI Customization** | 15 curated themes, OKLCH hue slider, Material You palette extraction, **custom anime/photo avatars with live size slider (20–64px)**, **lossless wallpapers with 0–100% opacity & 0–24px glass blur**, independent **bubble & composer colors**, and **5 built-in transparent dock mascots** (peek or circular badge). | Most self-hosted chat UIs only offer basic dark/light toggles with rigid bubbles and zero character/mascot personalization. |
+| **⚖️ Live Multi-Model Council Room** | Run 2–5 heterogeneous models (e.g., DeepSeek + Claude + GPT) across **Round 1 independent drafts → Round 2 anonymized cross-review → Chair verdict**, streamed token-by-token via AG-UI SSE with **mid-discussion human interjection** (Queue or Interrupt & Steer) and live latency/token meters. | Single-model prompting suffers from blind spots; traditional multi-agent tools block silently until returning a raw JSON dump. |
+| **⚡ Xiaoguo TPS & Cache Telemetry** | Zero-runtime-dependency Node 22.5+ diagnostics panel with **Decode vs. E2E TPS**, **TTFT**, **Prompt Cache miss root-cause attribution**, **10-channel context breakdown**, measured-vs-aggregated model separation, and zero-iframe Shadow DOM embedding. | Ordinary token counters only show raw totals — they never explain *why* your cache dropped or *which* model is actually faster under long context. |
 
 ---
 
