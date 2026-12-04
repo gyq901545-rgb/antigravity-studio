@@ -294,7 +294,7 @@
     });
   }
 
-  // node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
+  // ../../../antigravity-web/node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
   var min = Math.min;
   var max = Math.max;
   var round = Math.round;
@@ -422,7 +422,7 @@
     };
   }
 
-  // node_modules/@floating-ui/core/dist/floating-ui.core.mjs
+  // ../../../antigravity-web/node_modules/@floating-ui/core/dist/floating-ui.core.mjs
   function computeCoordsFromPlacement(_ref, placement, rtl) {
     let {
       reference,
@@ -933,7 +933,7 @@
     };
   };
 
-  // node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs
+  // ../../../antigravity-web/node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs
   function hasWindow() {
     return typeof window !== "undefined";
   }
@@ -1089,7 +1089,7 @@
     return win.parent && Object.getPrototypeOf(win.parent) ? win.frameElement : null;
   }
 
-  // node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
+  // ../../../antigravity-web/node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
   function getCssDimensions(element) {
     const css = getComputedStyle2(element);
     let width = parseFloat(css.width) || 0;
@@ -1883,7 +1883,7 @@
     return { open, close, toggle, update, isOpen: () => openState, destroy };
   }
 
-  // node_modules/lucide/dist/esm/icons/activity.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/activity.mjs
   var Activity = [
     [
       "path",
@@ -1893,13 +1893,13 @@
     ]
   ];
 
-  // node_modules/lucide/dist/esm/icons/arrow-down.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/arrow-down.mjs
   var ArrowDown = [
     ["path", { d: "M12 5v14" }],
     ["path", { d: "m19 12-7 7-7-7" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/arrow-left-right.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/arrow-left-right.mjs
   var ArrowLeftRight = [
     ["path", { d: "M8 3 4 7l4 4" }],
     ["path", { d: "M4 7h16" }],
@@ -1907,7 +1907,7 @@
     ["path", { d: "M20 17H4" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/bot.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/bot.mjs
   var Bot = [
     ["path", { d: "M12 8V4H8" }],
     ["rect", { width: "16", height: "12", x: "4", y: "8", rx: "2" }],
@@ -1917,7 +1917,7 @@
     ["path", { d: "M9 13v2" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/brain.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/brain.mjs
   var Brain = [
     ["path", { d: "M12 18V5" }],
     ["path", { d: "M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" }],
@@ -1929,7 +1929,7 @@
     ["path", { d: "M6.004 5.125a4 4 0 0 0-2.526 5.77" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/chart-column.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/chart-column.mjs
   var ChartColumn = [
     ["path", { d: "M3 3v16a2 2 0 0 0 2 2h16" }],
     ["path", { d: "M18 17V9" }],
@@ -1937,48 +1937,48 @@
     ["path", { d: "M8 17v-3" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/check.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/check.mjs
   var Check = [["path", { d: "M20 6 9 17l-5-5" }]];
 
-  // node_modules/lucide/dist/esm/icons/chevron-down.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/chevron-down.mjs
   var ChevronDown = [["path", { d: "m6 9 6 6 6-6" }]];
 
-  // node_modules/lucide/dist/esm/icons/chevron-right.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/chevron-right.mjs
   var ChevronRight = [["path", { d: "m9 18 6-6-6-6" }]];
 
-  // node_modules/lucide/dist/esm/icons/circle-check.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/circle-check.mjs
   var CircleCheck = [
     ["circle", { cx: "12", cy: "12", r: "10" }],
     ["path", { d: "m16 9-5.5 5.5L8 12" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/circle-exclamation-point.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/circle-exclamation-point.mjs
   var CircleExclamationPoint = [
     ["circle", { cx: "12", cy: "12", r: "10" }],
     ["line", { x1: "12", x2: "12", y1: "8", y2: "12" }],
     ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/clock.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/clock.mjs
   var Clock = [
     ["circle", { cx: "12", cy: "12", r: "10" }],
     ["path", { d: "M12 6v6l4 2" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/code-xml.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/code-xml.mjs
   var CodeXml = [
     ["path", { d: "m18 16 4-4-4-4" }],
     ["path", { d: "m6 8-4 4 4 4" }],
     ["path", { d: "m14.5 4-5 16" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/copy.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/copy.mjs
   var Copy = [
     ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2" }],
     ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/cpu.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/cpu.mjs
   var Cpu = [
     ["path", { d: "M12 20v2" }],
     ["path", { d: "M12 2v2" }],
@@ -1996,28 +1996,28 @@
     ["rect", { x: "8", y: "8", width: "8", height: "8", rx: "1" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/download.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/download.mjs
   var Download = [
     ["path", { d: "M12 15V3" }],
     ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }],
     ["path", { d: "m7 10 5 5 5-5" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/ellipsis.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/ellipsis.mjs
   var Ellipsis = [
     ["circle", { cx: "12", cy: "12", r: "1" }],
     ["circle", { cx: "19", cy: "12", r: "1" }],
     ["circle", { cx: "5", cy: "12", r: "1" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/external-link.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/external-link.mjs
   var ExternalLink = [
     ["path", { d: "M15 3h6v6" }],
     ["path", { d: "M10 14 21 3" }],
     ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/file-code.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/file-code.mjs
   var FileCode = [
     [
       "path",
@@ -2030,7 +2030,7 @@
     ["path", { d: "m14 12.5 2 2.5-2 2.5" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/file-diff.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/file-diff.mjs
   var FileDiff = [
     [
       "path",
@@ -2043,7 +2043,7 @@
     ["path", { d: "M9 17h6" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/folder-open.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/folder-open.mjs
   var FolderOpen = [
     [
       "path",
@@ -2053,7 +2053,7 @@
     ]
   ];
 
-  // node_modules/lucide/dist/esm/icons/folder.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/folder.mjs
   var Folder = [
     [
       "path",
@@ -2063,28 +2063,28 @@
     ]
   ];
 
-  // node_modules/lucide/dist/esm/icons/git-branch.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/git-branch.mjs
   var GitBranch = [
     ["path", { d: "M15 6a9 9 0 0 0-9 9V3" }],
     ["circle", { cx: "18", cy: "6", r: "3" }],
     ["circle", { cx: "6", cy: "18", r: "3" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/globe.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/globe.mjs
   var Globe = [
     ["circle", { cx: "12", cy: "12", r: "10" }],
     ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" }],
     ["path", { d: "M2 12h20" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/image.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/image.mjs
   var Image2 = [
     ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2" }],
     ["circle", { cx: "9", cy: "9", r: "2" }],
     ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/layers.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/layers.mjs
   var Layers = [
     [
       "path",
@@ -2096,16 +2096,16 @@
     ["path", { d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/loader-circle.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/loader-circle.mjs
   var LoaderCircle = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56" }]];
 
-  // node_modules/lucide/dist/esm/icons/lock.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/lock.mjs
   var Lock = [
     ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2" }],
     ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/maximize-2.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/maximize-2.mjs
   var Maximize2 = [
     ["path", { d: "M15 3h6v6" }],
     ["path", { d: "m21 3-7 7" }],
@@ -2113,14 +2113,14 @@
     ["path", { d: "M9 21H3v-6" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/menu.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/menu.mjs
   var Menu = [
     ["path", { d: "M4 5h16" }],
     ["path", { d: "M4 12h16" }],
     ["path", { d: "M4 19h16" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/minimize-2.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/minimize-2.mjs
   var Minimize2 = [
     ["path", { d: "m14 10 7-7" }],
     ["path", { d: "M20 10h-6V4" }],
@@ -2128,14 +2128,14 @@
     ["path", { d: "M4 14h6v6" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/monitor.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/monitor.mjs
   var Monitor = [
     ["rect", { width: "20", height: "14", x: "2", y: "3", rx: "2" }],
     ["line", { x1: "8", x2: "16", y1: "21", y2: "21" }],
     ["line", { x1: "12", x2: "12", y1: "17", y2: "21" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/moon.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/moon.mjs
   var Moon = [
     [
       "path",
@@ -2145,7 +2145,7 @@
     ]
   ];
 
-  // node_modules/lucide/dist/esm/icons/palette.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/palette.mjs
   var Palette = [
     [
       "path",
@@ -2159,20 +2159,20 @@
     ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/panel-right-open.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/panel-right-open.mjs
   var PanelRightOpen = [
     ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }],
     ["path", { d: "M15 3v18" }],
     ["path", { d: "m10 15-3-3 3-3" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/panel-right.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/panel-right.mjs
   var PanelRight = [
     ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }],
     ["path", { d: "M15 3v18" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/pen-line.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/pen-line.mjs
   var PenLine = [
     ["path", { d: "M13 21h8" }],
     [
@@ -2183,7 +2183,7 @@
     ]
   ];
 
-  // node_modules/lucide/dist/esm/icons/pin.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/pin.mjs
   var Pin = [
     ["path", { d: "M12 17v5" }],
     [
@@ -2194,13 +2194,13 @@
     ]
   ];
 
-  // node_modules/lucide/dist/esm/icons/plus.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/plus.mjs
   var Plus = [
     ["path", { d: "M5 12h14" }],
     ["path", { d: "M12 5v14" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/refresh-cw.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/refresh-cw.mjs
   var RefreshCw = [
     ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" }],
     ["path", { d: "M21 3v5h-5" }],
@@ -2208,13 +2208,13 @@
     ["path", { d: "M8 16H3v5" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/rotate-ccw.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/rotate-ccw.mjs
   var RotateCcw = [
     ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" }],
     ["path", { d: "M3 3v5h5" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/scale.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/scale.mjs
   var Scale = [
     ["path", { d: "M12 3v18" }],
     ["path", { d: "m19 8 3 8a5 5 0 0 1-6 0zV7" }],
@@ -2223,13 +2223,13 @@
     ["path", { d: "M7 21h10" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/search.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/search.mjs
   var Search = [
     ["path", { d: "m21 21-4.34-4.34" }],
     ["circle", { cx: "11", cy: "11", r: "8" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/send.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/send.mjs
   var Send = [
     [
       "path",
@@ -2240,7 +2240,7 @@
     ["path", { d: "M20.7 3.3 9.34 14.66" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/shield.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/shield.mjs
   var Shield = [
     [
       "path",
@@ -2250,7 +2250,7 @@
     ]
   ];
 
-  // node_modules/lucide/dist/esm/icons/sliders-horizontal.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/sliders-horizontal.mjs
   var SlidersHorizontal = [
     ["path", { d: "M10 5H3" }],
     ["path", { d: "M12 19H3" }],
@@ -2263,7 +2263,7 @@
     ["path", { d: "M8 12H3" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/sparkles.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/sparkles.mjs
   var Sparkles = [
     [
       "path",
@@ -2276,10 +2276,10 @@
     ["circle", { cx: "4", cy: "20", r: "2" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/square.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/square.mjs
   var Square = [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }]];
 
-  // node_modules/lucide/dist/esm/icons/sun.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/sun.mjs
   var Sun = [
     ["circle", { cx: "12", cy: "12", r: "4" }],
     ["path", { d: "M12 2v2" }],
@@ -2292,7 +2292,7 @@
     ["path", { d: "m19.07 4.93-1.41 1.41" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/tag.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/tag.mjs
   var Tag = [
     [
       "path",
@@ -2303,13 +2303,13 @@
     ["circle", { cx: "7.5", cy: "7.5", r: ".5", fill: "currentColor" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/terminal.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/terminal.mjs
   var Terminal = [
     ["path", { d: "M12 19h8" }],
     ["path", { d: "m4 17 6-6-6-6" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/trash.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/trash.mjs
   var Trash = [
     ["path", { d: "M10 11v6" }],
     ["path", { d: "M14 11v6" }],
@@ -2318,14 +2318,14 @@
     ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/upload.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/upload.mjs
   var Upload = [
     ["path", { d: "M12 3v12" }],
     ["path", { d: "m17 8-5-5-5 5" }],
     ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/wrench.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/wrench.mjs
   var Wrench = [
     [
       "path",
@@ -2335,13 +2335,13 @@
     ]
   ];
 
-  // node_modules/lucide/dist/esm/icons/x.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/x.mjs
   var X = [
     ["path", { d: "M18 6 6 18" }],
     ["path", { d: "m6 6 12 12" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/zap.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/zap.mjs
   var Zap = [
     [
       "path",
@@ -2351,7 +2351,7 @@
     ]
   ];
 
-  // node_modules/lucide/dist/esm/icons/zoom-in.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/zoom-in.mjs
   var ZoomIn = [
     ["circle", { cx: "11", cy: "11", r: "8" }],
     ["line", { x1: "21", x2: "16.65", y1: "21", y2: "16.65" }],
@@ -2359,7 +2359,7 @@
     ["line", { x1: "8", x2: "14", y1: "11", y2: "11" }]
   ];
 
-  // node_modules/lucide/dist/esm/icons/zoom-out.mjs
+  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/zoom-out.mjs
   var ZoomOut = [
     ["circle", { cx: "11", cy: "11", r: "8" }],
     ["line", { x1: "21", x2: "16.65", y1: "21", y2: "16.65" }],
@@ -2472,6 +2472,128 @@
     }
     const sIc = document.querySelector("#searchBox .ic");
     if (sIc) sIc.innerHTML = iconSvg("search", { size: 14 });
+  }
+
+  // frontend/src/core/i18n.js
+  var LANG_KEY = "agy_ui_lang";
+  var ELEMENT_MAP = [
+    ["rtPillTxt", { zh: "就绪", en: "Ready", onlyIfIn: ["就绪", "Ready"] }],
+    ["compactBtn", { zh: "📦 高保真压缩", en: "📦 Compact" }],
+    ["verifyModelBtn", { zh: "🧬 验真", en: "🧬 Verify" }],
+    ["modeSwitch", { zh: "🛠️ Agent 工具 ▾", en: "🛠️ Agent Tools ▾", onlyIfIn: ["🛠️ Agent 工具 ▾", "🛠️ Agent Tools ▾"] }],
+    ["cacheHintNew", { zh: "带摘要开新会话", en: "New Chat w/ Summary" }],
+    ["cacheHintIgnore", { zh: "忽略", en: "Dismiss" }],
+    ["modePickerTitle", { zh: "选择对话模式", en: "Select Chat Mode" }],
+    ["modePickerNote", {
+      zh: "选择后需点“确认切换”才生效。不更换模型或思考档位，不打断正在运行的任务。",
+      en: 'Click "Confirm" to apply. Keeps current model/effort and never interrupts active tasks.'
+    }],
+    ["newBtn", { zh: "+ 新建会话", en: "+ New Chat", onlyIfIn: ["+ 新建会话", "+ New Chat", "新建会话", "New Chat"] }],
+    ["send", { zh: "发送", en: "Send", onlyIfIn: ["发送", "Send"] }]
+  ];
+  var TITLE_MAP = [
+    ["wideToggleBtn", { zh: "聚焦阅读 (720px) / 开发宽屏切换", en: "Toggle Focus (720px) / Wide Mode" }],
+    ["paletteTopBtn", { zh: "打开主题调色板与装扮工作室", en: "Open Theme Studio & Mascots" }],
+    ["councilTopBtn", { zh: "多模型实时讨论室（议会）", en: "Live Multi-Model Council Room" }],
+    ["wbTopBtn", { zh: "子智能体 / 技能 / 产物 / Diff", en: "Subagents / Skills / Artifacts / Diff" }],
+    ["tpsTopBtn", { zh: "打开小果 TPS 看板", en: "Open Xiaoguo TPS Telemetry Panel" }],
+    ["modelPickerBtn", { zh: "选择模型", en: "Select Model" }],
+    ["rtPillBtn", { zh: "本机 Agent / 子智能体 / Colab GPU 状态", en: "Local Agent / Subagent / Colab GPU Status" }],
+    ["toBot", { zh: "回到底部", en: "Scroll to Bottom" }]
+  ];
+  var PLACEHOLDER_MAP = [
+    ["inp", {
+      zh: "输入消息… (Enter 发送，Shift+Enter 换行，支持粘贴图片/文件)",
+      en: "Message… (Enter to send, Shift+Enter for newline, paste images/files)"
+    }]
+  ];
+  function getUiLang() {
+    try {
+      const saved = localStorage.getItem(LANG_KEY);
+      if (saved === "en" || saved === "zh") return saved;
+    } catch (_e) {
+    }
+    return "zh";
+  }
+  function applyUiLang(nextLang) {
+    const lang = nextLang === "en" || nextLang === "zh" ? nextLang : getUiLang();
+    try {
+      localStorage.setItem(LANG_KEY, lang);
+    } catch (_e) {
+    }
+    document.documentElement.dataset.lang = lang;
+    const langBtn = document.getElementById("langTopBtn");
+    if (langBtn) {
+      langBtn.textContent = lang === "en" ? "中" : "EN";
+      langBtn.title = lang === "en" ? "切换为简体中文界面" : "Switch UI to English";
+      langBtn.setAttribute("aria-pressed", String(lang === "en"));
+    }
+    for (const [id, spec] of ELEMENT_MAP) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      const cur = (el.textContent || "").trim();
+      if (spec.onlyIfIn && !spec.onlyIfIn.includes(cur)) continue;
+      el.textContent = spec[lang];
+    }
+    for (const [id, spec] of TITLE_MAP) {
+      const el = document.getElementById(id);
+      if (el) el.title = spec[lang];
+    }
+    for (const [id, spec] of PLACEHOLDER_MAP) {
+      const el = document.getElementById(id);
+      if (el && "placeholder" in el) {
+        if (lang === "en") {
+          if (!el.dataset.zhPlaceholder) el.dataset.zhPlaceholder = el.placeholder || spec.zh;
+          el.placeholder = spec.en;
+        } else {
+          el.placeholder = el.dataset.zhPlaceholder || spec.zh;
+        }
+      }
+    }
+    const lbl = document.getElementById("modelPickerLbl");
+    if (lbl) {
+      const cur = (lbl.textContent || "").trim();
+      if (lang === "en" && cur === "选择模型…") lbl.textContent = "Select model…";
+      if (lang === "zh" && cur === "Select model…") lbl.textContent = "选择模型…";
+    }
+    const banner = document.getElementById("standaloneRelayCard");
+    if (banner) {
+      renderStandaloneBannerBody(banner);
+    }
+    return lang;
+  }
+  function initUiLangToggle() {
+    const btn = document.getElementById("langTopBtn");
+    if (btn && !btn.dataset.langBound) {
+      btn.dataset.langBound = "1";
+      btn.addEventListener("click", () => {
+        applyUiLang(getUiLang() === "en" ? "zh" : "en");
+      });
+    }
+    applyUiLang(getUiLang());
+  }
+  function renderStandaloneBannerBody(card) {
+    const isEn = getUiLang() === "en";
+    card.innerHTML = '<div style="font-weight:700;margin-bottom:6px;color:var(--acc,#2dd4bf)">' + (isEn ? "Standalone Relay Mode Active" : "当前运行于独立中转站模式（无需 Antigravity CLI）") + '</div><div style="font-size:12.5px;color:var(--dim,#94a3b8);line-height:1.6">' + (isEn ? "No local Antigravity CLI detected. Click <b>Providers</b> in the sidebar to add any OpenAI, Anthropic, DeepSeek, or bf16.ai API key and start chatting or launch the live Multi-Model Council Room." : "未检测到本机 Antigravity CLI，已自动隐藏专属槽位栏。点击左侧「中转模型 / 供应商」填入任意 OpenAI、Anthropic、DeepSeek 或 bf16.ai API Key，即可直接开聊或发起多模型实时议会。") + "</div>";
+  }
+  function applyStandaloneRelayMode(standalone, hasProviders) {
+    const isStandalone = Boolean(standalone);
+    document.documentElement.classList.toggle("standalone-relay", isStandalone);
+    const slotWrap = document.getElementById("slotPillWrap");
+    if (slotWrap) {
+      slotWrap.style.display = isStandalone ? "none" : "";
+    }
+    if (isStandalone && !hasProviders) {
+      const logEl = document.getElementById("log");
+      if (logEl && !document.getElementById("standaloneRelayCard")) {
+        const card = document.createElement("div");
+        card.id = "standaloneRelayCard";
+        card.className = "tip";
+        card.style.cssText = "margin:16px auto;max-width:640px;padding:16px 18px;border-radius:14px;border:1px solid color-mix(in oklch,var(--acc,#2dd4bf) 35%,transparent);background:color-mix(in oklch,var(--bg,#0b1116) 72%,transparent);text-align:left;";
+        renderStandaloneBannerBody(card);
+        logEl.prepend(card);
+      }
+    }
   }
 
   // frontend/src/core/store.js
@@ -13994,6 +14116,7 @@
     initSettings();
     mountStudioUI();
     applyChromeIcons();
+    initUiLangToggle();
     registerServiceWorker();
     window.__AGY_TEST_HOOKS__ = Object.freeze({
       version: "5b-studio-ui",
@@ -14144,6 +14267,9 @@
         renderSlotCapsule();
         startStatusBarPollers();
         if (c.bootId) store._serverBootId = c.bootId;
+        store._cliAvailable = c.cliAvailable !== false;
+        store._standaloneRelay = Boolean(c.standaloneRelay);
+        applyStandaloneRelayMode(store._standaloneRelay, Array.isArray(RELAY.list) && RELAY.list.length > 0);
         store._acpLoggedOut = Boolean(c.loggedOut);
         fillModels(c.models, { forceClear: store._acpLoggedOut });
         renderModeBadge();

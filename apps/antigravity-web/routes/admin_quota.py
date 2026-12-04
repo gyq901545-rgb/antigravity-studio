@@ -5,12 +5,32 @@ Strictly zero import-time side effects. Never imports ``server``.
 import os
 import py_compile
 import re
+import shutil
 import subprocess
 import threading
 import time
 from urllib.parse import parse_qs, urlparse
 
 from routes import UNHANDLED
+
+
+def detect_standalone_relay(ctx=None):
+    """Detect whether Antigravity CLI is unavailable or explicitly disabled for standalone relay mode."""
+    forced = (os.environ.get("AGY_STANDALONE_RELAY") or "").strip().lower()
+    if forced in ("1", "true", "yes", "on"):
+        return False, True
+    if forced in ("0", "false", "no", "off"):
+        return True, False
+    agy_bin = ""
+    if ctx is not None:
+        try:
+            agy_bin = str(ctx.get("AGY") or getattr(ctx, "AGY", "") or "").strip()
+        except Exception:
+            agy_bin = ""
+    if not agy_bin:
+        agy_bin = (os.environ.get("AGY_BIN") or shutil.which("agy") or "").strip()
+    cli_ok = bool(agy_bin and os.path.isfile(agy_bin) and os.access(agy_bin, os.X_OK))
+    return cli_ok, (not cli_ok)
 
 
 def handle_get(h, ctx, p):
@@ -22,8 +42,11 @@ def handle_get(h, ctx, p):
         _s = ctx.get_active_agy_slot()
         _r = ctx.AGY_REGIONS.get(_s.get("region") or "direct", ctx.AGY_REGIONS["direct"])
         _si = ctx.get_agy_slots_public()
+        _cli_ok, _standalone = detect_standalone_relay(ctx)
         return h._json(200, {
             "bootId": ctx._BOOT_ID,
+            "cliAvailable": _cli_ok,
+            "standaloneRelay": _standalone,
             "loggedOut": bool(acp.logged_out),
             "models": acp.models,
             "config": acp.current_config(),
@@ -250,10 +273,13 @@ def handle_get(h, ctx, p):
                     "note": "读取本机 Colab 会话状态失败，未向云端校准。",
                 },
             }
+        _cli_ok, _standalone = detect_standalone_relay(ctx)
         return h._json(200, {
             "runtime": ctx.load_runtime(),
             "workdir": ctx.WORKDIR,
             "colab": colab_snap,
+            "cliAvailable": _cli_ok,
+            "standaloneRelay": _standalone,
         })
 
     if p == "/api/config":

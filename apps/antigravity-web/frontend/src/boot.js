@@ -8,6 +8,7 @@ import { qs, hdrs, showTokenGate } from './core/api-auth.js';
 import { log, dot, sendBtn, toast, initDomEvents } from './core/dom-events.js';
 import { positionFloating } from './core/floating.js';
 import { applyChromeIcons, iconSvg } from './core/icons.js';
+import { initUiLangToggle, applyUiLang, getUiLang, applyStandaloneRelayMode } from './core/i18n.js';
 import { CFG, RELAY, store } from './core/store.js';
 import {
   applyCfg, renderAcctCard, getThemes, getAccents, initThemeStudio,
@@ -80,6 +81,7 @@ export function initControllers() {
   initSettings();
   mountStudioUI();
   applyChromeIcons();
+  initUiLangToggle();
   registerServiceWorker();
 
   // Structured non-sensitive test inspection hooks (auth secret is strictly private to api-auth.js)
@@ -221,6 +223,9 @@ async function boot() {
     renderSlotCapsule();
     startStatusBarPollers();
     if (c.bootId) store._serverBootId = c.bootId;
+    store._cliAvailable = c.cliAvailable !== false;
+    store._standaloneRelay = Boolean(c.standaloneRelay);
+    applyStandaloneRelayMode(store._standaloneRelay, Array.isArray(RELAY.list) && RELAY.list.length > 0);
     store._acpLoggedOut = Boolean(c.loggedOut);
     fillModels(c.models, {forceClear: store._acpLoggedOut});
     renderModeBadge();
