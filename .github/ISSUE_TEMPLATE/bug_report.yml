@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report a reproducible bug in Antigravity Web Studio, Xiaoguo TPS Panel, or MCP plugins
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - apps/antigravity-web (Backend / Relay)
+        - apps/antigravity-web (Frontend / Council / Themes)
+        - apps/xiaoguo-panel (TPS Telemetry)
+        - plugins/relay-agents or plugins/ag-toolkit
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      placeholder: Describe the bug clearly...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      placeholder: 1. Start with ...\n2. Click ...\n3. Observe ...
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: OS, Python version, Node version, Browser / Tablet

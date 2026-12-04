@@ -4,7 +4,7 @@
 
 **Self-Hosted AI Collaboration Studio · Multi-Model Relay Gateway · Live AG-UI Council Room · Xiaoguo TPS Telemetry Panel**
 
-**English** | **[简体中文](./README_ZH.md)** | **[Documentation Site](https://gyq901545-rgb.github.io/antigravity-studio/)**
+**English** | **[简体中文](./README_ZH.md)** | **[Documentation Site](https://gyq901545-rgb.github.io/antigravity-studio/)** | **[🚀 Try Live Interactive Demo](https://gyq901545-rgb.github.io/antigravity-studio/demo/)**
 
 [![CI](https://github.com/gyq901545-rgb/antigravity-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/gyq901545-rgb/antigravity-studio/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
@@ -84,6 +84,19 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 ### 3. Bundled MCP Plugins (`plugins/`)
 - **`plugins/relay-agents`**: Cross-model chat, live multi-model council (synced directly to the Web Council Room), and read-only worker delegation.
 - **`plugins/ag-toolkit`**: Multi-engine web search, URL/document fetcher, SQLite session history search, video transcripts, and zero-overhead AST/JS checks.
+
+---
+
+## Documentation Map
+
+| Guide | What You'll Find |
+| :--- | :--- |
+| [System Architecture (`docs/architecture.md`)](./docs/architecture.md) | Mermaid topology diagram, strict layering rules, graceful reload & keepalive |
+| [Relay Gateway & Standalone Mode (`docs/relay-gateway.md`)](./docs/relay-gateway.md) | 14-module OpenAI/Anthropic/XML relay, zero-CLI auto-detection & region proxy locks |
+| [Xiaoguo TPS Panel (`docs/xiaoguo-panel.md`)](./docs/xiaoguo-panel.md) | Decode/E2E TPS, TTFT, Prompt Cache miss attribution, 10-channel context & Shadow DOM |
+| [Bundled MCP Plugins (`docs/mcp-plugins.md`)](./docs/mcp-plugins.md) | `relay-agents` & `ag-toolkit` tools + copy-paste MCP client config |
+| [Configuration & Security (`docs/configuration.md`)](./docs/configuration.md) | Full `.env` table + Cloudflare Access fail-closed JWT setup |
+| [Interactive Live Demo](https://gyq901545-rgb.github.io/antigravity-studio/demo/) | Try Theme Customizer, Mascots, Council Simulator & Telemetry right in your browser |
 
 ---
 

@@ -4,7 +4,7 @@
 
 **全能本地自托管 AI 协作工作台 · 多模型中转网关 · 实时 AG-UI 议会室 · 小果 TPS 性能遥测看板**
 
-**[English](./README.md)** | **简体中文** | **[项目官网与文档站](https://gyq901545-rgb.github.io/antigravity-studio/)**
+**[English](./README.md)** | **简体中文** | **[项目官网与文档站](https://gyq901545-rgb.github.io/antigravity-studio/)** | **[🚀 在线互动 Demo](https://gyq901545-rgb.github.io/antigravity-studio/demo/)**
 
 [![CI](https://github.com/gyq901545-rgb/antigravity-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/gyq901545-rgb/antigravity-studio/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
@@ -84,6 +84,19 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 ### 3. 配套 MCP 插件 (`plugins/`)
 - **`plugins/relay-agents`**：跨模型单聊、多模型议会（与 Web 讨论室实时打通）、带只读工具的 Worker 派发；
 - **`plugins/ag-toolkit`**：多引擎搜索、网页/文档抓取、跨会话历史检索、视频字幕与 AST 代码门禁。
+
+---
+
+## 文档导航地图
+
+| 专题文档 | 核心内容 |
+| :--- | :--- |
+| [总架构与数据流 (`docs/architecture.md`)](./docs/architecture.md) | Mermaid 全景架构图、单向分层边界、平滑热重载排空与长任务心跳 |
+| [多协议中转与无 CLI 模式 (`docs/relay-gateway.md`)](./docs/relay-gateway.md) | 14 模块 OpenAI/Anthropic/XML 中转、Standalone Relay 自动探测与锁区代理 |
+| [小果 TPS 遥测看板专篇 (`docs/xiaoguo-panel.md`)](./docs/xiaoguo-panel.md) | Decode/E2E TPS、TTFT、掉缓存归因、10 通道上下文拆解与 Shadow DOM 嵌入 |
+| [MCP 插件手册 (`docs/mcp-plugins.md`)](./docs/mcp-plugins.md) | `relay-agents` 与 `ag-toolkit` 工具清单及一键接入配置 |
+| [配置与公网安全指南 (`docs/configuration.md`)](./docs/configuration.md) | 全部环境变量参数表 + Cloudflare Access 源站 JWT 验签指南 |
+| [🚀 零门槛在线互动 Demo](https://gyq901545-rgb.github.io/antigravity-studio/demo/) | 免部署直接在浏览器试玩主题装扮、5 款桌宠、议会室模拟与 TPS 看板 |
 
 ---
 

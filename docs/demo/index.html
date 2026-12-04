@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Studio — Interactive Live Demo (Zero-Deploy)</title>
+  <style>
+    :root {
+      --bg: #0b1116;
+      --panel: #111b24;
+      --card: rgba(16, 28, 36, 0.78);
+      --acc: #2dd4bf;
+      --txt: #e6f1f5;
+      --muted: #94a3b8;
+      --line: rgba(45, 212, 191, 0.25);
+      --av-size: 40px;
+      --panel-op: 0.78;
+      --panel-blur: 0px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
+      background:
+        radial-gradient(800px 440px at 12% 0%, color-mix(in srgb, var(--acc) 18%, transparent), transparent 60%),
+        var(--bg);
+      color: var(--txt); min-height: 100vh; transition: background 0.25s, color 0.25s;
+    }
+    header {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 22px; background: rgba(11, 17, 22, 0.85); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148,163,184,0.16);
+    }
+    .brand { font-weight: 800; display: flex; align-items: center; gap: 10px; font-size: 1rem; }
+    .dot { width: 9px; height: 9px; border-radius: 99px; background: var(--acc); box-shadow: 0 0 10px var(--acc); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab {
+      padding: 7px 14px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.2);
+      background: transparent; color: var(--muted); font-weight: 600; cursor: pointer; font-size: 0.88rem;
+    }
+    .tab.active { background: color-mix(in srgb, var(--acc) 18%, transparent); border-color: var(--acc); color: var(--txt); }
+    .back-link { color: var(--acc); text-decoration: none; font-size: 0.86rem; font-weight: 600; }
+
+    main { max-width: 1180px; margin: 24px auto; padding: 0 20px 60px; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    /* Pane 1: Studio Playground */
+    .studio-grid { display: grid; grid-template-columns: 1fr 340px; gap: 22px; align-items: start; }
+    @media (max-width: 880px) { .studio-grid { grid-template-columns: 1fr; } }
+    .stage {
+      border-radius: 18px; border: 1px solid var(--line); padding: 24px;
+      background:
+        radial-gradient(500px 320px at 80% 15%, color-mix(in srgb, var(--acc) 22%, transparent), transparent 60%),
+        linear-gradient(155deg, rgba(14,24,33,0.9), rgba(8,14,20,0.95));
+      min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .msg-row { display: flex; gap: 14px; align-items: flex-start; }
+    .avatar {
+      width: var(--av-size); height: var(--av-size); border-radius: 999px; object-fit: cover;
+      border: 2px solid var(--acc); flex-shrink: 0; background: #09131a;
+    }
+    .bubble {
+      flex: 1; border-radius: 14px; padding: 16px 18px;
+      border: 1px solid color-mix(in srgb, var(--acc) 35%, transparent);
+      background: color-mix(in srgb, var(--panel) calc(var(--panel-op) * 100%), transparent);
+      backdrop-filter: blur(var(--panel-blur));
+    }
+    .bubble h4 { margin: 0 0 8px; font-size: 0.95rem; color: var(--acc); }
+    .bubble p { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.6; }
+    .composer-wrap { position: relative; margin-top: 26px; }
+    .mascot-peek {
+      position: absolute; right: 24px; bottom: calc(100% - 14px); width: 92px; height: 92px;
+      object-fit: contain; pointer-events: none; transition: all 0.2s;
+    }
+    .mascot-peek.badge {
+      width: 66px; height: 66px; border-radius: 999px; bottom: calc(100% - 28px);
+      border: 2px solid var(--acc); background: #0b1620; box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+    .composer {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid color-mix(in srgb, var(--acc) 40%, transparent);
+      background: color-mix(in srgb, var(--panel) calc(var(--panel-op) * 100%), transparent);
+    }
+    .composer input {
+      flex: 1; background: transparent; border: none; color: var(--txt); outline: none; font-size: 0.92rem;
+    }
+    .btn {
+      padding: 8px 14px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer;
+      background: var(--acc); color: #041318; font-size: 0.86rem;
+    }
+    .btn.ghost {
+      background: transparent; color: var(--txt); border: 1px solid rgba(148,163,184,0.28);
+    }
+    .controls {
+      background: rgba(16, 26, 35, 0.88); border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .ctrl-lbl { font-size: 0.82rem; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .theme-chip {
+      padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.2);
+      background: rgba(8,14,20,0.6); color: var(--txt); cursor: pointer; font-size: 0.82rem; text-align: left;
+    }
+    .theme-chip.on { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 16%, transparent); }
+    .mascot-pick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .mascot-btn {
+      padding: 4px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.2);
+      background: rgba(8,14,20,0.6); cursor: pointer;
+    }
+    .mascot-btn.on { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 18%, transparent); }
+    .mascot-btn img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; }
+    input[type="range"] { width: 100%; accent-color: var(--acc); }
+
+    /* Pane 2: Council Room */
+    .council-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .council-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    .c-card {
+      background: rgba(16, 26, 35, 0.88); border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 14px; padding: 16px; min-height: 160px;
+    }
+    .c-card.streaming { border-color: var(--acc); }
+    .c-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 0.86rem; }
+    .c-role { font-size: 0.74rem; padding: 2px 8px; border-radius: 99px; background: color-mix(in srgb, var(--acc) 16%, transparent); color: var(--acc); }
+    .c-body { font-size: 0.9rem; line-height: 1.6; color: #cbd5e1; white-space: pre-wrap; }
+    .interject-box { display: flex; gap: 10px; margin-top: 12px; }
+    .interject-box input {
+      flex: 1; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: rgba(8,14,20,0.8); color: var(--txt); outline: none;
+    }
+    .interject-log { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .ij-pill {
+      padding: 8px 12px; border-radius: 10px; font-size: 0.86rem;
+      background: color-mix(in srgb, var(--acc) 14%, transparent); border: 1px solid var(--line);
+    }
+
+    /* Pane 3: Telemetry */
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi {
+      background: rgba(16, 26, 35, 0.88); border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 14px; padding: 16px;
+    }
+    .kpi span { font-size: 0.8rem; color: var(--muted); }
+    .kpi strong { display: block; font-size: 1.65rem; margin-top: 4px; color: var(--acc); }
+    .bar-card {
+      background: rgba(16, 26, 35, 0.88); border: 1px solid rgba(148,163,184,0.18);
+      border-radius: 14px; padding: 20px; margin-bottom: 18px;
+    }
+    .bar-row { display: grid; grid-template-columns: 160px 1fr 76px; gap: 12px; align-items: center; margin: 10px 0; font-size: 0.88rem; }
+    .bar-track { height: 12px; border-radius: 99px; background: rgba(148,163,184,0.14); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--acc), #38bdf8); transition: width 0.4s; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span> Antigravity Studio · Interactive Live Demo</div>
+    <div class="tabs">
+      <button class="tab active" data-pane="p1">🎨 Theme &amp; Mascot Studio</button>
+      <button class="tab" data-pane="p2">⚖️ Live Council Simulator</button>
+      <button class="tab" data-pane="p3">⚡ TPS &amp; Cache Telemetry</button>
+    </div>
+    <a class="back-link" href="../">← Back to Docs</a>
+  </header>
+
+  <main>
+    <!-- PANE 1: THEME & MASCOT PLAYGROUND -->
+    <section id="p1" class="pane active">
+      <div class="studio-grid">
+        <div class="stage">
+          <div class="msg-row">
+            <img id="demoAvatar" class="avatar" src="../assets/mascots/silver-girl.png" alt="Avatar" />
+            <div class="bubble">
+              <h4>Antigravity Studio · DeepSeek V4.1 (bf16.ai)</h4>
+              <p>Try the controls on the right in real time — switch themes, adjust <b>OKLCH accent</b>, scale the <b>anime avatar (20–64px)</b>, tweak <b>glass opacity &amp; blur</b>, or swap between <b>5 built-in dock mascots</b>!</p>
+              <p style="font-size:0.84rem;color:var(--muted);margin:0;">Zero frameworks · 100% local state · Works in Standalone Relay Mode without any CLI.</p>
+            </div>
+          </div>
+          <div class="composer-wrap">
+            <img id="demoMascot" class="mascot-peek" src="../assets/mascots/silver-girl.png" alt="Dock Mascot" />
+            <div class="composer">
+              <input type="text" placeholder="Type a message or click the Council tab to test multi-model debate…" />
+              <button class="btn" type="button" onclick="alert('This is a static zero-deploy preview! Clone the repo and run bash install.sh to connect live models.')">Send</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="controls">
+          <div>
+            <div class="ctrl-lbl"><span>Themes (Sample of 15)</span></div>
+            <div class="theme-grid" id="themeGrid"></div>
+          </div>
+          <div>
+            <div class="ctrl-lbl"><span>OKLCH Accent Color</span><span id="accVal">#2dd4bf</span></div>
+            <input type="color" id="accPick" value="#2dd4bf" style="width:100%;height:34px;border:none;border-radius:8px;background:transparent;cursor:pointer;" />
+          </div>
+          <div>
+            <div class="ctrl-lbl"><span>Anime Avatar Size</span><span id="avVal">40px</span></div>
+            <input type="range" id="avRng" min="20" max="64" value="40" />
+          </div>
+          <div>
+            <div class="ctrl-lbl"><span>Glass Panel Opacity</span><span id="opVal">78%</span></div>
+            <input type="range" id="opRng" min="20" max="98" value="78" />
+          </div>
+          <div>
+            <div class="ctrl-lbl"><span>Glass Blur</span><span id="blVal">0px</span></div>
+            <input type="range" id="blRng" min="0" max="20" value="0" />
+          </div>
+          <div>
+            <div class="ctrl-lbl"><span>5 Built-in Dock Mascots</span></div>
+            <div class="mascot-pick" id="mascotPick"></div>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button class="btn ghost" id="mPeek" style="flex:1">Peek Style</button>
+              <button class="btn ghost" id="mBadge" style="flex:1">Circle Badge</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANE 2: LIVE COUNCIL SIMULATOR -->
+    <section id="p2" class="pane">
+      <div class="council-bar">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:1.25rem;">⚖️ AG-UI Multi-Model Council Simulator</h2>
+          <span style="color:var(--muted);font-size:0.88rem;">Topic: Best architecture for a self-hosted 3.8 GB VPS AI Studio?</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <span id="tokBadge" style="font-size:0.86rem;color:var(--acc);font-weight:700;">0 tokens</span>
+          <button class="btn" id="runCouncilBtn" type="button">▶ Launch Live 3-Model Debate</button>
+        </div>
+      </div>
+      <div class="council-grid">
+        <div class="c-card" id="c1"><div class="c-hd"><b>DeepSeek V4.1</b><span class="c-role">Pragmatic Architect</span></div><div class="c-body" id="b1">Click "Launch Live 3-Model Debate" to watch token-by-token AG-UI streaming…</div></div>
+        <div class="c-card" id="c2"><div class="c-hd"><b>Claude Sonnet 4.6</b><span class="c-role">Red-Team Reviewer</span></div><div class="c-body" id="b2">Waiting for Round 1 kickoff…</div></div>
+        <div class="c-card" id="c3"><div class="c-hd"><b>GPT-5.4</b><span class="c-role">Chair Synthesizer</span></div><div class="c-body" id="b3">Will synthesize Round 1 + Round 2 cross-review + your interjection…</div></div>
+      </div>
+      <div class="interject-box">
+        <input id="ijInput" type="text" placeholder="Interject mid-discussion (e.g. 'Prioritize tablet battery & <150MB RAM')…" />
+        <button class="btn" id="ijBtn" type="button">📌 Queue Interjection</button>
+      </div>
+      <div class="interject-log" id="ijLog"></div>
+    </section>
+
+    <!-- PANE 3: TELEMETRY -->
+    <section id="p3" class="pane">
+      <div class="kpi-row">
+        <div class="kpi"><span>Measured Decode TPS</span><strong>165.2 t/s</strong></div>
+        <div class="kpi"><span>Weighted E2E TPS</span><strong>91.9 t/s</strong></div>
+        <div class="kpi"><span>Median TTFT</span><strong>1.12 s</strong></div>
+        <div class="kpi"><span>Prompt Cache Hit Rate</span><strong>94.2%</strong></div>
+      </div>
+      <div class="bar-card">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">Multi-Model Measured Decode TPS (Synthetic Benchmark)</h3>
+        <div class="bar-row"><span>DeepSeek V4.1 Flash</span><div class="bar-track"><div class="bar-fill" style="width:94%"></div></div><span>165.2 t/s</span></div>
+        <div class="bar-row"><span>Gemini 4 Neon</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span>142.8 t/s</span></div>
+        <div class="bar-row"><span>GPT-5.4</span><div class="bar-track"><div class="bar-fill" style="width:68%"></div></div><span>118.4 t/s</span></div>
+        <div class="bar-row"><span>Claude Sonnet 4.6</span><div class="bar-track"><div class="bar-fill" style="width:56%"></div></div><span>96.5 t/s</span></div>
+      </div>
+      <div class="bar-card">
+        <h3 style="margin:0 0 12px;font-size:1.05rem;">10-Channel Context Breakdown (Cache-Aware)</h3>
+        <div class="bar-row"><span>Cached History</span><div class="bar-track"><div class="bar-fill" style="width:64%"></div></div><span>64.0%</span></div>
+        <div class="bar-row"><span>Tool Outputs</span><div class="bar-track"><div class="bar-fill" style="width:18%"></div></div><span>18.2%</span></div>
+        <div class="bar-row"><span>System &amp; Rules</span><div class="bar-track"><div class="bar-fill" style="width:11%"></div></div><span>11.0%</span></div>
+        <div class="bar-row"><span>Thinking &amp; Active</span><div class="bar-track"><div class="bar-fill" style="width:7%"></div></div><span>6.8%</span></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.pane).classList.add('active');
+      });
+    });
+
+    // Themes
+    const themes = [
+      { id: 'forest', name: 'Forest Teal', bg: '#0b1116', panel: '#0f2228', acc: '#2dd4bf', txt: '#e6f1f5' },
+      { id: 'tokyo', name: 'Tokyo Night', bg: '#1a1b26', panel: '#24283b', acc: '#7aa2f7', txt: '#c0caf5' },
+      { id: 'mocha', name: 'Catppuccin', bg: '#1e1e2e', panel: '#28283d', acc: '#cba6f7', txt: '#cdd6f4' },
+      { id: 'kanagawa', name: 'Kanagawa', bg: '#181820', panel: '#22222d', acc: '#7e9cd8', txt: '#dcd7ba' },
+      { id: 'rose', name: 'Rosé Pine', bg: '#191724', panel: '#26233a', acc: '#ebbcba', txt: '#e0def4' },
+      { id: 'paper', name: 'Warm Paper', bg: '#f5f1e8', panel: '#fffdf8', acc: '#0d9488', txt: '#1f2937' },
+    ];
+    const tg = document.getElementById('themeGrid');
+    themes.forEach((th, idx) => {
+      const b = document.createElement('button');
+      b.className = 'theme-chip' + (idx === 0 ? ' on' : '');
+      b.textContent = th.name;
+      b.onclick = () => {
+        document.querySelectorAll('.theme-chip').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        document.documentElement.style.setProperty('--bg', th.bg);
+        document.documentElement.style.setProperty('--panel', th.panel);
+        document.documentElement.style.setProperty('--acc', th.acc);
+        document.documentElement.style.setProperty('--txt', th.txt);
+        document.getElementById('accPick').value = th.acc;
+        document.getElementById('accVal').textContent = th.acc;
+      };
+      tg.appendChild(b);
+    });
+
+    // Sliders
+    document.getElementById('accPick').oninput = e => {
+      document.documentElement.style.setProperty('--acc', e.target.value);
+      document.getElementById('accVal').textContent = e.target.value;
+    };
+    document.getElementById('avRng').oninput = e => {
+      document.documentElement.style.setProperty('--av-size', e.target.value + 'px');
+      document.getElementById('avVal').textContent = e.target.value + 'px';
+    };
+    document.getElementById('opRng').oninput = e => {
+      document.documentElement.style.setProperty('--panel-op', (e.target.value / 100).toFixed(2));
+      document.getElementById('opVal').textContent = e.target.value + '%';
+    };
+    document.getElementById('blRng').oninput = e => {
+      document.documentElement.style.setProperty('--panel-blur', e.target.value + 'px');
+      document.getElementById('blVal').textContent = e.target.value + 'px';
+    };
+
+    // Mascots
+    const mascots = ['black-cat.png', 'silver-girl.png', 'shiba.png', 'catgirl.png', 'pixel-cat.png'];
+    const mp = document.getElementById('mascotPick');
+    mascots.forEach((m, i) => {
+      const b = document.createElement('button');
+      b.className = 'mascot-btn' + (i === 1 ? ' on' : '');
+      b.innerHTML = `<img src="../assets/mascots/${m}" alt="${m}" />`;
+      b.onclick = () => {
+        document.querySelectorAll('.mascot-btn').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        document.getElementById('demoMascot').src = '../assets/mascots/' + m;
+        document.getElementById('demoAvatar').src = '../assets/mascots/' + m;
+      };
+      mp.appendChild(b);
+    });
+    document.getElementById('mPeek').onclick = () => document.getElementById('demoMascot').classList.remove('badge');
+    document.getElementById('mBadge').onclick = () => document.getElementById('demoMascot').classList.add('badge');
+
+    // Live Council Simulator
+    let timer = null;
+    document.getElementById('runCouncilBtn').onclick = () => {
+      if (timer) clearInterval(timer);
+      const t1 = "Round 1: Keeping Python stdlib + esbuild ESM keeps RAM under 120 MB on a 3.8 GB VPS and boots in <1s with 1,600+ tests.\n\nRound 2: Agree with red-team on strict route/service AST guards.";
+      const t2 = "Round 1: ThreadingHTTPServer caps extreme multi-tenant load — only keep stdlib if route/service layers stay strictly decoupled.\n\nRound 2: Under single-user/small-team VPS constraints, Candidate A wins clearly.";
+      const t3 = "Chair Verdict: Retain zero-framework Python stdlib + native ESM + zero-dep Node 22 telemetry. Add Standalone Relay auto-detection so any user can plug in an API key in 30 seconds.";
+      let i1 = 0, i2 = 0, i3 = 0, toks = 0;
+      document.getElementById('b1').textContent = '';
+      document.getElementById('b2').textContent = '';
+      document.getElementById('b3').textContent = 'Waiting for Round 1 & 2 to finish…';
+      ['c1','c2'].forEach(id => document.getElementById(id).classList.add('streaming'));
+      timer = setInterval(() => {
+        if (i1 < t1.length) { i1 += 4; document.getElementById('b1').textContent = t1.slice(0, i1); toks += 3; }
+        if (i2 < t2.length) { i2 += 3; document.getElementById('b2').textContent = t2.slice(0, i2); toks += 3; }
+        if (i1 >= t1.length && i2 >= t2.length) {
+          ['c1','c2'].forEach(id => document.getElementById(id).classList.remove('streaming'));
+          document.getElementById('c3').classList.add('streaming');
+          if (i3 < t3.length) { i3 += 4; document.getElementById('b3').textContent = t3.slice(0, i3); toks += 4; }
+          else {
+            document.getElementById('c3').classList.remove('streaming');
+            clearInterval(timer);
+          }
+        }
+        document.getElementById('tokBadge').textContent = toks + ' tokens';
+      }, 45);
+    };
+
+    document.getElementById('ijBtn').onclick = () => {
+      const inp = document.getElementById('ijInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      const div = document.createElement('div');
+      div.className = 'ij-pill';
+      div.textContent = '📌 Queued User Interjection → Next Round: ' + val;
+      document.getElementById('ijLog').appendChild(div);
+      inp.value = '';
+    };
+  </script>
+</body>
+</html>
