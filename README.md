@@ -6,6 +6,7 @@
 
 **English** | **[简体中文](./README_ZH.md)** | **[Documentation Site](https://gyq901545-rgb.github.io/antigravity-studio/)**
 
+[![CI](https://github.com/gyq901545-rgb/antigravity-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/gyq901545-rgb/antigravity-studio/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Node.js 22.5+](https://img.shields.io/badge/Node.js-22.5%2B-339933.svg)](https://nodejs.org/)

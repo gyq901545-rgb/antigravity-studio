@@ -13,11 +13,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v2
+      - name: Run Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  web-syntax-and-tests:
+  web-build-and-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,12 +28,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install dependencies
+      - name: Install Python & Node dependencies
         working-directory: apps/antigravity-web
         run: |
           pip install -r requirements.txt pytest
           npm ci
-      - name: Build frontend bundle
+      - name: Build frontend ESM bundle
         working-directory: apps/antigravity-web
         run: npm run build
       - name: Verify model selection contract
@@ -40,7 +41,7 @@ jobs:
         run: node tests/verify_model_selection.cjs
       - name: Run Python core regression tests
         working-directory: apps/antigravity-web
-        run: pytest tests/test_council_room.py tests/test_phase3b_routes_contracts.py tests/test_phase4b_esm_modules.py -q
+        run: pytest tests/test_standalone_and_i18n.py tests/test_council_room.py tests/test_phase3b_routes_contracts.py tests/test_phase4b_esm_modules.py -q
 
   panel-tests:
     runs-on: ubuntu-latest
@@ -49,6 +50,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Run xiaoguo-panel backend tests
+      - name: Run Xiaoguo TPS Panel backend tests
         working-directory: apps/xiaoguo-panel
         run: node --test tests/*.test.mjs
