@@ -1,0 +1,16 @@
+# Gitleaks configuration for Antigravity Studio
+# Only allow synthetic mock secret strings used inside unit tests for redaction/privacy verification.
+
+title = "Antigravity Studio Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic test fixtures verifying privacy redaction and vault masking"
+paths = [
+  '''apps/antigravity-web/tests/test_privacy_vault\.py''',
+  '''apps/antigravity-web/tests/test_phase3a_services\.py''',
+  '''apps/antigravity-web/tests/test_perf_refactor\.py''',
+  '''apps/antigravity-web/tests/test_surplus_controls\.py''',
+]

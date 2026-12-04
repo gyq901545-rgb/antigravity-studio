@@ -1,0 +1,38 @@
+# 运行态缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 历史手工备份
+*.bak
+*.bak-*
+
+# 数据库与状态文件（防止未来 state 目录误落入仓库树）
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# 凭据与运行态数据安全网（精准匹配文件名，避免 *token* 误伤 tokens.css / token_*.py 等正常源码）
+token.txt
+*.key
+*.pem
+.env
+.env.*
+providers.json
+agy_slots.json
+history.json
+compress.json
+settings.json
+*.secret
+*credentials*.json
+
+# 日志与系统文件
+*.log
+.DS_Store
+
+# 前端构建依赖与开发暂存（不提交 node_modules 与 dev watch 产物）
+node_modules/
+static/.staging/
+static/.dev/

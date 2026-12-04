@@ -1,0 +1,303 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./shadow-compat.css";
+
+.xg-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  background: var(--xg-bg);
+  color: var(--xg-fg);
+  font-size: var(--xg-text-body);
+}
+
+.xg-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.xg-surface {
+  background: var(--xg-surface);
+  border: 1px solid var(--xg-border);
+  border-radius: 10px;
+}
+
+.xg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--xg-border);
+  background: var(--xg-surface);
+  color: var(--xg-fg);
+  font-size: var(--xg-text-meta);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--xg-dur-fast) var(--xg-ease),
+    border-color var(--xg-dur-fast) var(--xg-ease),
+    color var(--xg-dur-fast) var(--xg-ease),
+    opacity var(--xg-dur-fast) var(--xg-ease);
+}
+
+.xg-btn:hover:not(:disabled) {
+  background: var(--xg-surface-hover);
+  border-color: var(--xg-border-strong);
+}
+
+.xg-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.xg-btn-primary {
+  background: var(--xg-accent);
+  border-color: var(--xg-accent);
+  color: #06211e;
+  font-weight: 600;
+}
+
+.xg-root[data-theme="light"] .xg-btn-primary {
+  color: #ffffff;
+}
+
+.xg-btn-primary:hover:not(:disabled) {
+  background: var(--xg-accent-strong);
+  border-color: var(--xg-accent-strong);
+}
+
+.xg-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--xg-fg-secondary);
+}
+
+.xg-btn-ghost:hover:not(:disabled) {
+  background: var(--xg-surface-2);
+  border-color: transparent;
+  color: var(--xg-fg);
+}
+
+.xg-input,
+.xg-select {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--xg-border);
+  background: var(--xg-surface);
+  color: var(--xg-fg);
+  font-size: var(--xg-text-meta);
+  font-family: inherit;
+  transition: border-color var(--xg-dur-fast) var(--xg-ease),
+    background-color var(--xg-dur-fast) var(--xg-ease);
+}
+
+.xg-input:hover,
+.xg-select:hover {
+  border-color: var(--xg-border-strong);
+}
+
+.xg-input::placeholder {
+  color: var(--xg-fg-muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--xg-accent);
+  outline-offset: 2px;
+}
+
+/* Scrollbar styling */
+.xg-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--xg-border-strong) transparent;
+}
+
+.xg-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.xg-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.xg-scroll::-webkit-scrollbar-thumb {
+  background: var(--xg-border-strong);
+  border-radius: 4px;
+}
+
+/* Segmented control */
+.xg-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--xg-surface-2);
+  border: 1px solid var(--xg-border);
+  gap: 2px;
+}
+
+.xg-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--xg-fg-secondary);
+  font-size: var(--xg-text-meta);
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color var(--xg-dur-fast) var(--xg-ease),
+    color var(--xg-dur-fast) var(--xg-ease);
+}
+
+.xg-seg-btn:hover {
+  color: var(--xg-fg);
+}
+
+.xg-seg-btn[aria-pressed="true"],
+.xg-seg-btn[aria-selected="true"] {
+  background: var(--xg-surface);
+  color: var(--xg-fg);
+  box-shadow: var(--xg-shadow-sm);
+}
+
+/* Skeleton pulse */
+@keyframes xg-shimmer {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.8; }
+}
+
+.xg-skel {
+  background: var(--xg-surface-2);
+  border-radius: 6px;
+  animation: xg-shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xg-skel {
+    animation: none;
+    opacity: 0.65;
+  }
+}
+
+/* Drawer slide-in */
+.xg-drawer-panel {
+  transition: transform var(--xg-dur-med) var(--xg-ease), opacity var(--xg-dur-med) var(--xg-ease);
+}
+
+/* Responsive layout helpers */
+.xg-rail {
+  width: 204px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--xg-border);
+  background: var(--xg-surface);
+  transition: width var(--xg-dur-med) var(--xg-ease);
+}
+
+.xg-rail[data-collapsed="true"] {
+  width: 58px;
+}
+
+.xg-bottom-tabs {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .xg-rail {
+    display: none;
+  }
+  .xg-bottom-tabs {
+    display: flex;
+  }
+}
+
+/* Responsive balanced grids (zero orphan cards/charts across viewports) */
+.xg-kpi-grid {
+  display: grid;
+  gap: var(--xg-gap-grid);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 1279px) {
+  .xg-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 679px) {
+  .xg-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.xg-quad-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 859px) {
+  .xg-quad-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* High-density table rules */
+.xg-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--xg-text-table);
+  font-variant-numeric: tabular-nums;
+}
+
+.xg-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--xg-surface-2);
+  color: var(--xg-fg-secondary);
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--xg-border);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.xg-table td {
+  padding: 0 10px;
+  height: var(--xg-row-h);
+  border-bottom: 1px solid var(--xg-divider);
+  white-space: nowrap;
+  color: var(--xg-fg);
+}
+
+.xg-table tbody tr {
+  transition: background-color var(--xg-dur-fast) var(--xg-ease);
+}
+
+.xg-table tbody tr[data-clickable="true"] {
+  cursor: pointer;
+}
+
+.xg-table tbody tr[data-clickable="true"]:hover,
+.xg-table tbody tr[data-clickable="true"]:focus-visible {
+  background: var(--xg-surface-hover);
+  outline: none;
+}
+
+.xg-table tbody tr[data-clickable="true"]:focus-visible td:first-child {
+  box-shadow: inset 3px 0 0 var(--xg-accent);
+}

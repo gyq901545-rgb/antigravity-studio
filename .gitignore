@@ -1,0 +1,28 @@
+# Dependencies & build caches
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Local runtime state & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+*.log
+*.pid
+*.db
+*.db-wal
+*.db-shm
+providers.json
+token.txt
+settings.json
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.bak*

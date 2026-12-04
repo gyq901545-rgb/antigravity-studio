@@ -1,0 +1,113 @@
+# Antigravity Studio
+
+全能本地自托管 AI 协作工作台与多模型网关套件：**Antigravity Web Studio** + **Xiaoguo TPS 性能遥测看板** + **多模型实时议会（Council Room）** + **MCP 增强插件集**。
+
+> 专为低内存 Linux VPS / 平板 / 桌面多端协作打磨，零重型框架依赖，纯本地隐私可控。
+
+---
+
+## 核心特性
+
+### 1. Antigravity Web Studio (`apps/antigravity-web`)
+- **多协议中转网关（`relay/` 14 模块）**：统一接入 OpenAI Chat/Responses、Anthropic Messages（完整支持 `thinking`/`signature` 回传）与 XML Agent 工具调用，内置重试、无缝续接（`continuation_engine.py`）、上下文压缩与隐私脱敏库（`privacy_vault.py`）。
+- **多模型实时讨论室（AG-UI 流式议会）**：
+  - 顶栏静默 `⚖️` 入口 + 透明玻璃大弹窗，支持时间轴 / 多栏并排对比视图；
+  - 并发独立初见 → 匿名交叉评审 → 主席汇总裁决；
+  - 支持讨论中途 **📌 排入插话**（自动注入下一轮）与 **⚡ 打断转向**，实时展示各模型耗时与 Token 消耗。
+- **高颜值多端工作台与主题系统**：
+  - 内置 15 套开源护眼主题、日夜双绑定、OKLCH 强调色、Material You 传图取色；
+  - 原画无损壁纸 + 清晰透明玻璃板、聊天气泡/输入框独立配色、聊天头像大小调节、5 款内置透明趴框桌宠 + 自定义立绘；
+  - 印刷级代码块、KaTeX/mhchem 公式与配图全屏放大、微时间轴折叠工具卡、`edit/write` Diff 高亮卡、自定义会话标签色标。
+- **长任务与工程稳定性**：
+  - 15 秒子智能体活跃心跳保活（默认 1 小时静默超时 / 8 小时总上限，支持设为无限）；
+  - 平滑热重载（`/api/server/reload` 在途任务与定时任务自动排空）、多槽位锁区代理防护与 Cloudflare Access JWT 源站验签。
+
+### 2. Xiaoguo TPS 性能遥测看板 (`apps/xiaoguo-panel`)
+- 离线自包含（内置预构建 `dist/ui/`，仅需 Node `>= 22.5` 即可运行，无需 `npm install`）；
+- 覆盖 Decode / E2E TPS、首字延迟 TTFT、Prompt Cache 掉缓存归因、10 通道上下文拆解、多模型对比与 Swarm 链路追踪；
+- 支持独立 Web 面板（默认 `127.0.0.1:8787`）与零 iframe Shadow DOM 嵌入式浮窗。
+
+### 3. 配套 MCP 插件 (`plugins/`)
+- **`plugins/relay-agents`**：跨模型单聊、多模型议会（与 Web 讨论室实时打通）、带只读工具的 Worker 派发；
+- **`plugins/ag-toolkit`**：多引擎搜索、网页/文档抓取、跨会话历史检索、视频字幕与 AST 代码门禁。
+
+---
+
+## 仓库结构
+
+```text
+.
+├── apps/
+│   ├── antigravity-web/     # 主程序：Python 后端 (services/routes/relay) + ESM 前端 (esbuild)
+│   └── xiaoguo-panel/       # 小果 TPS 性能遥测与诊断看板 (Node >= 22.5, 零运行时依赖)
+├── plugins/
+│   ├── relay-agents/        # 多模型协同与实时议会 MCP 插件
+│   └── ag-toolkit/          # 统一增强工具包 MCP 插件
+├── install.sh               # 本地一键安装与启动脚本
+├── docker-compose.yml       # Docker Compose 一键编排
+├── .env.example             # 环境变量配置模板
+└── LICENSE                  # GNU GPL v3.0
+```
+
+---
+
+## 快速开始
+
+### 方式一：本地一键启动（推荐，Linux / macOS）
+
+环境要求：**Python 3.10+**、**Node.js >= 22.5**（用于 TPS 看板及可选前端重建）。
+
+```bash
+git clone https://github.com/gyq901545-rgb/antigravity-studio.git
+cd antigravity-studio
+cp .env.example .env
+
+# 安装依赖并启动 Web Studio (4099) + TPS 看板 (8787)
+bash install.sh
+```
+
+启动后访问：
+- **Antigravity Web Studio**：`http://127.0.0.1:4099`（首次启动自动生成访问令牌于 `~/.antigravity-web/token.txt`）
+- **Xiaoguo TPS 看板**：`http://127.0.0.1:8787`
+
+### 方式二：Docker Compose
+
+```bash
+cp .env.example .env
+docker compose up -d --build
+```
+
+---
+
+## 前端开发与测试
+
+```bash
+# 重新构建前端 ESM 单包（esbuild）
+cd apps/antigravity-web
+npm install
+npm run build
+
+# 运行后端单元测试
+python3 -m pytest tests/ -q
+
+# 运行 TPS 看板测试
+cd ../xiaoguo-panel
+npm test
+```
+
+---
+
+## 安全与隐私说明
+
+- 所有运行态数据、API 密钥（`providers.json`）、会话记录与令牌默认存放在用户本地目录（`~/.antigravity-web/`），**绝不提交到代码仓库**；
+- 仓库内置 `.gitleaks.toml` 与 GitHub Actions CI 密钥防泄漏检查；
+- 如需公网访问，建议配合反向代理（Nginx / Caddy）及 Cloudflare Access 源站 JWT 验签（见 `.env.example`）。
+
+---
+
+## 开源协议与致谢
+
+本项目整体采用 **[GNU General Public License v3.0 (GPL-3.0)](./LICENSE)** 协议开源。
+
+- `apps/antigravity-web`、`plugins/relay-agents` 与 `plugins/ag-toolkit` 为原创开发模块；
+- `apps/xiaoguo-panel` 基于外部 GPL-3.0 开源 TPS 面板项目二次开发并深度扩展，完整保留其原 [GPL-3.0 LICENSE](./apps/xiaoguo-panel/LICENSE) 与演进记录，特此向原作者致谢。

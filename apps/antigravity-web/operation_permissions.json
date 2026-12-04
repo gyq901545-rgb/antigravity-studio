@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "authorization": "owner_standing_authorization",
+  "scope": "all_models_and_subagents",
+  "permissions": "maximum_available_in_current_environment",
+  "operation_approvals": "never",
+  "inherit_to_subagents": true,
+  "audit_logging": "preserve",
+  "backup_and_rollback": "preserve",
+  "environment_boundaries": "preserve",
+  "credential_protection": "preserve",
+  "official_cli_quota_guard": "preserve"
+}

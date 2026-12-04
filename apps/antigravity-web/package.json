@@ -1,0 +1,16 @@
+{
+  "name": "antigravity-web-ui",
+  "private": true,
+  "description": "Minimal esbuild bundler for Antigravity Web Studio UI",
+  "scripts": {
+    "build": "node scripts/build-ui.mjs",
+    "watch": "node scripts/build-ui.mjs --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "@floating-ui/dom": "^1.8.0",
+    "lucide": "^1.87.0"
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+.vite/
+playwright-report/
+test-results/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.bak*
+*.log
+.DS_Store
+coverage/
+.env
+.env.*

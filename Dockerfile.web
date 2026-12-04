@@ -1,0 +1,16 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+COPY apps/antigravity-web/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+COPY apps/antigravity-web /app
+
+ENV AGY_BIND=0.0.0.0
+ENV PORT=4099
+ENV AGY_STATE_DIR=/data/antigravity-web
+
+EXPOSE 4099
+VOLUME ["/data/antigravity-web"]
+
+CMD ["python3", "-u", "/app/server.py"]

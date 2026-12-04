@@ -1,0 +1,70 @@
+{
+  "name": "xiaoguo-tps-panel",
+  "displayName": "Xiaoguo TPS Panel",
+  "description": "In-editor TPS, TTFT, Cache-Drop Diagnostics, and 10-Channel Context Panel for Antigravity & Relay.",
+  "version": "0.1.0",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:xiaoguo-panel.sidebarView",
+    "onCommand:xiaoguo-panel.openPanel"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "xiaoguo-panel.openPanel",
+        "title": "Xiaoguo TPS: Open Telemetry Panel",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "xiaoguo-panel.refreshPanel",
+        "title": "Xiaoguo TPS: Reload Panel"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "xiaoguo-panel",
+          "title": "Xiaoguo TPS",
+          "icon": "$(pulse)"
+        }
+      ]
+    },
+    "views": {
+      "xiaoguo-panel": [
+        {
+          "type": "webview",
+          "id": "xiaoguo-panel.sidebarView",
+          "name": "TPS & Cache Telemetry"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Xiaoguo TPS Panel",
+      "properties": {
+        "xiaoguoPanel.port": {
+          "type": "number",
+          "default": 8787,
+          "description": "Loopback port for local xiaoguo-panel server."
+        },
+        "xiaoguoPanel.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically spawn local xiaoguo-panel serve when IDE opens."
+        },
+        "xiaoguoPanel.cliPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to bin/xiaoguo-panel.mjs (defaults to bundled sibling ../../bin/xiaoguo-panel.mjs)."
+        }
+      }
+    }
+  }
+}

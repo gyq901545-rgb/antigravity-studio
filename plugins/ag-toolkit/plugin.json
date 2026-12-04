@@ -1,0 +1,7 @@
+{
+  "name": "ag-toolkit",
+  "displayName": "Antigravity Unified Super-Toolkit",
+  "version": "1.1.0",
+  "logo": "assets/logo.svg",
+  "description": "Unified native MCP superpowers for official Antigravity: 6-tier web/PDF/Office fetch, multi-engine search & site crawler, dual-insurance YouTube/video watcher (gemini-api + free local stack), SQLite FTS5 cross-session history search, Android device telemetry, zero-RAM AST/JS micro-gates, and privacy-scrubbed push notifications."
+}

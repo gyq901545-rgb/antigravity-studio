@@ -1,0 +1,11 @@
+FROM node:22-slim
+
+WORKDIR /app
+COPY apps/xiaoguo-panel /app
+
+ENV PANEL_HOST=0.0.0.0
+ENV PANEL_PORT=8787
+
+EXPOSE 8787
+
+CMD ["sh", "-c", "node /app/bin/xiaoguo-panel.mjs serve --host ${PANEL_HOST} --port ${PANEL_PORT} --allow-insecure-http"]

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>双模型实时安全会诊直播间 · Gemini × GPT</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #121826;
+    --panel-2: #171f30;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #e6edf7;
+    --muted: #8b9bb4;
+    --gemini: #4f9cff;
+    --gemini-bg: rgba(79, 156, 255, 0.09);
+    --gpt: #10b981;
+    --gpt-bg: rgba(16, 185, 129, 0.09);
+    --brief: #f59e0b;
+    --brief-bg: rgba(245, 158, 11, 0.09);
+    --final: #a855f7;
+    --final-bg: rgba(168, 85, 247, 0.10);
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11, 15, 23, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+  }
+  .topbar-inner {
+    max-width: 980px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .live-dot {
+    width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0;
+    background: #f59e0b; box-shadow: 0 0 0 0 rgba(245,158,11,0.6);
+  }
+  .live-dot.running {
+    background: #10b981;
+    animation: pulse 1.6s infinite;
+  }
+  .live-dot.done { background: #60a5fa; animation: none; }
+  .live-dot.error { background: var(--danger); animation: none; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+  h1 {
+    font-size: 16px; font-weight: 700; margin: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .meta-row {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--muted);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--panel);
+    font-size: 12px; color: var(--text);
+  }
+  .pill.gemini { border-color: rgba(79,156,255,0.4); color: #93c5fd; }
+  .pill.gpt { border-color: rgba(16,185,129,0.4); color: #6ee7b7; }
+  .pill.status { border-color: rgba(245,158,11,0.4); color: #fcd34d; }
+  .pill.status.running { border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+  .pill.status.done { border-color: rgba(96,165,250,0.5); color: #93c5fd; }
+  .controls { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    background: var(--panel-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 11px; font-size: 12px; cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: #1f2a40; border-color: rgba(148,163,184,0.35); }
+  .btn.active { border-color: var(--gemini); color: #93c5fd; }
+
+  .container {
+    max-width: 980px; margin: 18px auto 96px; padding: 0 16px;
+  }
+  .stage-bar {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .stage-text { font-size: 13px; color: #cbd5e1; }
+  .stage-text strong { color: #fff; }
+  .rounds { display: flex; gap: 6px; flex-wrap: wrap; }
+  .round-chip {
+    font-size: 11px; padding: 3px 8px; border-radius: 6px;
+    border: 1px solid var(--border); color: var(--muted); background: rgba(255,255,255,0.02);
+  }
+  .round-chip.active { border-color: #10b981; color: #6ee7b7; background: rgba(16,185,129,0.12); }
+  .round-chip.done { border-color: rgba(96,165,250,0.4); color: #93c5fd; background: rgba(79,156,255,0.1); }
+
+  .feed { display: flex; flex-direction: column; gap: 16px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    animation: fadeIn .25s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card.role-gemini { border-left: 3px solid var(--gemini); }
+  .card.role-gpt { border-left: 3px solid var(--gpt); }
+  .card.role-brief { border-left: 3px solid var(--brief); }
+  .card.role-final { border-left: 3px solid var(--final); }
+
+  .card-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .role-gemini .card-head { background: var(--gemini-bg); }
+  .role-gpt .card-head { background: var(--gpt-bg); }
+  .role-brief .card-head { background: var(--brief-bg); }
+  .role-final .card-head { background: var(--final-bg); }
+
+  .speaker {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 14px;
+  }
+  .badge {
+    font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px;
+    background: rgba(255,255,255,0.08); color: #dbeafe;
+  }
+  .card-meta { font-size: 12px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+
+  .card-body {
+    padding: 15px 18px;
+    font-size: 14.5px;
+    color: #e2e8f0;
+    overflow-wrap: anywhere;
+  }
+  .card-body h1, .card-body h2, .card-body h3, .card-body h4 {
+    color: #fff; margin: 14px 0 8px; line-height: 1.35;
+  }
+  .card-body h2 { font-size: 16.5px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .card-body h3 { font-size: 15px; }
+  .card-body p { margin: 8px 0; }
+  .card-body ul, .card-body ol { margin: 8px 0; padding-left: 22px; }
+  .card-body li { margin: 4px 0; }
+  .card-body blockquote {
+    margin: 10px 0; padding: 8px 12px;
+    border-left: 3px solid rgba(148,163,184,0.45);
+    background: rgba(255,255,255,0.03); border-radius: 0 8px 8px 0;
+    color: #cbd5e1;
+  }
+  .card-body code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    background: rgba(148,163,184,0.14);
+    padding: 1px 5px; border-radius: 5px; color: #f8fafc;
+  }
+  .card-body pre {
+    background: #080c14; border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px; overflow-x: auto; margin: 10px 0;
+  }
+  .card-body pre code { background: none; padding: 0; font-size: 12.8px; color: #dbeafe; }
+  .card-body table {
+    width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13.5px;
+    display: block; overflow-x: auto;
+  }
+  .card-body th, .card-body td {
+    border: 1px solid var(--border); padding: 7px 10px; text-align: left;
+  }
+  .card-body th { background: rgba(255,255,255,0.05); color: #fff; }
+  .card-body hr { border: none; border-top: 1px solid var(--border); margin: 14px 0; }
+
+  .thinking-box {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px; border-radius: 14px;
+    border: 1px dashed rgba(16,185,129,0.45);
+    background: rgba(16,185,129,0.06);
+    color: #a7f3d0; font-size: 14px; margin-top: 14px;
+  }
+  .spinner {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2.5px solid rgba(16,185,129,0.25);
+    border-top-color: #10b981;
+    animation: spin .8s linear infinite; flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .new-toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: #2563eb; color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    box-shadow: 0 8px 28px rgba(37,99,235,0.45);
+    display: none; z-index: 60;
+  }
+  .empty {
+    text-align: center; padding: 48px 20px; color: var(--muted);
+    background: var(--panel); border: 1px dashed var(--border); border-radius: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="title-wrap">
+      <span id="liveDot" class="live-dot"></span>
+      <div>
+        <h1 id="pageTitle">双模型实时安全会诊直播间</h1>
+        <div class="meta-row">
+          <span id="statusPill" class="pill status">待命中</span>
+          <span id="leftModelPill" class="pill gemini">✨ Gemini 4 Neon</span>
+          <span id="rightModelPill" class="pill gpt">🤖 GPT (待选定)</span>
+          <span id="clockText">同步中…</span>
+        </div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="followBtn" class="btn active" title="新发言到来时自动滚动到底部">自动跟随：开</button>
+      <button id="copyFinalBtn" class="btn" style="display:none">📋 复制终稿</button>
+      <button id="refreshBtn" class="btn">↻ 立即刷新</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="stage-bar">
+    <div class="stage-text" id="stageText">正在加载会诊状态…</div>
+    <div class="rounds" id="roundsWrap"></div>
+  </div>
+
+  <div class="feed" id="feed"></div>
+  <div id="thinkingBox" class="thinking-box" style="display:none">
+    <div class="spinner"></div>
+    <div id="thinkingText">模型正在深度推演中…</div>
+  </div>
+</div>
+
+<div id="newToast" class="new-toast">↓ 有新发言，点击跳到底部</div>
+
+<script>
+(function() {
+  const DATA_URL = './live-arena.json';
+  let autoFollow = true;
+  let lastSig = '';
+  let lastData = null;
+  let renderedCount = 0;
+
+  const $ = id => document.getElementById(id);
+
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderInline(text) {
+    let s = esc(text);
+    s = s.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+    return s;
+  }
+
+  function renderMd(md) {
+    if (!md) return '';
+    const src = String(md).replace(/\r\n/g, '\n');
+    const blocks = [];
+    // Protect fenced code blocks
+    const placeholder = src.replace(/```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+      const idx = blocks.length;
+      blocks.push('<pre><code>' + esc(code.replace(/\n$/, '')) + '</code></pre>');
+      return '\n@@BLOCK_' + idx + '@@\n';
+    });
+
+    const lines = placeholder.split('\n');
+    let out = [];
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (/^\s*@@BLOCK_(\d+)@@\s*$/.test(line)) {
+        out.push(blocks[Number(line.match(/@@BLOCK_(\d+)@@/)[1])]);
+        i++; continue;
+      }
+      if (/^\s*---+\s*$/.test(line)) {
+        out.push('<hr>'); i++; continue;
+      }
+      const hm = line.match(/^(#{1,4})\s+(.*)$/);
+      if (hm) {
+        const lvl = hm[1].length;
+        out.push(`<h${lvl}>${renderInline(hm[2])}</h${lvl}>`);
+        i++; continue;
+      }
+      if (/^\s*>\s?/.test(line)) {
+        const ql = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+          ql.push(renderInline(lines[i].replace(/^\s*>\s?/, '')));
+          i++;
+        }
+        out.push('<blockquote>' + ql.join('<br>') + '</blockquote>');
+        continue;
+      }
+      // Markdown table
+      if (line.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
+        const parseRow = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => renderInline(c.trim()));
+        const headers = parseRow(line);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].includes('|') && lines[i].trim() !== '') {
+          rows.push(parseRow(lines[i]));
+          i++;
+        }
+        let tbl = '<table><thead><tr>' + headers.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>';
+        for (const r of rows) {
+          tbl += '<tr>' + headers.map((_, ci) => `<td>${r[ci] || ''}</td>`).join('') + '</tr>';
+        }
+        tbl += '</tbody></table>';
+        out.push(tbl);
+        continue;
+      }
+      if (/^\s*[-*•]\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^\s*[-*•]\s+/.test(lines[i])) {
+          items.push('<li>' + renderInline(lines[i].replace(/^\s*[-*•]\s+/, '')) + '</li>');
+          i++;
+        }
+        out.push('<ul>' + items.join('') + '</ul>');
+        continue;
+      }
+      if (/^\s*\d+\.\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+          items.push('<li>' + renderInline(lines[i].replace(/^\s*\d+\.\s+/, '')) + '</li>');
+          i++;
+        }
+        out.push('<ol>' + items.join('') + '</ol>');
+        continue;
+      }
+      if (line.trim() === '') { i++; continue; }
+      const pl = [];
+      while (
+        i < lines.length && lines[i].trim() !== '' &&
+        !/^\s*(#{1,4}\s|>\s?|[-*•]\s|\d+\.\s|---+\s*$|@@BLOCK_)/.test(lines[i])
+      ) {
+        if (lines[i].includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) break;
+        pl.push(renderInline(lines[i]));
+        i++;
+      }
+      out.push('<p>' + pl.join('<br>') + '</p>');
+    }
+    return out.join('\n');
+  }
+
+  function nearBottom() {
+    return (window.innerHeight + window.scrollY) >= (document.body.scrollHeight - 140);
+  }
+
+  function render(data) {
+    lastData = data;
+    $('pageTitle').textContent = data.title || '双模型实时安全会诊直播间';
+
+    const dot = $('liveDot');
+    const st = $('statusPill');
+    dot.className = 'live-dot ' + (data.status || '');
+    st.className = 'pill status ' + (data.status || '');
+    const stMap = {
+      waiting: '🟡 待命 · 准备开聊',
+      running: '🟢 实时会诊进行中',
+      done: '✅ 会诊已完成',
+      error: '🔴 异常暂停'
+    };
+    st.textContent = stMap[data.status] || data.status || '待命中';
+
+    if (data.participants) {
+      $('leftModelPill').textContent = '✨ ' + (data.participants.left || 'Gemini 4 Neon');
+      $('rightModelPill').textContent = '🤖 ' + (data.participants.right || 'GPT');
+    }
+    $('clockText').textContent = '更新于 ' + (data.updatedAt || '--');
+    $('stageText').innerHTML = '<strong>当前进度：</strong>' + esc(data.stage || '等待启动');
+
+    const rw = $('roundsWrap');
+    rw.innerHTML = '';
+    (data.stages || []).forEach(s => {
+      const sp = document.createElement('span');
+      sp.className = 'round-chip ' + (s.state || '');
+      sp.textContent = s.label;
+      rw.appendChild(sp);
+    });
+
+    const msgs = data.messages || [];
+    const feed = $('feed');
+    const wasBottom = nearBottom();
+
+    if (msgs.length === 0) {
+      feed.innerHTML = '<div class="empty">直播间已就绪，回到主对话发一句「开始」后，双方每一轮的实时思考与交锋都会立刻出现在这里。</div>';
+      renderedCount = 0;
+    } else {
+      // Rebuild cleanly only if signature changed
+      const frag = document.createDocumentFragment();
+      for (const m of msgs) {
+        const card = document.createElement('div');
+        card.className = 'card role-' + (m.role || 'brief');
+        const icon = m.role === 'gemini' ? '✨' : m.role === 'gpt' ? '🤖' : m.role === 'final' ? '🏆' : '📋';
+        card.innerHTML =
+          '<div class="card-head">' +
+            '<div class="speaker">' + icon + ' ' + esc(m.speaker || m.role) +
+              (m.round ? '<span class="badge">' + esc(m.round) + '</span>' : '') +
+            '</div>' +
+            '<div class="card-meta">' +
+              (m.elapsed ? '<span>⏱ ' + esc(m.elapsed) + '</span>' : '') +
+              (m.time ? '<span>' + esc(m.time) + '</span>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="card-body">' + renderMd(m.content || '') + '</div>';
+        frag.appendChild(card);
+      }
+      feed.innerHTML = '';
+      feed.appendChild(frag);
+    }
+
+    const tb = $('thinkingBox');
+    if (data.thinking) {
+      tb.style.display = 'flex';
+      $('thinkingText').textContent = data.thinking;
+    } else {
+      tb.style.display = 'none';
+    }
+
+    const hasFinal = msgs.some(m => m.role === 'final');
+    $('copyFinalBtn').style.display = hasFinal ? 'inline-block' : 'none';
+
+    if (msgs.length > renderedCount) {
+      if (autoFollow && wasBottom) {
+        setTimeout(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }), 60);
+      } else if (renderedCount > 0) {
+        $('newToast').style.display = 'block';
+      }
+    }
+    renderedCount = msgs.length;
+  }
+
+  async function poll() {
+    try {
+      const res = await fetch(DATA_URL + '?ts=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) return;
+      const text = await res.text();
+      if (text === lastSig) return;
+      lastSig = text;
+      const data = JSON.parse(text);
+      render(data);
+    } catch (e) {
+      // silent retry next tick
+    }
+  }
+
+  $('followBtn').onclick = () => {
+    autoFollow = !autoFollow;
+    $('followBtn').textContent = '自动跟随：' + (autoFollow ? '开' : '关');
+    $('followBtn').classList.toggle('active', autoFollow);
+  };
+  $('refreshBtn').onclick = () => { lastSig = ''; poll(); };
+  $('newToast').onclick = () => {
+    $('newToast').style.display = 'none';
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  };
+  window.addEventListener('scroll', () => {
+    if (nearBottom()) $('newToast').style.display = 'none';
+  }, { passive: true });
+  $('copyFinalBtn').onclick = async () => {
+    if (!lastData) return;
+    const fin = (lastData.messages || []).find(m => m.role === 'final');
+    if (!fin) return;
+    try {
+      await navigator.clipboard.writeText(fin.content || '');
+      $('copyFinalBtn').textContent = '✅ 已复制终稿';
+      setTimeout(() => $('copyFinalBtn').textContent = '📋 复制终稿', 2000);
+    } catch (_) {
+      alert('请长按选中终稿卡片内容复制');
+    }
+  };
+
+  poll();
+  setInterval(poll, 1200);
+})();
+</script>
+</body>
+</html>

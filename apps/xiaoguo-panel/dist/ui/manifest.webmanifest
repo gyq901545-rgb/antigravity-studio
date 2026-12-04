@@ -1,0 +1,17 @@
+{
+  "name": "小果 TPS 遥测面板",
+  "short_name": "小果 TPS",
+  "description": "Antigravity 多槽位与 Relay 中转站 LLM 性能、上下文与掉缓存诊断面板",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0e13",
+  "theme_color": "#0b0e13",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+services:
+  antigravity-web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: antigravity-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-4099}:4099"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - AGY_BIND=0.0.0.0
+      - PORT=4099
+      - AGY_STATE_DIR=/data/antigravity-web
+    volumes:
+      - agy_state:/data/antigravity-web
+
+  xiaoguo-panel:
+    build:
+      context: .
+      dockerfile: Dockerfile.panel
+    container_name: xiaoguo-panel
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PANEL_PORT:-8787}:8787"
+    environment:
+      - PANEL_HOST=0.0.0.0
+      - PANEL_PORT=8787
+    volumes:
+      - agy_state:/root/.antigravity-web:ro
+
+volumes:
+  agy_state:

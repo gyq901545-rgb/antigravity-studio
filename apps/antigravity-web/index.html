@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="agy-ui-build" content="__AGY_UI_BUILD__">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#0a0d12">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Antigravity">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/png" href="/static/icon-192.png">
+<link rel="stylesheet" href="/static/vendor/katex/katex.min.css?v=font-swap-20261203">
+<link rel="stylesheet" href="/static/studio/studio.css?v=1">
+<script src="/static/vendor/markdown-it.min.js" defer></script>
+<script src="/static/vendor/katex/katex.min.js" defer></script>
+<script src="/static/vendor/katex/contrib/mhchem.min.js" defer></script>
+<script src="/static/math-render.js?v=5" defer></script>
+<script src="/static/artifact-preview.js?v=2" defer></script>
+<script src="/static/usage-ledger.js?v=1" defer></script>
+<title>Antigravity</title>
+<link rel="stylesheet" href="/static/base.css?v=1">
+<link rel="stylesheet" href="/static/themes.css?v=1">
+</head>
+<body>
+<div id="mask"></div>
+<div id="toast"></div>
+<button type="button" id="citePop" aria-label="引用选中内容到输入框">❝ 引用到输入框</button>
+
+<aside id="side">
+  <div class="side-top">
+    <div class="brand"><span class="dot" id="dot"></span><span>Antigravity</span>
+      <span style="flex:1"></span>
+      <span class="iconbtn" id="settingsBtn" style="width:28px;height:28px;font-size:14px">⚙</span>
+    </div>
+    <div class="new-row" style="display:flex;gap:6px;align-items:center">
+      <button class="btn primary" id="newBtn" style="flex:1">＋ 新对话</button>
+      <button class="btn ghost" id="newWtBtn" style="width:auto;padding:0 10px;white-space:nowrap" title="新建独立 Git Worktree 隔离会话（互不污染主目录）">🌿 隔离</button>
+    </div>
+  </div>
+  <div id="searchBox">
+    <span class="ic">🔍</span>
+    <input id="searchInput" placeholder="搜索会话…">
+  </div>
+  <div id="sessFilterBar" role="tablist" aria-label="标签与项目分组筛选"></div>
+  <div class="side-sec">会话</div>
+  <div id="sessList"></div>
+  <div class="side-bot">
+    <div class="row">
+      <button class="btn ghost sm" id="wbBtn">🤖 智体</button>
+      <button class="btn ghost sm" id="cmdBtn">/ 命令</button>
+      <button class="btn ghost sm" id="treeBtn">📁 文件</button>
+    </div>
+    <div class="row">
+      <button class="btn ghost sm" id="usageBtn">📊 用量</button>
+      <button class="btn ghost sm" id="jobBtn">⚙ 任务 <span id="jobDot"></span></button>
+      <button class="btn ghost sm" id="taskBtn">⏰ 定时</button>
+    </div>
+    <button class="btn ghost sm" id="accountQuotaBtn" style="min-height:44px;font-size:14px" title="查看所有账号的独立剩余额度">◉ 账号额度总览</button>
+    <button class="btn ghost sm" id="tpsBtn" style="min-height:40px;font-size:13.5px" title="打开小果 TPS 与多槽位/上下文/掉缓存可视化看板">⚡ TPS 看板</button>
+    <button class="btn ghost sm" id="relayBtn">⇄ 中转站</button>
+    <div class="acct-card" id="acctCard" title="账号与头像设置"></div>
+  </div>
+</aside>
+
+<div id="main">
+  <header>
+    <button class="iconbtn" id="menuBtn">☰</button>
+    <div class="h-title-group">
+      <span class="title" id="hTitle">新对话</span>
+      <button type="button" class="h-tag-pill" id="hTagBadge" style="display:none" title="点击切换当前会话标签或项目分组"></button>
+      <span class="h-cwd-hint" id="hCwdHint" style="display:none"></span>
+    </div>
+    <button type="button" class="wt-pill" id="wtBadge" style="display:none" title="独立 Git Worktree 会话（点此查看 Diff / 提交 / 开 PR）"></button>
+    <div class="sub-wrap" id="subPillWrap" style="display:none">
+      <button class="sub-pill" id="subPillBtn" title="查看子智能体与议会思考详情"><span class="sub-dot" id="subPillDot"></span><span id="subPillTxt">0 个子智能体</span> ▾</button>
+      <div class="sub-pop" id="subPop"></div>
+    </div>
+    <div class="rt-wrap" id="rtPillWrap">
+      <button type="button" class="rt-pill" id="rtPillBtn" aria-haspopup="true" aria-expanded="false" title="本机 Agent / 子智能体 / Colab GPU 状态">
+        <span class="rt-dot" id="rtPillDot"></span>
+        <span class="rt-txt" id="rtPillTxt">就绪</span>
+        <span class="rt-timer" id="rtPillTimer" style="display:none"></span>
+      </button>
+      <div class="float-pop rt-pop" id="rtPop" role="region" aria-label="本机与 Colab 运行态" aria-hidden="true"></div>
+    </div>
+    <div class="slot-wrap" id="slotPillWrap">
+      <button type="button" class="slot-pill" id="slotPillBtn" data-slot-idx="1" aria-haspopup="true" aria-expanded="false" title="官方账号槽位快切（免确认弹窗，严守国家硬锁）">
+        <span class="slot-bar" id="slotPillColor"></span>
+        <span class="slot-lbl" id="slotPillLbl">S1</span>
+        <span class="slot-reg" id="slotPillReg">直连</span>
+      </button>
+      <div class="float-pop slot-pop" id="slotPop" role="menu" aria-label="6 槽位快切" aria-hidden="true"></div>
+    </div>
+    <button type="button" class="iconbtn" id="wideToggleBtn" aria-pressed="false" title="聚焦阅读 (720px) / 开发宽屏切换"></button>
+    <button type="button" class="iconbtn" id="paletteTopBtn" title="打开主题调色板与装扮工作室"></button>
+    <button type="button" class="iconbtn" id="councilTopBtn" title="多模型实时讨论室（议会）"></button>
+    <button class="iconbtn" id="wbTopBtn" title="子智能体 / 技能 / 产物 / Diff" style="font-size:15px">🤖</button>
+    <button class="iconbtn" id="tpsTopBtn" title="打开小果 TPS 看板" style="font-size:15px">⚡</button>
+    <span class="modebadge" id="modeBadge" title="执行模式">default</span>
+    <select id="effortSel" title="推理强度 / 思考深度" style="display:none">
+      <option value="">思考:默认</option>
+      <option value="standard">标准(关思考)</option>
+      <option value="low">推理:低</option>
+      <option value="medium">推理:中</option>
+      <option value="high">扩展思考(高)</option>
+      <option value="xhigh">推理:极高</option>
+      <option value="max">推理:最高</option>
+    </select>
+    <div class="model-wrap" id="modelWrap">
+      <select id="model" class="model-native-hidden" aria-hidden="true" tabindex="-1"></select>
+      <button type="button" class="model-pill" id="modelPickerBtn" aria-haspopup="listbox" aria-expanded="false" title="选择模型">
+        <span class="model-pill-txt" id="modelPickerLbl">选择模型…</span>
+        <span class="model-pill-chev" id="modelPickerChev">▾</span>
+      </button>
+      <div class="float-pop model-pop" id="modelPop" role="listbox" aria-label="模型选择" aria-hidden="true"></div>
+    </div>
+  </header>
+  <div id="usageBar">
+    <span class="u" id="uCtxWrap">上下文 <b id="uCtx">未记录</b></span>
+    <span class="u"><b id="uIn">0</b> 输入</span>
+    <span class="u"><b id="uOut">0</b> 输出</span>
+    <span class="u"><b id="uCache">—</b> 缓存命中</span>
+    <button id="compactBtn" class="btn ghost sm" style="width:auto;padding:1px 7px;font-size:11px;border-radius:10px;line-height:1.4" title="用定制高保真压缩接管当前会话（原文落盘归档，官方与中转站通用，同窗口不丢记录）">📦 高保真压缩</button>
+    <button id="verifyModelBtn" class="btn ghost sm" style="width:auto;padding:1px 7px;font-size:11px;border-radius:10px;line-height:1.4" title="一键检测官方或中转站实际路由模型指纹（基于 lmfpd，免手动复制）">🧬 验真</button>
+    <span class="u" id="uQuota" style="cursor:pointer;display:none" title="点击查看全部额度">⚡ <b></b></span>
+    <span style="flex:1"></span>
+    <span class="u" id="uVision" style="display:none">🖼 <b>0</b></span>
+    <span class="u" id="uTot">0 tokens</span>
+  </div>
+  <div id="log"></div>
+  <button id="toBot" title="回到底部">↓</button>
+  <div id="acPop"></div>
+  <div id="chips"></div>
+  <div id="modeBar" style="display:flex;align-items:center;gap:8px;padding:4px 14px 2px;flex-wrap:wrap;font-size:12px">
+    <button type="button" class="btn ghost" id="modeSwitch" aria-haspopup="dialog" aria-controls="modePicker" title="点开选择后确认，误触不会立即切换">🛠️ Agent 工具 ▾</button>
+    <span id="modeHint" role="status" style="font-size:11px;color:var(--dim);margin-left:auto"></span>
+  </div>
+  <div id="cacheHint" role="status" style="display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 14px;background:rgba(122,162,247,.08);border-top:1px solid var(--line);font-size:12px;color:var(--dim)"><span id="cacheHintText" style="flex:1;min-width:180px"></span><button type="button" class="btn ghost sm" id="cacheHintNew">带摘要开新会话</button><button type="button" class="btn ghost sm" id="cacheHintIgnore">忽略</button></div>
+  <dialog id="modePicker" aria-labelledby="modePickerTitle" aria-describedby="modePickerNote">
+    <div class="mode-head"><b id="modePickerTitle">选择对话模式</b>
+      <button type="button" class="btn ghost mode-close" id="modePickerClose" aria-label="取消切换">✕</button></div>
+    <div class="mode-body">
+      <p class="mode-note" id="modePickerNote">选择后需点“确认切换”才生效。不更换模型或思考档位，不打断正在运行的任务。</p>
+      <fieldset><legend>对话方式</legend>
+        <label class="mode-choice"><input type="radio" name="next-chat-mode" value="agent"><span><b>🛠️ Agent 工具模式</b><small>可调用工具，执行文件、代码等任务。</small></span></label>
+        <label class="mode-choice"><input type="radio" name="next-chat-mode" value="chat"><span><b>💬 纯对话</b><small>不提供执行工具，适合讨论与问答。</small></span></label>
+        <label class="mode-choice"><input type="radio" name="next-chat-mode" value="plan"><span><b>📋 Plan 规划模式</b><small>先分析与规划，不直接修改文件。</small></span></label>
+      </fieldset>
+      <label class="mode-choice"><input type="checkbox" id="modeCouncilDraft"><span><b>⚖️ 下一条启用议会（一次）</b><small>多模型协作可能增加用量；发送后自动关闭。</small></span></label>
+    </div>
+    <div class="mode-foot"><button type="button" class="btn ghost" id="modePickerCancel" autofocus>取消</button>
+      <button type="button" class="btn primary" id="modePickerApply">确认切换</button></div>
+  </dialog>
+  <div id="busyBar" style="display:none;align-items:center;gap:6px;padding:5px 14px;background:rgba(122,162,247,.08);border-top:1px solid var(--line);font-size:12px;flex-wrap:wrap">
+    <span style="color:var(--acc);font-weight:600">⏳ 任务进行中，输入内容可直接插话不中断：</span>
+    <span style="flex:1"></span>
+    <button type="button" class="btn sm" id="steerBtn" style="width:auto;padding:3px 10px;border-radius:999px;background:var(--acc);border-color:var(--acc);color:#0b1020;font-weight:700" title="将输入框内容排入下一轮工具返回，不中断主任务平滑转向">📌 下步纠偏</button>
+    <button type="button" class="btn ghost sm" id="btwBtn" style="width:auto;padding:3px 10px;border-radius:999px;border-color:var(--ok);color:var(--ok)" title="只读旁路快问当前进度或顺便问题，不打断主任务也不污染主历史">💬 顺便问 (BTW)</button>
+  </div>
+  <footer>
+    <button class="attachbtn" id="attachBtn">＋</button>
+    <textarea id="inp" rows="1" placeholder="说点什么…" enterkeyhint="send"></textarea>
+    <div class="composer-action">
+      <button id="stop">停</button>
+      <button id="send">发送</button>
+    </div>
+  </footer>
+</div>
+
+
+<dialog id="executionModePicker" aria-labelledby="executionModeTitle" style="width:min(440px,calc(100vw - 24px));box-sizing:border-box;background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:20px">
+  <h3 id="executionModeTitle" style="margin:0 0 12px">官方执行策略</h3>
+  <p style="font-size:13px;line-height:1.6;color:var(--dim)">这里只改变官方工具执行策略，不更换模型或思考档位。对话模式和议会请使用输入框上方的模式入口。</p>
+  <select id="executionModeSelect" aria-label="执行策略" style="width:100%;min-height:48px;margin:8px 0 16px"></select>
+  <div style="display:flex;gap:12px"><button type="button" class="btn ghost" id="executionModeCancel" autofocus style="min-height:48px;flex:1">取消</button><button type="button" class="btn primary" id="executionModeApply" style="min-height:48px;flex:1">确认切换</button></div>
+</dialog>
+
+<input type="file" id="fileInput" multiple style="display:none">
+<input type="file" id="avatarInput" accept="image/*" style="display:none">
+
+<!-- 设置面板 -->
+<div class="panel" id="setPanel">
+  <div class="box">
+    <div class="hd"><b>设置</b><span style="flex:1"></span>
+      <button class="iconbtn" data-close="setPanel">✕</button></div>
+    <div class="bd" id="setBody"></div>
+    <div class="ft"><button class="btn primary" data-close="setPanel">完成</button></div>
+  </div>
+</div>
+
+<!-- 命令面板 -->
+<div class="panel" id="cmdPanel">
+  <div class="box">
+    <div class="hd"><b>斜杠命令</b>
+      <span style="font-size:12px;color:var(--dim2)">点一下填进输入框</span>
+      <span style="flex:1"></span>
+      <button class="iconbtn" data-close="cmdPanel">✕</button></div>
+    <div style="padding:8px 12px 0"><input class="inp2" id="cmdSearch"
+      placeholder="过滤命令…"></div>
+    <div id="cmdList"></div>
+  </div>
+</div>
+
+<!-- 文件树面板 -->
+<div class="panel" id="treePanel">
+  <div class="box">
+    <div class="hd"><b>文件</b>
+      <span style="font-size:12px;color:var(--dim2)" id="treePath"></span>
+      <span style="flex:1"></span>
+      <button class="iconbtn" data-close="treePanel">✕</button></div>
+    <div class="bd" id="treeBody"></div>
+  </div>
+</div>
+
+<!-- 智能体与工作台面板 -->
+<div class="panel" id="wbPanel">
+  <div class="box" style="max-width:780px">
+    <div class="hd"><b>🤖 智能体工作台</b>
+      <span style="font-size:12px;color:var(--dim2)">子智能体 · 技能 · 产物 · Diff</span>
+      <span style="flex:1"></span>
+      <button class="btn ghost sm" id="wbRefresh" style="width:auto">↻ 刷新</button>
+      <button class="iconbtn" data-close="wbPanel">✕</button></div>
+    <div class="wbtabs" id="wbTabs">
+      <div class="wbtab on" data-wbt="subagents">🤖 子智能体</div>
+      <div class="wbtab" data-wbt="skills">🧩 技能库</div>
+      <div class="wbtab" data-wbt="artifacts">📄 产物</div>
+      <div class="wbtab" data-wbt="memory">🧠 记忆</div>
+      <div class="wbtab" data-wbt="diff">🔀 Git 变更</div>
+    </div>
+    <div class="bd" id="wbBody"></div>
+  </div>
+</div>
+
+<!-- 子智能体与议会思考详情面板 -->
+<div class="panel" id="subPanel">
+  <div class="box" style="max-width:860px">
+    <div class="hd">
+      <b id="subPanelTitle">🤖 子智能体思考详情</b>
+      <span id="subPanelBadges" style="display:flex;gap:5px;flex-wrap:wrap"></span>
+      <span style="flex:1"></span>
+      <button class="btn ghost sm" id="subPanelRefresh" style="width:auto">↻ 刷新</button>
+      <button class="iconbtn" data-close="subPanel">✕</button>
+    </div>
+    <div class="bd" id="subPanelBody"></div>
+  </div>
+</div>
+
+<!-- 定时任务面板 -->
+<div class="panel" id="taskPanel">
+  <div class="box" style="max-width:660px">
+    <div class="hd"><b>定时任务</b>
+      <span style="flex:1"></span>
+      <button class="iconbtn" data-close="taskPanel">✕</button></div>
+    <div class="bd" id="taskBody"></div>
+    <div class="ft" style="flex-direction:column;align-items:stretch;gap:8px">
+      <input id="tkName" class="in" placeholder="名称（可选）">
+      <input id="tkPayload" class="in" placeholder="要执行的命令，或要问 AI 的话">
+      <div style="display:flex;gap:8px">
+        <select id="tkKind" class="in" style="flex:1">
+          <option value="bash">跑命令</option>
+          <option value="prompt">问 AI</option>
+        </select>
+        <select id="tkEvery" class="in" style="flex:1">
+          <option value="5m">每 5 分钟</option>
+          <option value="30m">每 30 分钟</option>
+          <option value="1h" selected>每 1 小时</option>
+          <option value="6h">每 6 小时</option>
+          <option value="1d">每天</option>
+        </select>
+        <button class="btn" id="tkAdd">添加</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 后台任务面板 -->
+<div class="panel" id="jobPanel">
+  <div class="box" style="max-width:720px">
+    <div class="hd"><b>后台任务</b>
+      <span style="font-size:12px;color:var(--dim2)" id="jobCount"></span>
+      <span style="flex:1"></span>
+      <button class="iconbtn" data-close="jobPanel">✕</button></div>
+    <div class="bd" id="jobBody"></div>
+    <div class="ft">
+      <button class="btn" id="jobClean">清理已结束</button>
+      <button class="btn" id="jobRefresh">↻ 刷新</button>
+    </div>
+  </div>
+</div>
+
+<!-- 小果 TPS 看板页内浮窗 (零 iframe 原生 Shadow DOM，兼容严格 Nginx/CSP DENY) -->
+<div class="panel" id="tpsPanel">
+  <div class="box" style="max-width:96vw;width:1280px;height:90vh;max-height:92vh;display:flex;flex-direction:column">
+    <div class="hd" style="flex:0 0 auto;gap:8px">
+      <button class="btn ghost sm" id="tpsBackBtn" data-close="tpsPanel" style="width:auto;padding:4px 10px">← 返回对话</button>
+      <b>⚡ 小果 TPS 看板</b>
+      <span style="font-size:12px;color:var(--dim2)">多槽位 · 上下文拆解 · 掉缓存诊断</span>
+      <span style="flex:1"></span>
+      <button class="btn ghost sm" id="tpsPopBtn" style="width:auto;padding:4px 10px" title="在新标签页中独立打开">↗ 新窗</button>
+      <button class="iconbtn" data-close="tpsPanel" title="关闭并返回对话">✕</button>
+    </div>
+    <div class="bd" style="padding:0;flex:1;overflow:hidden;min-height:0">
+      <div id="tpsHost" style="width:100%;height:100%;overflow:auto;background:#0c0f14"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 用量面板 -->
+<div class="panel" id="usagePanel">
+  <div class="box" style="max-width:680px">
+    <div class="hd"><b>用量统计</b>
+      <span style="font-size:12px;color:var(--dim2)">官方时间窗 / 会话累计</span>
+      <span style="flex:1"></span>
+      <button class="iconbtn" data-close="usagePanel">✕</button></div>
+    <div class="bd" id="usageBody"></div>
+  </div>
+</div>
+
+<!-- 模型路由指纹验真面板 -->
+<div class="panel" id="verifyPanel">
+  <div class="box" style="max-width:680px">
+    <div class="hd"><b>🧬 模型路由指纹验真</b>
+      <span style="font-size:12px;color:var(--dim2)" id="vfBankVer">基于 lmfpd 开源指纹库</span>
+      <span style="flex:1"></span>
+      <button class="iconbtn" data-close="verifyPanel">✕</button></div>
+    <div class="bd" style="gap:11px">
+      <div class="vf-card">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">
+          <div>
+            <span class="lbl2">待测模型（官方 / 中转站）</span>
+            <select class="inp2" id="vfModelSel"></select>
+          </div>
+          <div id="vfSlotWrap">
+            <span class="lbl2">官方槽位（严守国家硬锁）</span>
+            <select class="inp2" id="vfSlotSel"></select>
+          </div>
+          <div>
+            <span class="lbl2">检测轮数（每轮 3 样本）</span>
+            <select class="inp2" id="vfRoundsSel">
+              <option value="1">1 轮 · 快速检测 (~25s)</option>
+              <option value="2">2 轮 · 交叉确认 (~50s)</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="vfStartBtn" style="width:auto;padding:7px 16px">🧬 开始一键验真</button>
+          <span id="vfMetaHint" style="font-size:11.5px;color:var(--dim2)">官方模式不传 --agent（1x 原价），空目录纯文本采样不触发风控。</span>
+        </div>
+      </div>
+      <div id="vfResultBox"></div>
+      <div id="vfHistWrap" style="display:none;flex-direction:column;gap:6px">
+        <div style="font-size:12px;font-weight:600;color:var(--dim)">最近验真记录</div>
+        <div id="vfHistList" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 中转站面板 -->
+<div class="panel" id="relayPanel">
+  <div class="box">
+    <div class="hd"><b>中转站直连</b>
+      <span style="font-size:12px;color:var(--dim2)">绕过 Google 锁定</span>
+      <span style="flex:1"></span>
+      <button class="iconbtn" data-close="relayPanel">✕</button></div>
+    <div class="bd" id="relayBody"></div>
+    <div class="ft">
+      <button class="btn" id="relayAdd">＋ 添加上游</button>
+      <button class="btn ghost" id="relayAddBridge" title="预填 Gemini Bridge + XML 零格式税引擎模板">🧩 +Bridge预设</button>
+      <button class="btn primary" id="relaySave">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- 独立 Git Worktree 隔离会话面板 -->
+<div class="panel" id="wtPanel">
+  <div class="box" style="max-width:540px;height:auto;max-height:85dvh">
+    <div class="hd"><b>🌿 新建 Git Worktree 隔离会话</b>
+      <span style="flex:1"></span>
+      <button class="iconbtn" data-close="wtPanel">✕</button></div>
+    <div class="bd" style="gap:10px">
+      <div style="font-size:12px;color:var(--dim2);line-height:1.5">
+        为新会话创建独立的 Git 分支与工作目录副本（<code>/root/.antigravity-web/worktrees/</code>），官方模型与中转站工具均在隔离副本内执行，绝不污染主分支。
+      </div>
+      <div>
+        <span class="lbl2">Git 仓库目录</span>
+        <input class="inp2" id="wtDirInp" placeholder="/root/Documents/deepseek-harness/default-workspace/antigravity-web">
+      </div>
+      <div>
+        <span class="lbl2">新分支名（留空自动生成 agy/wt-...）</span>
+        <input class="inp2" id="wtBranchInp" placeholder="feat/my-change">
+      </div>
+      <div>
+        <span class="lbl2">基准分支 / Commit（留空默认当前 HEAD）</span>
+        <input class="inp2" id="wtBaseInp" placeholder="HEAD">
+      </div>
+      <div id="wtErrBox" style="display:none;font-size:12px;color:var(--err);background:rgba(255,95,109,.1);border:1px solid rgba(255,95,109,.35);border-radius:8px;padding:7px 9px"></div>
+    </div>
+    <div class="ft">
+      <button class="btn ghost" data-close="wtPanel">取消</button>
+      <button class="btn primary" id="wtCreateGo">🌿 创建隔离 Worktree 并开启会话</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/model-dispatch.js?v=b9629aeefe60"></script>
+<script src="/static/model-selection.js?v=1"></script>
+<script src="/static/task-spaces.js"></script>
+<script src="/static/account-quota.js?v=1"></script>
+<script src="/static/app-studio.ebf78f93.js" data-agy-studio-bundle></script>
+<script src="/static/studio/studio-ui.js?v=1"></script>
+</body>
+</html>

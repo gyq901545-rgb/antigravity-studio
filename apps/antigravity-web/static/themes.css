@@ -1,0 +1,625 @@
+/* ==========================================================================
+   Antigravity Single Source of Truth — Color Tokens & Editorial Typography
+   Phase 1.5: 15 Open-Source Themes + OKLCH color-mix() Accent Engine
+              + Focused Reading (720px) / Wide Dev (html.wide-mode) CSS Hooks
+   Load order: katex.min.css -> studio.css -> base.css -> themes.css
+   ========================================================================== */
+
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --day-theme-hint: light;
+  --night-theme-hint: dark;
+
+  /* Core dark surfaces (Obsidian Studio — no pure #000 halation) */
+  --bg: #0a0d14;
+  --bg2: #111520;
+  --bg3: #171d2b;
+  --bg4: #1f2738;
+  --side-bg: #0c1018;
+  --code-bg: #0c0f17;
+  --line: rgba(226, 232, 240, 0.08);
+  --line2: rgba(226, 232, 240, 0.14);
+
+  /* Text hierarchy (WCAG AA+ contrast) */
+  --txt: #edf0f7;
+  --text: var(--txt);
+  --fg: var(--txt);
+  --dim: #9aa6bc;
+  --dim2: #6b7891;
+
+  /* Theme accent + OKLCH dynamic derivations (JS only sets --user-acc) */
+  --theme-acc: #6e7bf2;
+  --acc: var(--user-acc, var(--theme-acc));
+  --acc2: color-mix(in oklch, var(--acc) 84%, white 16%);
+  --acc-grad: linear-gradient(135deg, var(--acc) 0%, color-mix(in oklch, var(--acc) 84%, black 16%) 100%);
+  --acc-soft: color-mix(in oklch, var(--acc) 15%, transparent);
+  --acc-border: color-mix(in oklch, var(--acc) 32%, transparent);
+  --acc-ring: color-mix(in oklch, var(--acc) 40%, transparent);
+
+  /* User message surface derived from active accent */
+  --user: color-mix(in oklch, var(--acc) 16%, var(--bg2));
+  --user-grad: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--acc) 22%, var(--bg2)) 0%,
+    color-mix(in oklch, var(--acc) 11%, var(--bg2)) 100%
+  );
+  --user-border: color-mix(in oklch, var(--acc) 32%, transparent);
+
+  /* Semantic status colors (strictly separated from brand/user accent) */
+  --info: #5aa7ff;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --err: #f87171;
+
+  /* 6-slot account badges (Purple / Cyan / Indigo / Rose / Gold / Pine) */
+  --slot-1: #a78bfa;
+  --slot-2: #22d3ee;
+  --slot-3: #6366f1;
+  --slot-4: #fb7185;
+  --slot-5: #f59e0b;
+  --slot-6: #10b981;
+
+  /* Reading width tokens (Focused 720px vs html.wide-mode 1280px) */
+  --reading-max-w: 720px;
+  --wide-max-w: 1280px;
+  --code-fs: 14px;
+
+  /* Emil Design-Eng custom easing curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ========================= Dark Themes (10) ========================= */
+
+/* 2. Nordic Midnight — 极夜蓝 */
+html[data-theme="midnight"] {
+  color-scheme: dark;
+  --bg: #070b14;
+  --bg2: #0d1424;
+  --bg3: #131d32;
+  --bg4: #1a2843;
+  --side-bg: #090e1a;
+  --code-bg: #090f1d;
+  --line: rgba(148, 184, 255, 0.10);
+  --line2: rgba(148, 184, 255, 0.17);
+  --txt: #e6eefc;
+  --dim: #92a8ca;
+  --dim2: #61789c;
+  --theme-acc: #5b9bff;
+  --glass: rgba(12, 18, 32, 0.80);
+  --glass-strong: rgba(10, 15, 28, 0.92);
+}
+
+/* 3. Emerald Pine — 松石绿 */
+html[data-theme="forest"] {
+  color-scheme: dark;
+  --bg: #08100e;
+  --bg2: #0f1a17;
+  --bg3: #152520;
+  --bg4: #1d312b;
+  --side-bg: #0a1411;
+  --code-bg: #0a1310;
+  --line: rgba(110, 231, 183, 0.09);
+  --line2: rgba(110, 231, 183, 0.16);
+  --txt: #e6f4f0;
+  --dim: #8eb3a8;
+  --dim2: #5d8277;
+  --theme-acc: #2ec492;
+  --glass: rgba(14, 23, 21, 0.80);
+  --glass-strong: rgba(12, 20, 18, 0.92);
+}
+
+/* 4. Warm Dusk — 暮光暖金 */
+html[data-theme="sunset"] {
+  color-scheme: dark;
+  --bg: #110c0f;
+  --bg2: #1a1318;
+  --bg3: #241a21;
+  --bg4: #2f222b;
+  --side-bg: #140e12;
+  --code-bg: #140e13;
+  --line: rgba(251, 191, 36, 0.10);
+  --line2: rgba(251, 191, 36, 0.17);
+  --txt: #f5eee9;
+  --dim: #b8a2a8;
+  --dim2: #856f75;
+  --theme-acc: #e59352;
+  --glass: rgba(24, 18, 22, 0.80);
+  --glass-strong: rgba(22, 16, 20, 0.92);
+}
+
+/* 5. Catppuccin Mocha — 柔和深紫摩卡 */
+html[data-theme="catppuccin-mocha"] {
+  color-scheme: dark;
+  --bg: #1e1e2e;
+  --bg2: #242437;
+  --bg3: #313244;
+  --bg4: #45475a;
+  --side-bg: #181825;
+  --code-bg: #181825;
+  --line: rgba(205, 214, 244, 0.10);
+  --line2: rgba(205, 214, 244, 0.18);
+  --txt: #cdd6f4;
+  --dim: #a6adc8;
+  --dim2: #7f849c;
+  --theme-acc: #cba6f7;
+  --ok: #a6e3a1;
+  --warn: #f9e2af;
+  --err: #f38ba8;
+  --glass: rgba(30, 30, 46, 0.82);
+  --glass-strong: rgba(24, 24, 37, 0.92);
+}
+
+/* 6. Nord — 北欧冰川灰蓝 */
+html[data-theme="nord"] {
+  color-scheme: dark;
+  --bg: #2e3440;
+  --bg2: #353c4a;
+  --bg3: #3b4252;
+  --bg4: #434c5e;
+  --side-bg: #272c36;
+  --code-bg: #272d38;
+  --line: rgba(216, 222, 233, 0.11);
+  --line2: rgba(216, 222, 233, 0.19);
+  --txt: #eceff4;
+  --dim: #c3ccd9;
+  --dim2: #929fb3;
+  --theme-acc: #88c0d0;
+  --ok: #a3be8c;
+  --warn: #ebcb8b;
+  --err: #bf616a;
+  --glass: rgba(46, 52, 64, 0.84);
+  --glass-strong: rgba(39, 44, 54, 0.94);
+}
+
+/* 7. Tokyo Night — 东京霓虹夜 */
+html[data-theme="tokyo-night"] {
+  color-scheme: dark;
+  --bg: #1a1b26;
+  --bg2: #1f2335;
+  --bg3: #24283b;
+  --bg4: #2f3549;
+  --side-bg: #16161e;
+  --code-bg: #16161e;
+  --line: rgba(192, 202, 245, 0.10);
+  --line2: rgba(192, 202, 245, 0.17);
+  --txt: #c0caf5;
+  --dim: #9aa5ce;
+  --dim2: #6b7499;
+  --theme-acc: #7aa2f7;
+  --ok: #9ece6a;
+  --warn: #e0af68;
+  --err: #f7768e;
+  --glass: rgba(26, 27, 38, 0.82);
+  --glass-strong: rgba(22, 22, 30, 0.92);
+}
+
+/* 8. Gruvbox Dark — 复古暖褐护眼 */
+html[data-theme="gruvbox-dark"] {
+  color-scheme: dark;
+  --bg: #282828;
+  --bg2: #32302f;
+  --bg3: #3c3836;
+  --bg4: #504945;
+  --side-bg: #1d2021;
+  --code-bg: #1d2021;
+  --line: rgba(235, 219, 178, 0.11);
+  --line2: rgba(235, 219, 178, 0.19);
+  --txt: #ebdbb2;
+  --dim: #d5c4a1;
+  --dim2: #a89984;
+  --theme-acc: #fabd2f;
+  --ok: #b8bb26;
+  --warn: #fe8019;
+  --err: #fb4934;
+  --glass: rgba(40, 40, 40, 0.84);
+  --glass-strong: rgba(29, 32, 33, 0.93);
+}
+
+/* 9. Rosé Pine — 玫瑰松针 */
+html[data-theme="rose-pine"] {
+  color-scheme: dark;
+  --bg: #191724;
+  --bg2: #1f1d2e;
+  --bg3: #26233a;
+  --bg4: #312e47;
+  --side-bg: #15131f;
+  --code-bg: #15131f;
+  --line: rgba(224, 222, 244, 0.10);
+  --line2: rgba(224, 222, 244, 0.18);
+  --txt: #e0def4;
+  --dim: #a9a4c4;
+  --dim2: #7e7999;
+  --theme-acc: #ebbcba;
+  --ok: #9ccfd8;
+  --warn: #f6c177;
+  --err: #eb6f92;
+  --glass: rgba(25, 23, 36, 0.84);
+  --glass-strong: rgba(21, 19, 31, 0.93);
+}
+
+/* 10. Kanagawa — 浮世绘神奈川浪（高对比优化） */
+html[data-theme="kanagawa"] {
+  color-scheme: dark;
+  --bg: #181822;
+  --bg2: #20202c;
+  --bg3: #292938;
+  --bg4: #363649;
+  --side-bg: #14141c;
+  --code-bg: #12121a;
+  --line: rgba(232, 227, 204, 0.13);
+  --line2: rgba(232, 227, 204, 0.22);
+  --txt: #e8e3cc;
+  --dim: #c2bea4;
+  --dim2: #94907e;
+  --theme-acc: #82a4e6;
+  --ok: #98bb6c;
+  --warn: #e6c384;
+  --err: #e46876;
+  --glass: rgba(24, 24, 34, 0.80);
+  --glass-strong: rgba(20, 20, 28, 0.90);
+}
+
+/* ========================= Light Themes (5) ========================= */
+
+/* Shared light-theme OKLCH derivation overrides */
+html[data-theme="light"],
+html[data-theme="warm-paper"],
+html[data-theme="catppuccin-latte"],
+html[data-theme="rose-pine-dawn"],
+html[data-theme="solarized-light"] {
+  color-scheme: light;
+  --acc2: color-mix(in oklch, var(--acc) 84%, black 16%);
+  --acc-grad: linear-gradient(135deg, var(--acc) 0%, color-mix(in oklch, var(--acc) 84%, black 16%) 100%);
+  --acc-soft: color-mix(in oklch, var(--acc) 11%, transparent);
+  --acc-border: color-mix(in oklch, var(--acc) 26%, transparent);
+  --acc-ring: color-mix(in oklch, var(--acc) 32%, transparent);
+  --user: color-mix(in oklch, var(--acc) 12%, var(--bg2));
+  --user-grad: linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--acc) 15%, var(--bg2)) 0%,
+    color-mix(in oklch, var(--acc) 8%, var(--bg2)) 100%
+  );
+  --user-border: color-mix(in oklch, var(--acc) 24%, transparent);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --shadow-float: 0 12px 32px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(15, 23, 42, 0.08);
+}
+
+/* 11. Porcelain Light — 温润白瓷日间 */
+html[data-theme="light"] {
+  --bg: #f6f7fb;
+  --bg2: #ffffff;
+  --bg3: #eef1f7;
+  --bg4: #e4e9f2;
+  --side-bg: #f0f2f8;
+  --code-bg: #f1f4fa;
+  --line: rgba(15, 23, 42, 0.09);
+  --line2: rgba(15, 23, 42, 0.15);
+  --txt: #121826;
+  --dim: #4c596e;
+  --dim2: #758399;
+  --theme-acc: #4f5de8;
+  --ok: #059669;
+  --warn: #d97706;
+  --err: #dc2626;
+  --glass: rgba(255, 255, 255, 0.84);
+  --glass-strong: rgba(255, 255, 255, 0.95);
+}
+
+/* 12. Warm Paper — 暖米白护眼纸张 */
+html[data-theme="warm-paper"] {
+  --bg: #f7f5f0;
+  --bg2: #fbfaf6;
+  --bg3: #eeeae1;
+  --bg4: #e4dfd3;
+  --side-bg: #f1eee6;
+  --code-bg: #efeae0;
+  --line: rgba(43, 43, 43, 0.10);
+  --line2: rgba(43, 43, 43, 0.17);
+  --txt: #2b2b2b;
+  --dim: #5c574f;
+  --dim2: #857f75;
+  --theme-acc: #3b6ea5;
+  --ok: #2e7d5b;
+  --warn: #b4690e;
+  --err: #c23b3b;
+  --glass: rgba(251, 250, 246, 0.86);
+  --glass-strong: rgba(251, 250, 246, 0.96);
+}
+
+/* 13. Catppuccin Latte — 轻拿铁 */
+html[data-theme="catppuccin-latte"] {
+  --bg: #eff1f5;
+  --bg2: #f8f9fc;
+  --bg3: #e6e9ef;
+  --bg4: #dce0e8;
+  --side-bg: #e6e9ef;
+  --code-bg: #e6e9ef;
+  --line: rgba(76, 79, 105, 0.12);
+  --line2: rgba(76, 79, 105, 0.20);
+  --txt: #4c4f69;
+  --dim: #5c5f77;
+  --dim2: #7c7f93;
+  --theme-acc: #8839ef;
+  --ok: #40a02b;
+  --warn: #df8e1d;
+  --err: #d20f39;
+  --glass: rgba(248, 249, 252, 0.85);
+  --glass-strong: rgba(248, 249, 252, 0.95);
+}
+
+/* 14. Rosé Pine Dawn — 晨曦玫瑰纸 */
+html[data-theme="rose-pine-dawn"] {
+  --bg: #faf4ed;
+  --bg2: #fffaf3;
+  --bg3: #f2e9e1;
+  --bg4: #e8ded4;
+  --side-bg: #f4ede8;
+  --code-bg: #f2e9e1;
+  --line: rgba(87, 82, 121, 0.12);
+  --line2: rgba(87, 82, 121, 0.20);
+  --txt: #575279;
+  --dim: #6e6a86;
+  --dim2: #8a859e;
+  --theme-acc: #907aa9;
+  --ok: #286983;
+  --warn: #ea9d34;
+  --err: #b4637a;
+  --glass: rgba(255, 250, 243, 0.86);
+  --glass-strong: rgba(255, 250, 243, 0.96);
+}
+
+/* 15. Solarized Light — 经典科学护眼米黄 */
+html[data-theme="solarized-light"] {
+  --bg: #fdf6e3;
+  --bg2: #fffbf0;
+  --bg3: #eee8d5;
+  --bg4: #e3dcc6;
+  --side-bg: #f5eedb;
+  --code-bg: #eee8d5;
+  --line: rgba(101, 123, 131, 0.16);
+  --line2: rgba(101, 123, 131, 0.25);
+  --txt: #3a4c52;
+  --dim: #586e75;
+  --dim2: #7b8f96;
+  --theme-acc: #268bd2;
+  --ok: #6c8a00;
+  --warn: #b58900;
+  --err: #dc322f;
+  --glass: rgba(253, 246, 227, 0.88);
+  --glass-strong: rgba(253, 246, 227, 0.96);
+}
+
+/* ==========================================================================
+   Dynamic OKLCH Accent & Dual-Mode Editorial Typography
+   ========================================================================== */
+
+/* Focus ring & selection derived dynamically from OKLCH --acc */
+:focus-visible {
+  outline-color: var(--acc);
+}
+
+::selection {
+  background: color-mix(in oklch, var(--acc) 28%, transparent);
+}
+
+/* Code blocks & inline code automatically adapt to all 15 themes */
+#log .msg.a .bub pre,
+#log .msg.a .bub pre.code-pre {
+  background: var(--code-bg) !important;
+  border: 1px solid var(--line2) !important;
+  border-radius: 12px !important;
+}
+
+#log .msg.a .bub code {
+  background: color-mix(in oklch, var(--acc) 12%, transparent) !important;
+  border-color: color-mix(in oklch, var(--acc) 22%, transparent) !important;
+}
+
+#log .msg.a .bub pre code {
+  background: transparent !important;
+  border: none !important;
+  font-size: var(--code-fs, 14px);
+}
+
+/* Focused reading column (720px centered) vs Wide developer mode (html.wide-mode) */
+#log .msg {
+  max-width: min(var(--reading-max-w, 720px), var(--mw, 100%)) !important;
+  transition: max-width 0.18s ease;
+}
+
+html.wide-mode #log .msg {
+  max-width: min(var(--wide-max-w, 1280px), var(--mw, 100%)) !important;
+}
+
+/* Editorial assistant stream: breathable typography & crisp math/chemistry scaling */
+#log .msg.a .bub {
+  line-height: 1.72 !important;
+  letter-spacing: 0.008em;
+  text-autospace: normal;
+}
+
+#log .msg.a .bub p {
+  margin: 0.62em 0;
+}
+
+#log .msg.a .bub hr {
+  border-top: 1px solid var(--line);
+  margin: 1.15em 0;
+}
+
+#log .msg .bub .katex {
+  font-size: 1.06em;
+}
+
+#log .msg .bub .katex-display {
+  font-size: 1.12em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+/* iPad / touch tablet legibility floor (>= 16px body text) */
+@media (pointer: coarse) and (min-width: 600px) {
+  #log .msg .bub {
+    font-size: max(var(--fs, 16px), 16px);
+  }
+}
+
+/* Ensure settings theme grid wraps neatly for 15 themes */
+#thBox {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)) !important;
+  gap: 8px !important;
+}
+
+/* ==========================================================================
+   Phase 5a: Fixed Anti-Jank Wallpaper, Heavy-Blur Degradation & Mascot Layer
+   ========================================================================== */
+
+#chatWallpaperLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+}
+
+#chatWallpaperLayer .wp-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: opacity;
+}
+
+#chatWallpaperLayer .wp-scrim {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+html.has-wallpaper #main {
+  background: transparent !important;
+}
+
+html.has-wallpaper #log .msg.a .bub {
+  background: color-mix(in oklch, var(--bg2) var(--panel-opacity-pct, 62%), transparent) !important;
+  backdrop-filter: var(--panel-blur, none) !important;
+  -webkit-backdrop-filter: var(--panel-blur, none) !important;
+  border: 1px solid color-mix(in oklch, var(--acc) 32%, var(--line2)) !important;
+  border-radius: 16px !important;
+  padding: 12px 16px !important;
+}
+
+html.has-custom-bubble #log .msg.u .bub,
+html.has-custom-bubble #log .msg.a .bub {
+  background: color-mix(in oklch, var(--custom-bubble-bg) var(--panel-opacity-pct, 62%), transparent) !important;
+  border: 1px solid color-mix(in oklch, var(--custom-bubble-bg) 58%, var(--acc-border, var(--line2))) !important;
+  backdrop-filter: var(--panel-blur, none) !important;
+  -webkit-backdrop-filter: var(--panel-blur, none) !important;
+  border-radius: 16px !important;
+}
+
+html.has-custom-bubble #log .msg.a .bub {
+  padding: 12px 16px !important;
+}
+
+html.has-custom-composer #stComposerDock {
+  background: color-mix(in oklch, var(--custom-composer-bg) var(--panel-opacity-pct, 62%), transparent) !important;
+  border-color: color-mix(in oklch, var(--custom-composer-bg) 55%, var(--acc-border, var(--line2))) !important;
+}
+
+html.has-wallpaper #main,
+html.has-wallpaper #side {
+  position: relative;
+  z-index: 1;
+}
+
+/* Heavy-blur wallpaper degradation: disable stacked backdrop-filter to prevent iPad frame drops */
+html.wallpaper-heavy-blur #main > header,
+html.wallpaper-heavy-blur #stComposerDock,
+html.wallpaper-heavy-blur #stInspector,
+html.wallpaper-heavy-blur #themeDrawer,
+html.wallpaper-heavy-blur .float-pop,
+html.wallpaper-heavy-blur .panel,
+html.wallpaper-heavy-blur .panel .box,
+html.wallpaper-heavy-blur #toBot,
+html.wallpaper-heavy-blur #log .msg.a .bub,
+body.wallpaper-heavy-blur #main > header,
+body.wallpaper-heavy-blur #stComposerDock,
+body.wallpaper-heavy-blur #themeDrawer,
+body.wallpaper-heavy-blur .float-pop {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--bg2) !important;
+}
+
+/* Companion Mascot Layer: strictly non-blocking pointer-events: none */
+#chatMascotLayer {
+  position: fixed;
+  right: 18px;
+  bottom: 92px;
+  z-index: 4;
+  pointer-events: none !important;
+  user-select: none;
+  display: none;
+  width: var(--mascot-size, 96px);
+  height: var(--mascot-size, 96px);
+}
+
+#chatMascotLayer[data-anchored="dock"][data-style="peek"] {
+  position: absolute;
+  right: 20px;
+  bottom: calc(100% - 14px);
+}
+
+#chatMascotLayer[data-anchored="dock"][data-style="badge"] {
+  position: absolute;
+  right: 16px;
+  bottom: calc(100% - var(--mascot-size, 96px) * 0.34);
+  border-radius: 50%;
+  background: var(--glass-strong);
+  border: 2px solid var(--acc-border, var(--line2));
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), var(--highlight);
+  overflow: hidden;
+  padding: 4px;
+}
+
+#chatMascotLayer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0.96;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.3));
+  pointer-events: none !important;
+}
+
+#chatMascotLayer[data-style="badge"] img {
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  filter: none;
+}
+
+.msg .who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.msg .who .av {
+  width: var(--chat-av-size, 28px);
+  height: var(--chat-av-size, 28px);
+  flex: 0 0 auto;
+}
+
+.av.ai.av-rounded {
+  border-radius: 26% !important;
+}
