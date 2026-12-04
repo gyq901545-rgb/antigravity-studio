@@ -4,12 +4,14 @@
 
 **全能本地自托管 AI 协作工作台 · 多模型中转网关 · 实时 AG-UI 议会室 · 小果 TPS 性能遥测看板**
 
-**[English](./README.md)** | **简体中文**
+**[English](./README.md)** | **简体中文** | **[项目官网与文档站](https://gyq901545-rgb.github.io/antigravity-studio/)**
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Node.js 22.5+](https://img.shields.io/badge/Node.js-22.5%2B-339933.svg)](https://nodejs.org/)
 [![MCP Ready](https://img.shields.io/badge/MCP-Relay%20%26%20Toolkit-6E56CF.svg)](#3-配套-mcp-插件-plugins)
+
+Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API · Zero Data Retention)
 
 </div>
 
@@ -33,7 +35,7 @@
 
 | 暗夜黑猫 | 银发少女 | 围巾柴犬 | 粉发猫娘 | 像素三花猫 |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="apps/antigravity-web/static/mascots/mascot_black_cat.png" width="96" alt="Black Cat" /> | <img src="apps/antigravity-web/static/mascots/mascot_silver_girl.png" width="96" alt="Silver Girl" /> | <img src="apps/antigravity-web/static/mascots/mascot_shiba.png" width="96" alt="Shiba" /> | <img src="apps/antigravity-web/static/mascots/mascot_catgirl.png" width="96" alt="Catgirl" /> | <img src="apps/antigravity-web/static/mascots/mascot_pixel_cat.png" width="96" alt="Pixel Cat" /> |
+| <img src="apps/antigravity-web/static/mascots/black-cat.png" width="96" alt="Black Cat" /> | <img src="apps/antigravity-web/static/mascots/silver-girl.png" width="96" alt="Silver Girl" /> | <img src="apps/antigravity-web/static/mascots/shiba.png" width="96" alt="Shiba" /> | <img src="apps/antigravity-web/static/mascots/catgirl.png" width="96" alt="Catgirl" /> | <img src="apps/antigravity-web/static/mascots/pixel-cat.png" width="96" alt="Pixel Cat" /> |
 
 ---
 
@@ -92,9 +94,10 @@ docker compose up -d --build
 
 ---
 
-## 开源协议与致谢
+## 赞助致谢与开源协议
 
-本项目整体采用 **[GNU General Public License v3.0 (GPL-3.0)](./LICENSE)** 协议开源。
-
+- Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API · Zero Data Retention)
 - `apps/antigravity-web`、`plugins/relay-agents` 与 `plugins/ag-toolkit` 为原创开发模块；
 - `apps/xiaoguo-panel` 基于外部 GPL-3.0 开源 TPS 面板项目二次开发并深度扩展，完整保留其原 [GPL-3.0 LICENSE](./apps/xiaoguo-panel/LICENSE) 与演进记录，特此向原作者致谢。
+
+本项目整体采用 **[GNU General Public License v3.0 (GPL-3.0)](./LICENSE)** 协议开源。

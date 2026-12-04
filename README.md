@@ -4,12 +4,14 @@
 
 **Self-Hosted AI Collaboration Studio · Multi-Model Relay Gateway · Live AG-UI Council Room · Xiaoguo TPS Telemetry Panel**
 
-**English** | **[简体中文](./README_ZH.md)**
+**English** | **[简体中文](./README_ZH.md)** | **[Documentation Site](https://gyq901545-rgb.github.io/antigravity-studio/)**
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Node.js 22.5+](https://img.shields.io/badge/Node.js-22.5%2B-339933.svg)](https://nodejs.org/)
 [![MCP Ready](https://img.shields.io/badge/MCP-Relay%20%26%20Toolkit-6E56CF.svg)](#3-bundled-mcp-plugins-plugins)
+
+Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API · Zero Data Retention)
 
 </div>
 
@@ -33,7 +35,7 @@
 
 | Black Cat | Silver Girl | Shiba | Catgirl | Pixel Cat |
 | :---: | :---: | :---: | :---: | :---: |
-| <img src="apps/antigravity-web/static/mascots/mascot_black_cat.png" width="96" alt="Black Cat" /> | <img src="apps/antigravity-web/static/mascots/mascot_silver_girl.png" width="96" alt="Silver Girl" /> | <img src="apps/antigravity-web/static/mascots/mascot_shiba.png" width="96" alt="Shiba" /> | <img src="apps/antigravity-web/static/mascots/mascot_catgirl.png" width="96" alt="Catgirl" /> | <img src="apps/antigravity-web/static/mascots/mascot_pixel_cat.png" width="96" alt="Pixel Cat" /> |
+| <img src="apps/antigravity-web/static/mascots/black-cat.png" width="96" alt="Black Cat" /> | <img src="apps/antigravity-web/static/mascots/silver-girl.png" width="96" alt="Silver Girl" /> | <img src="apps/antigravity-web/static/mascots/shiba.png" width="96" alt="Shiba" /> | <img src="apps/antigravity-web/static/mascots/catgirl.png" width="96" alt="Catgirl" /> | <img src="apps/antigravity-web/static/mascots/pixel-cat.png" width="96" alt="Pixel Cat" /> |
 
 ---
 
@@ -136,9 +138,10 @@ npm test
 
 ---
 
-## License & Acknowledgements
+## Sponsors & Acknowledgements
 
-Licensed under the **[GNU General Public License v3.0 (GPL-3.0)](./LICENSE)**.
-
+- Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API · Zero Data Retention)
 - `apps/antigravity-web`, `plugins/relay-agents`, and `plugins/ag-toolkit` are originally authored for Antigravity Studio.
 - `apps/xiaoguo-panel` is extended from an external GPL-3.0 open-source TPS panel project, preserving its original [GPL-3.0 LICENSE](./apps/xiaoguo-panel/LICENSE) and attribution.
+
+Licensed under the **[GNU General Public License v3.0 (GPL-3.0)](./LICENSE)**.

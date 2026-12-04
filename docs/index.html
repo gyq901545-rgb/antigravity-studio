@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Studio — Self-Hosted AI Studio, Live Council Room & TPS Telemetry</title>
+  <meta name="description" content="Self-hosted AI collaboration studio with multi-protocol relay gateway, live AG-UI multi-model Council Room, Xiaoguo TPS telemetry panel, and MCP plugins." />
+  <style>
+    :root {
+      --bg: #0b1116;
+      --bg-2: #101922;
+      --card: rgba(18, 28, 38, 0.78);
+      --card-hover: rgba(24, 38, 52, 0.92);
+      --line: rgba(45, 212, 191, 0.22);
+      --line-soft: rgba(148, 163, 184, 0.16);
+      --acc: #2dd4bf;
+      --acc-2: #38bdf8;
+      --txt: #e6f1f5;
+      --muted: #94a3b8;
+      --code-bg: #070d12;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", sans-serif;
+      background:
+        radial-gradient(900px 480px at 15% -10%, rgba(45, 212, 191, 0.14), transparent 60%),
+        radial-gradient(800px 420px at 85% 0%, rgba(56, 189, 248, 0.12), transparent 55%),
+        var(--bg);
+      color: var(--txt);
+      line-height: 1.65;
+    }
+    a { color: var(--acc); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 17, 22, 0.82);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 62px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 1.05rem; letter-spacing: 0.2px; color: var(--txt);
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--acc), var(--acc-2));
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.7);
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--txt); text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 16px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--line); background: rgba(45, 212, 191, 0.12); color: var(--txt);
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .btn:hover { background: rgba(45, 212, 191, 0.22); text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #14b8a6, #0284c7);
+      border-color: transparent; color: #041318;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .lang-btn {
+      padding: 5px 11px; border-radius: 8px; font-size: 0.82rem;
+      border: 1px solid var(--line-soft); background: var(--card); color: var(--txt); cursor: pointer;
+    }
+
+    /* Hero */
+    .hero { padding: 72px 0 44px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; color: var(--acc);
+      border: 1px solid var(--line); background: rgba(45, 212, 191, 0.08);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+      line-height: 1.15; margin: 0 0 18px; letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 30%, #99f6e4 75%, #7dd3fc 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      max-width: 760px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 28px; }
+    .sponsor-strip {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center;
+      padding: 8px 16px; border-radius: 12px; font-size: 0.88rem;
+      background: var(--card); border: 1px solid var(--line-soft); color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    h2 {
+      font-size: 1.65rem; margin: 0 0 10px; letter-spacing: -0.01em;
+    }
+    .sec-desc { color: var(--muted); margin: 0 0 26px; max-width: 720px; }
+
+    .grid { display: grid; gap: 18px; }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+    .card {
+      background: var(--card); border: 1px solid var(--line-soft);
+      border-radius: var(--radius); padding: 22px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .card:hover { border-color: var(--line); background: var(--card-hover); }
+    .card h3 { margin: 0 0 8px; font-size: 1.1rem; color: #f8fafc; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .tag {
+      display: inline-block; font-size: 0.74rem; padding: 2px 8px; border-radius: 6px;
+      background: rgba(45, 212, 191, 0.12); color: var(--acc); margin-bottom: 10px;
+      border: 1px solid rgba(45, 212, 191, 0.2);
+    }
+
+    /* Screenshots */
+    .shot-card {
+      background: var(--card); border: 1px solid var(--line-soft);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .shot-card img {
+      width: 100%; display: block; aspect-ratio: 16 / 10; object-fit: cover;
+      background: #070d12; cursor: zoom-in;
+    }
+    .shot-cap { padding: 12px 16px; font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--line-soft); }
+
+    /* Mascots */
+    .mascot-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px;
+    }
+    .mascot-item {
+      background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px;
+      padding: 16px 12px; text-align: center;
+    }
+    .mascot-item img { width: 92px; height: 92px; object-fit: contain; display: block; margin: 0 auto 8px; }
+    .mascot-item span { font-size: 0.86rem; color: var(--muted); }
+
+    /* Code */
+    pre {
+      background: var(--code-bg); border: 1px solid var(--line-soft);
+      border-radius: 12px; padding: 16px 18px; overflow-x: auto;
+      font-size: 0.88rem; line-height: 1.55; color: #cbd5e1;
+      margin: 12px 0 0;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Sponsors & Footer */
+    .sponsors-box {
+      background: linear-gradient(135deg, rgba(20, 184, 166, 0.08), rgba(2, 132, 199, 0.08));
+      border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    footer {
+      border-top: 1px solid var(--line-soft); padding: 28px 0 42px; margin-top: 32px;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed; inset: 0; z-index: 99; display: none; align-items: center; justify-content: center;
+      background: rgba(4, 9, 14, 0.88); backdrop-filter: blur(8px); padding: 20px; cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img { max-width: 96vw; max-height: 90vh; border-radius: 12px; border: 1px solid var(--line); }
+
+    @media (max-width: 680px) {
+      .nav-links a.hide-sm { display: none; }
+      .hero { padding-top: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><span class="brand-dot"></span> Antigravity Studio</div>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#features" data-en="Features" data-zh="核心特性">Features</a>
+        <a class="hide-sm" href="#preview" data-en="Preview" data-zh="界面预览">Preview</a>
+        <a class="hide-sm" href="#quickstart" data-en="Quick Start" data-zh="快速开始">Quick Start</a>
+        <a class="hide-sm" href="#sponsors" data-en="Sponsors" data-zh="赞助致谢">Sponsors</a>
+        <a href="https://github.com/gyq901545-rgb/antigravity-studio" target="_blank" rel="noopener">GitHub</a>
+        <button class="lang-btn" id="langToggle" type="button">中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill" data-en="GPL-3.0 Open Source · Multi-Model Council · MCP Plugins · TPS Telemetry" data-zh="GPL-3.0 开源 · 多模型实时议会 · MCP 插件 · TPS 遥测看板">
+        GPL-3.0 Open Source · Multi-Model Council · MCP Plugins · TPS Telemetry
+      </div>
+      <h1 data-en="Self-Hosted AI Studio & Multi-Model Council Workspace" data-zh="本地自托管 AI 协作工作台与多模型实时议会">
+        Self-Hosted AI Studio & Multi-Model Council Workspace
+      </h1>
+      <p class="subtitle" data-en="Run OpenAI, Anthropic, and local CLI agents in one crisp tablet-ready studio — featuring live AG-UI multi-model deliberation with mid-stream human interjection, Xiaoguo TPS/TTFT telemetry, and bundled MCP servers." data-zh="将 OpenAI、Anthropic 与本地 CLI 智能体统一进一个轻量高颜值多端工作台——内置 AG-UI 逐字流式多模型议会（支持中途插话转向）、小果 TPS/TTFT 性能看板与配套 MCP 插件。">
+        Run OpenAI, Anthropic, and local CLI agents in one crisp tablet-ready studio — featuring live AG-UI multi-model deliberation with mid-stream human interjection, Xiaoguo TPS/TTFT telemetry, and bundled MCP servers.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#quickstart" data-en="Quick Start (2 mins)" data-zh="2 分钟快速启动">Quick Start (2 mins)</a>
+        <a class="btn" href="https://github.com/gyq901545-rgb/antigravity-studio" target="_blank" rel="noopener" data-en="View on GitHub" data-zh="访问 GitHub 仓库">View on GitHub</a>
+      </div>
+      <div class="sponsor-strip">
+        <span data-en="Inference Partner:" data-zh="推理算力致谢：">Inference Partner:</span>
+        <a href="https://bf16.ai" target="_blank" rel="noopener">Inference supported by bf16.ai</a>
+        <span>(1M-context LLM API · Zero Data Retention)</span>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 data-en="Architecture & Capabilities" data-zh="核心能力与模块化架构">Architecture & Capabilities</h2>
+      <p class="sec-desc" data-en="Engineered for low-memory Linux VPS, tablets, and desktops with zero heavy runtime frameworks and 1,600+ automated tests." data-zh="专为低内存 Linux VPS、平板与桌面多端打磨，零重型框架依赖，内置 1,600+ 项自动化回归测试。">
+        Engineered for low-memory Linux VPS, tablets, and desktops with zero heavy runtime frameworks and 1,600+ automated tests.
+      </p>
+      <div class="grid grid-3">
+        <div class="card">
+          <span class="tag">AG-UI Streaming</span>
+          <h3 data-en="Live Multi-Model Council Room" data-zh="多模型实时讨论室（议会）">Live Multi-Model Council Room</h3>
+          <p data-en="Watch 2–5 models debate in real time across independent drafts, anonymized cross-review, and chair synthesis. Queue follow-ups or interrupt & steer mid-round without losing context." data-zh="2–5 家模型并发独立初见、匿名交叉评审与主席裁决，全程逐字流式直播；支持讨论中途排入插话或一键打断转向，实时展示耗时与 Token 仪表。">
+            Watch 2–5 models debate in real time across independent drafts, anonymized cross-review, and chair synthesis. Queue follow-ups or interrupt & steer mid-round without losing context.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">14-Module Relay</span>
+          <h3 data-en="Multi-Protocol Gateway & Privacy Vault" data-zh="多协议中转网关与隐私脱敏库">Multi-Protocol Gateway & Privacy Vault</h3>
+          <p data-en="Supports OpenAI Chat/Responses, Anthropic Messages (preserving thinking/signature history), XML tool loops, lossless continuation, and local PII redaction." data-zh="统一兼容 OpenAI Chat/Responses、Anthropic Messages（完整回传 thinking/signature）与 XML 工具调用，内置无损续接引擎与本地隐私脱敏库。">
+            Supports OpenAI Chat/Responses, Anthropic Messages (preserving thinking/signature history), XML tool loops, lossless continuation, and local PII redaction.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Zero Runtime Deps</span>
+          <h3 data-en="Xiaoguo TPS & Cache Telemetry" data-zh="小果 TPS 与掉缓存诊断看板">Xiaoguo TPS & Cache Telemetry</h3>
+          <p data-en="Offline self-contained Node 22.5+ telemetry panel tracking Decode/E2E TPS, TTFT, Prompt Cache miss attribution, 10-channel context breakdown, and Swarm traces." data-zh="仅需 Node 22.5+ 即可离线运行的遥测看板，覆盖 Decode/E2E TPS、首字延迟 TTFT、Prompt Cache 掉缓存归因、10 通道上下文拆解与多代理链路。">
+            Offline self-contained Node 22.5+ telemetry panel tracking Decode/E2E TPS, TTFT, Prompt Cache miss attribution, 10-channel context breakdown, and Swarm traces.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">MCP Ecosystem</span>
+          <h3 data-en="Bundled MCP Servers" data-zh="配套双 MCP 插件集">Bundled MCP Servers</h3>
+          <p data-en="Includes relay-agents (cross-model chat, live council sync, read-only workers) and ag-toolkit (multi-engine web search, 6-tier URL fetcher, SQLite session history)." data-zh="内置 relay-agents（跨模型协同与实时议会直通）与 ag-toolkit（多引擎搜索、6 级网页直读、跨会话全文检索与代码门禁）。">
+            Includes relay-agents (cross-model chat, live council sync, read-only workers) and ag-toolkit (multi-engine web search, 6-tier URL fetcher, SQLite session history).
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">Tablet & Desktop UI</span>
+          <h3 data-en="15 Themes, Clear Glass & Mascots" data-zh="15 套主题、透明玻璃与桌宠">15 Themes, Clear Glass & Mascots</h3>
+          <p data-en="OKLCH dynamic accents, Material You palette extraction, lossless wallpapers, crisp glass cards, inline edit/write Diff cards, KaTeX click-to-zoom, and 5 built-in dock mascots." data-zh="内置 15 套护眼主题、OKLCH 强调色、Material You 传图取色、原画无损壁纸、透明玻璃卡片、代码 Diff 高亮、公式全屏放大与 5 款趴框桌宠。">
+            OKLCH dynamic accents, Material You palette extraction, lossless wallpapers, crisp glass cards, inline edit/write Diff cards, KaTeX click-to-zoom, and 5 built-in dock mascots.
+          </p>
+        </div>
+        <div class="card">
+          <span class="tag">24/7 Production</span>
+          <h3 data-en="Long-Running Heartbeat & Hot Reload" data-zh="长任务保活与平滑热重载">Long-Running Heartbeat & Hot Reload</h3>
+          <p data-en="15-second subagent activity keepalive prevents idle timeouts during multi-hour jobs; graceful reload drains active turns and scheduled tasks safely." data-zh="15 秒子智能体活跃心跳续命，长任务不再误超时；平滑热重载自动排空在途聊天与定时任务，支持 Cloudflare Access 源站 JWT 验签。">
+            15-second subagent activity keepalive prevents idle timeouts during multi-hour jobs; graceful reload drains active turns and scheduled tasks safely.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <h2 data-en="Visual Preview" data-zh="界面与桌宠预览">Visual Preview</h2>
+      <p class="sec-desc" data-en="Click any screenshot to zoom in. Telemetry screenshots use synthetic demo data." data-zh="点击任意图片可全屏放大查看；看板截图均采用脱敏演示数据。">
+        Click any screenshot to zoom in. Telemetry screenshots use synthetic demo data.
+      </p>
+      <div class="grid grid-2" style="margin-bottom: 24px;">
+        <div class="shot-card">
+          <img src="assets/screenshots/overview-dark.png" alt="Overview Dark" loading="lazy" />
+          <div class="shot-cap" data-en="Telemetry Overview Cockpit (Dark · TPS / TTFT / Live State)" data-zh="总览仪表舱（深色 · TPS / TTFT / 实时状态）">Telemetry Overview Cockpit (Dark · TPS / TTFT / Live State)</div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/screenshots/models-dark.png" alt="Models Comparison Dark" loading="lazy" />
+          <div class="shot-cap" data-en="Multi-Model Benchmark Matrix (Measured vs Aggregated)" data-zh="多模型测速对比矩阵（逐次实测与会话聚合严格分栏）">Multi-Model Benchmark Matrix (Measured vs Aggregated)</div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/screenshots/usage-light.png" alt="Usage Heatmap Light" loading="lazy" />
+          <div class="shot-cap" data-en="Usage Trends & Local-Timezone Activity Heatmap (Light)" data-zh="用量趋势与本地时区活跃热力图（浅色模式）">Usage Trends & Local-Timezone Activity Heatmap (Light)</div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/screenshots/embed-modal.png" alt="Shadow DOM Embed Modal" loading="lazy" />
+          <div class="shot-cap" data-en="Zero-Iframe Shadow DOM Embedded Telemetry Modal" data-zh="零 iframe Shadow DOM 嵌入式遥测浮窗">Zero-Iframe Shadow DOM Embedded Telemetry Modal</div>
+        </div>
+      </div>
+
+      <div class="mascot-row">
+        <div class="mascot-item"><img src="assets/mascots/black-cat.png" alt="Black Cat" loading="lazy" /><span>Black Cat</span></div>
+        <div class="mascot-item"><img src="assets/mascots/silver-girl.png" alt="Silver Girl" loading="lazy" /><span>Silver Girl</span></div>
+        <div class="mascot-item"><img src="assets/mascots/shiba.png" alt="Shiba" loading="lazy" /><span>Shiba</span></div>
+        <div class="mascot-item"><img src="assets/mascots/catgirl.png" alt="Catgirl" loading="lazy" /><span>Catgirl</span></div>
+        <div class="mascot-item"><img src="assets/mascots/pixel-cat.png" alt="Pixel Cat" loading="lazy" /><span>Pixel Cat</span></div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <h2 data-en="Quick Start" data-zh="快速启动与部署">Quick Start</h2>
+      <p class="sec-desc" data-en="Requires Python 3.10+ and Node.js 22.5+. All runtime state and API keys stay strictly inside ~/.antigravity-web/." data-zh="环境要求：Python 3.10+ 与 Node.js 22.5+；所有运行态数据与 API 密钥均保存在本地 ~/.antigravity-web/，不入代码库。">
+        Requires Python 3.10+ and Node.js 22.5+. All runtime state and API keys stay strictly inside ~/.antigravity-web/.
+      </p>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="tag">Option 1 · Local</span>
+          <h3 data-en="One-Command Local Install" data-zh="本地一键启动（推荐）">One-Command Local Install</h3>
+          <pre><code>git clone https://github.com/gyq901545-rgb/antigravity-studio.git
+cd antigravity-studio
+cp .env.example .env
+bash install.sh
+
+# Web Studio: http://127.0.0.1:4099
+# TPS Panel:  http://127.0.0.1:8787</code></pre>
+        </div>
+        <div class="card">
+          <span class="tag">Option 2 · Docker</span>
+          <h3 data-en="Docker Compose" data-zh="Docker Compose 容器编排">Docker Compose</h3>
+          <pre><code>git clone https://github.com/gyq901545-rgb/antigravity-studio.git
+cd antigravity-studio
+cp .env.example .env
+docker compose up -d --build
+
+# Check containers
+docker compose ps</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="sponsors">
+      <div class="sponsors-box">
+        <div>
+          <h2 style="margin-bottom:6px;" data-en="Sponsors & Acknowledgements" data-zh="算力赞助与开源致谢">Sponsors & Acknowledgements</h2>
+          <p style="margin:0; color: var(--muted);">
+            <a href="https://bf16.ai" target="_blank" rel="noopener">Inference supported by bf16.ai</a>
+            <span data-en=" — 1M-context LLM API with OpenAI & Anthropic protocol compatibility and Zero Data Retention." data-zh=" — 兼容 OpenAI 与 Anthropic 协议的 1M 上下文零数据留存推理 API。">
+              — 1M-context LLM API with OpenAI & Anthropic protocol compatibility and Zero Data Retention.
+            </span>
+          </p>
+        </div>
+        <a class="btn" href="https://github.com/gyq901545-rgb/antigravity-studio/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 License</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>© 2026 Antigravity Studio · Licensed under GNU GPL v3.0</div>
+      <div>
+        <a href="https://bf16.ai" target="_blank" rel="noopener">Inference supported by bf16.ai</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/gyq901545-rgb/antigravity-studio" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" onclick="this.classList.remove('open')"><img src="" alt="Preview" /></div>
+
+  <script>
+    let lang = "en";
+    const btn = document.getElementById("langToggle");
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      btn.textContent = lang === "zh" ? "English" : "中文";
+      document.querySelectorAll("[data-en][data-zh]").forEach((el) => {
+        el.textContent = el.getAttribute(lang === "zh" ? "data-zh" : "data-en");
+      });
+    }
+    btn.addEventListener("click", () => applyLang(lang === "en" ? "zh" : "en"));
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = lb.querySelector("img");
+    document.querySelectorAll(".shot-card img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        lb.classList.add("open");
+      });
+    });
+  </script>
+</body>
+</html>
