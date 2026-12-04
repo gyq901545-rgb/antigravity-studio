@@ -31,7 +31,7 @@ jobs:
       - name: Install Python & Node dependencies
         working-directory: apps/antigravity-web
         run: |
-          pip install -r requirements.txt pytest
+          pip install -r requirements.txt pytest playwright
           npm ci
       - name: Build frontend ESM bundle
         working-directory: apps/antigravity-web
