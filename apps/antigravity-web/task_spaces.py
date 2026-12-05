@@ -2,7 +2,10 @@
 Session/history isolation is NOT an OS sandbox. Explicit targets are staged copies.
 """
 from contextlib import contextmanager
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import hashlib
 import json
 import os
@@ -36,8 +39,12 @@ class TaskSpaces:
         with self.lock:
             self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
             with open(self.root / '.lock', 'a') as fh:
-                os.chmod(fh.name, 0o600)
-                fcntl.flock(fh, fcntl.LOCK_EX)
+                try:
+                    os.chmod(fh.name, 0o600)
+                except OSError:
+                    pass
+                if fcntl is not None:
+                    fcntl.flock(fh, fcntl.LOCK_EX)
                 yield
 
     def path(self, space_id):

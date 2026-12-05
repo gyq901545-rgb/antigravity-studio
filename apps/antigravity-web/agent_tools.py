@@ -917,7 +917,14 @@ def _bash_text(value):
 
 def _stop_bash_and_collect(p, cancelled, partial_out, partial_err):
     """Bounded group termination + drain; escaped descendants cannot hold pipes forever."""
+    hard_sig = getattr(signal, "SIGKILL", signal.SIGTERM)
     def terminate(sig):
+        if os.name == "nt":
+            try:
+                p.kill() if sig == hard_sig else p.terminate()
+            except OSError:
+                pass
+            return
         try:
             os.killpg(p.pid, sig)  # start_new_session=True: pgid remains pid after shell exit.
         except ProcessLookupError:
@@ -928,19 +935,19 @@ def _stop_bash_and_collect(p, cancelled, partial_out, partial_err):
             except OSError:
                 pass
 
-    terminate(signal.SIGTERM if cancelled else signal.SIGKILL)
+    terminate(signal.SIGTERM if cancelled else hard_sig)
     for _ in range(2):
         try:
             out, err = p.communicate(timeout=1.5)
             # A shell can exit while a child keeps running with redirected pipes.
-            terminate(signal.SIGKILL)
+            terminate(hard_sig)
             return _bash_text(out), _bash_text(err), True
         except subprocess.TimeoutExpired as exc:
             if exc.output is not None:
                 partial_out = exc.output
             if exc.stderr is not None:
                 partial_err = exc.stderr
-            terminate(signal.SIGKILL)
+            terminate(hard_sig)
     # e.g. a child deliberately escaped the group but inherited the pipes.
     for pipe in (p.stdout, p.stderr):
         if pipe:

@@ -15,6 +15,7 @@ All notable changes to **Antigravity Studio** are documented in this file.
 - **Native 90/120/144Hz VSync Streaming with 5.5ms Adaptive Pacing**: Replaced the legacy 66ms (15 FPS) streaming throttle in `streaming.js` with direct VSync `requestAnimationFrame` scheduling whenever incremental Markdown/KaTeX rendering stays `<= 5.5ms`, automatically pacing smoothly (`min(34ms, dur * 2)`) on unusually heavy blocks so scrolling and touch gestures never drop frames.
 - **Off-Screen Scroll Virtualization**: Applied `content-visibility: auto` + `contain-intrinsic-size: auto 140px` to older messages (`:nth-last-child(n+9)`), `contain: layout style` to tool/thinking capsules, and GPU `will-change: transform` to the sidebar rail while keeping the latest 8 messages eagerly laid out for exact bottom anchoring.
 - **Instant Session Switching & Optimistic New Chat**: Added idle & sidebar-open Top-5 session prewarming (2-way concurrency, 25s cooldown, 32-session LRU cache), 5ms-budget time-sliced older history rendering (`renderHistory`), and 0ms optimistic UI switching for `newSession()` with seamless send-time handoff.
+- **Native Windows / macOS / Linux PC + Wi-Fi Phone/Tablet Mode (Zero VPS Needed)**: Guarded POSIX-only imports (`fcntl` / `pty` / `termios` / `os.killpg` / `start_new_session`) for native Windows 10/11 compatibility, added one-command `install.ps1` (`-Lan`) and `install.sh --lan` Wi-Fi LAN IP auto-discovery so phones and tablets can connect directly to a home PC over Wi-Fi.
 
 ## [v1.0.0] - 2026-12-04
 

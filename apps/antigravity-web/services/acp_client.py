@@ -5,20 +5,29 @@ Zero import-time side effects:
 - ``AcpClient(auto_start=False)`` defers subprocess launch until explicit ``start()`` (or first RPC).
 - Never imports ``server``.
 """
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import glob
 import hashlib
 import json
 import os
 from pathlib import Path
-import pty
+try:
+    import pty
+except ImportError:
+    pty = None
 import queue
 import re
 import select
 import shutil
 import struct
 import subprocess
-import termios
+try:
+    import termios
+except ImportError:
+    termios = None
 import threading
 import time
 import urllib.request
@@ -333,7 +342,7 @@ class AcpClient:
                 argv,
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                 text=True, bufsize=1, cwd=WORKDIR, env=acp_env,
-                start_new_session=True)
+                start_new_session=(os.name != "nt"))
         except Exception as e:
             self.last_error = "启动 agy acp 失败: %s" % str(e)[:150]
             return
@@ -1232,11 +1241,16 @@ class LoginFlow:
                     acp.logout()
                 except Exception:
                     pass
+            if pty is None:
+                with self.lock:
+                    self.error = "原生 Windows 不支持内置 PTY OAuth 授权，请在终端运行 agy 登录或使用 WSL2 / Docker / 中转站模式"
+                return self.status()
             master_fd, slave_fd = pty.openpty()
             try:
                 # 设宽列数避免长 OAuth URL 在 PTY 中被自动折行
-                fcntl.ioctl(slave_fd, termios.TIOCSWINSZ,
-                            struct.pack("HHHH", 24, 1024, 0, 0))
+                if fcntl is not None and termios is not None:
+                    fcntl.ioctl(slave_fd, termios.TIOCSWINSZ,
+                                struct.pack("HHHH", 24, 1024, 0, 0))
             except Exception:
                 pass
             slot = get_active_agy_slot()

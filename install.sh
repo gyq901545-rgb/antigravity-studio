@@ -5,11 +5,22 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WEB_DIR="$ROOT_DIR/apps/antigravity-web"
 PANEL_DIR="$ROOT_DIR/apps/xiaoguo-panel"
 
+LAN_MODE=0
+for arg in "$@"; do
+  if [[ "$arg" == "--lan" ]]; then
+    LAN_MODE=1
+  fi
+done
+
 if [[ -f "$ROOT_DIR/.env" ]]; then
   set -a
   # shellcheck disable=SC1091
   source "$ROOT_DIR/.env"
   set +a
+fi
+
+if [[ "$LAN_MODE" == "1" ]]; then
+  export AGY_BIND="0.0.0.0"
 fi
 
 VENV_DIR="${AGY_VENV_DIR:-$ROOT_DIR/.venv}"
@@ -42,4 +53,11 @@ else
   echo "[install] Skipping Xiaoguo TPS Panel (Node.js >= 22.5 not found)."
 fi
 
-echo "[install] Done! Web Studio: http://${AGY_BIND:-127.0.0.1}:${PORT:-4099}"
+echo "[install] Done! Web Studio: http://127.0.0.1:${PORT:-4099}"
+if [[ "${AGY_BIND:-127.0.0.1}" == "0.0.0.0" ]]; then
+  LAN_IP="$("$VENV_DIR/bin/python3" -c "import socket; s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.connect(('8.8.8.8',80)); print(s.getsockname()[0]); s.close()" 2>/dev/null || true)"
+  if [[ -n "$LAN_IP" ]]; then
+    echo "[install] Phone / Tablet (same Wi-Fi): http://${LAN_IP}:${PORT:-4099}"
+  fi
+fi
+echo "[install] Access token file: ${AGY_STATE_DIR:-$HOME/.antigravity-web}/token.txt"

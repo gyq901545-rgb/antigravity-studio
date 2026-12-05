@@ -100,23 +100,39 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 
 ---
 
-## 快速开始
+## 快速开始（免 VPS 电脑直跑 / 云端 VPS 均可）
 
-### 方式一：本地一键启动（推荐，Linux / macOS）
+环境要求：**Python 3.10+**、**Node.js >= 22.5**（仅 TPS 看板需要）。**无需购买 VPS**，在自己的 **Windows / macOS / Linux 电脑** 上就能直接跑，手机和平板连同一个 Wi-Fi 即可直连畅玩！
 
-环境要求：**Python 3.10+**、**Node.js >= 22.5**。
+### 方式一：自己电脑一键启动（推荐 · 支持手机/平板同 Wi-Fi 直连）
 
-```bash
+**Windows 10 / 11（PowerShell）**：
+```powershell
 git clone https://github.com/gyq901545-rgb/antigravity-studio.git
 cd antigravity-studio
-cp .env.example .env
 
-# 安装依赖并启动 Web Studio (4099) + TPS 看板 (8787)
+# 仅本机电脑打开：
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+
+# 允许家里手机 / iPad / 安卓平板连同一个 Wi-Fi 直接访问（推荐）：
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Lan
+```
+
+**macOS / Linux 电脑**：
+```bash
+git clone https://github.com/gyq901545-rgb/antigravity-studio.git
+cd antigravity-studio && cp .env.example .env
+
+# 仅本机打开：
 bash install.sh
+
+# 允许同 Wi-Fi 手机 / 平板直接访问（终端会自动打印局域网地址）：
+bash install.sh --lan
 ```
 
 启动后访问：
-- **Antigravity Web Studio**：`http://127.0.0.1:4099`（首次启动自动生成访问令牌于 `~/.antigravity-web/token.txt`）
+- **电脑浏览器**：`http://127.0.0.1:4099`（首次启动自动生成访问令牌于 `~/.antigravity-web/token.txt`）
+- **手机 / 平板浏览器（同 Wi-Fi）**：打开终端打印出来的 `http://<电脑局域网IP>:4099`（如 Windows 弹出防火墙提示，勾选「专用网络」允许即可；外出想远程连家里电脑，配一个免费的 **Tailscale** 或 **Cloudflare Tunnel** 即可）
 - **Xiaoguo TPS 看板**：`http://127.0.0.1:8787`
 
 ### 方式二：Docker Compose

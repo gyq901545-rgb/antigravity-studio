@@ -28,12 +28,13 @@ class Job:
         self.ended = None
         self.proc = None
         self._open()
+        argv = ["cmd", "/c", cmd] if os.name == "nt" else ["/bin/bash", "-lc", cmd]
         self.proc = subprocess.Popen(
-            ["/bin/bash", "-lc", cmd],
+            argv,
             cwd=self.cwd,
             stdout=self._fh, stderr=subprocess.STDOUT,
             stdin=subprocess.DEVNULL,
-            start_new_session=True)
+            start_new_session=(os.name != "nt"))
         self.pid = self.proc.pid
 
     def _open(self):
@@ -65,13 +66,19 @@ class Job:
     def kill(self):
         try:
             if self.proc.poll() is None:
-                os.killpg(os.getpgid(self.pid), signal.SIGTERM)
+                if os.name == "nt":
+                    self.proc.terminate()
+                else:
+                    os.killpg(os.getpgid(self.pid), signal.SIGTERM)
                 for _ in range(30):
                     if self.proc.poll() is not None:
                         break
                     time.sleep(0.1)
                 if self.proc.poll() is None:
-                    os.killpg(os.getpgid(self.pid), signal.SIGKILL)
+                    if os.name == "nt":
+                        self.proc.kill()
+                    else:
+                        os.killpg(os.getpgid(self.pid), signal.SIGKILL)
             self.ended = time.time()
             return True
         except Exception:

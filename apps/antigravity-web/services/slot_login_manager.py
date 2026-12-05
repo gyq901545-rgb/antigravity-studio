@@ -8,14 +8,23 @@ Features:
 - Hard cap on concurrent flows (max 3) + 10-minute TTL auto-reaper + desensitized audit logging.
 - Drop-in backward-compatible interface with legacy `LoginFlow`.
 """
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 import os
-import pty
+try:
+    import pty
+except ImportError:
+    pty = None
 import re
 import select
 import struct
 import subprocess
-import termios
+try:
+    import termios
+except ImportError:
+    termios = None
 import threading
 import time
 import urllib.request
@@ -131,9 +140,14 @@ class _SlotLoginSession:
                     pass
 
         acp_slots._ensure_slot_dir(self.slot)
+        if pty is None:
+            with self.lock:
+                self.error = "原生 Windows 不支持内置 PTY 终端 OAuth 授权，请在终端登录或使用 WSL2 / Docker / 中转站模式"
+            return self.status()
         master_fd, slave_fd = pty.openpty()
         try:
-            fcntl.ioctl(slave_fd, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 1024, 0, 0))
+            if fcntl is not None and termios is not None:
+                fcntl.ioctl(slave_fd, termios.TIOCSWINSZ, struct.pack("HHHH", 24, 1024, 0, 0))
         except Exception:
             pass
 

@@ -110,7 +110,8 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 ├── plugins/
 │   ├── relay-agents/        # Multi-model orchestration & live council MCP plugin
 │   └── ag-toolkit/          # Unified search/fetch/history/media MCP plugin
-├── install.sh               # One-command local installer & launcher
+├── install.sh               # One-command macOS / Linux launcher (supports --lan)
+├── install.ps1              # One-command Windows 10/11 launcher (supports -Lan)
 ├── docker-compose.yml       # Docker Compose orchestration
 ├── .env.example             # Environment variable template
 ├── README_ZH.md             # Chinese documentation
@@ -119,23 +120,39 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 
 ---
 
-## Quick Start
+## Quick Start (No VPS Required — Runs on Windows / macOS / Linux PCs & VPS)
 
-### Option 1: Local One-Command Launch (Linux / macOS)
+Requirements: **Python 3.10+** and **Node.js >= 22.5** (optional, for Xiaoguo TPS Panel). You **do NOT need a VPS** — run it directly on your **Windows, macOS, or Linux computer**, and open it from your **phone or tablet over the same Wi-Fi** (or anywhere via Tailscale / Cloudflare Tunnel).
 
-Requirements: **Python 3.10+** and **Node.js >= 22.5**.
+### Option 1: One-Command PC Launch (Windows / macOS / Linux + Phone & Tablet on Wi-Fi)
 
-```bash
+**Windows 10 / 11 (PowerShell)**:
+```powershell
 git clone https://github.com/gyq901545-rgb/antigravity-studio.git
 cd antigravity-studio
-cp .env.example .env
 
-# Install dependencies and start Web Studio (:4099) + TPS Panel (:8787)
+# Local PC only:
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+
+# Allow phones & tablets on the same home Wi-Fi (prints your LAN URL automatically):
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Lan
+```
+
+**macOS / Linux**:
+```bash
+git clone https://github.com/gyq901545-rgb/antigravity-studio.git
+cd antigravity-studio && cp .env.example .env
+
+# Local PC only:
 bash install.sh
+
+# Allow phones & tablets on the same Wi-Fi:
+bash install.sh --lan
 ```
 
 Then open:
-- **Antigravity Web Studio**: `http://127.0.0.1:4099` (access token auto-generated at `~/.antigravity-web/token.txt`)
+- **PC Browser**: `http://127.0.0.1:4099` (access token auto-generated at `~/.antigravity-web/token.txt`)
+- **Phone / Tablet (Same Wi-Fi)**: Open the `http://<your-PC-LAN-IP>:4099` URL printed in the terminal (if Windows Firewall prompts, allow Private Networks)
 - **Xiaoguo TPS Panel**: `http://127.0.0.1:8787`
 
 ### Option 2: Docker Compose
