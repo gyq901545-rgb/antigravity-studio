@@ -1,0 +1,41 @@
+# Hardened non-root Cloud Sandbox image for Antigravity Studio + optional Claude Code CLI
+FROM python:3.12-slim-bookworm
+
+ARG INSTALL_CLAUDE_CODE=false
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl git ripgrep tini \
+    && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && apt-get install -y --no-install-recommends nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+# Optional: pre-install Claude Code CLI inside the isolated sandbox container
+RUN if [ "$INSTALL_CLAUDE_CODE" = "true" ]; then \
+      npm install -g @anthropic-ai/claude-code; \
+    fi
+
+# Create unprivileged sandbox user (never run AI agents as root)
+RUN useradd -m -u 1000 -s /bin/bash agent \
+    && mkdir -p /app /workspace /data/antigravity-web \
+    && chown -R agent:agent /app /workspace /data/antigravity-web
+
+WORKDIR /app
+COPY --chown=agent:agent apps/antigravity-web/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+COPY --chown=agent:agent apps/antigravity-web /app
+
+USER agent
+
+ENV AGY_BIND=0.0.0.0 \
+    PORT=4099 \
+    AGY_STATE_DIR=/data/antigravity-web \
+    AGY_WORKDIR=/workspace \
+    AGY_STANDALONE_RELAY=1 \
+    HOME=/home/agent
+
+VOLUME ["/workspace", "/data/antigravity-web"]
+EXPOSE 4099
+
+ENTRYPOINT ["/usr/bin/tini", "--"]
+CMD ["python3", "/app/server.py"]

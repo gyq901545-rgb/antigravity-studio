@@ -1,0 +1,98 @@
+# Hardened Cloud-Isolated Sandbox for Claude / AI Coding Agents + Antigravity Studio
+# Features:
+# - Non-root container (uid 1000), dropped Linux capabilities, no-new-privileges, CPU/RAM/PID limits
+# - Isolated /workspace volume (zero access to host filesystem or SSH keys)
+# - Fixed egress proxy support (keeps Anthropic/Claude exit IP stable & clean)
+# - Optional Cloudflare Tunnel sidecar (--profile tunnel) for zero-open-port phone/tablet HTTPS access
+# - Read-only Xiaoguo TPS & Prompt Cache telemetry panel
+
+services:
+  studio-sandbox:
+    build:
+      context: ../..
+      dockerfile: deploy/cloud-sandbox/Dockerfile.sandbox
+      args:
+        INSTALL_CLAUDE_CODE: ${INSTALL_CLAUDE_CODE:-false}
+    container_name: agy-cloud-sandbox
+    restart: unless-stopped
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: ${SANDBOX_PIDS_LIMIT:-256}
+    mem_limit: ${SANDBOX_MEM_LIMIT:-2g}
+    cpus: ${SANDBOX_CPUS:-2.0}
+    ports:
+      - "127.0.0.1:${PORT:-4099}:4099"
+    env_file:
+      - path: .env.sandbox
+        required: false
+    environment:
+      - AGY_BIND=0.0.0.0
+      - PORT=4099
+      - AGY_STATE_DIR=/data/antigravity-web
+      - AGY_WORKDIR=/workspace
+      - AGY_STANDALONE_RELAY=${AGY_STANDALONE_RELAY:-1}
+      - HTTP_PROXY=${FIXED_EGRESS_PROXY:-}
+      - HTTPS_PROXY=${FIXED_EGRESS_PROXY:-}
+      - NO_PROXY=127.0.0.1,localhost,studio-sandbox,xiaoguo-panel
+      - CF_ACCESS_TEAM_DOMAIN=${CF_ACCESS_TEAM_DOMAIN:-}
+      - CF_ACCESS_AUD=${CF_ACCESS_AUD:-}
+      - CF_ACCESS_ALLOWED_EMAILS=${CF_ACCESS_ALLOWED_EMAILS:-}
+    volumes:
+      - sandbox_workspace:/workspace
+      - sandbox_state:/data/antigravity-web
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    networks:
+      - sandbox_net
+
+  xiaoguo-panel:
+    build:
+      context: ../..
+      dockerfile: Dockerfile.panel
+    container_name: agy-sandbox-panel
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 256m
+    ports:
+      - "127.0.0.1:${PANEL_PORT:-8787}:8787"
+    environment:
+      - PANEL_HOST=0.0.0.0
+      - PANEL_PORT=8787
+    volumes:
+      - sandbox_state:/root/.antigravity-web:ro
+    networks:
+      - sandbox_net
+
+  # Optional zero-port HTTPS tunnel for phone/tablet access:
+  # Run with: docker compose -f docker-compose.sandbox.yml --profile tunnel up -d --build
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: agy-sandbox-tunnel
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARED_TUNNEL_TOKEN:-}
+    depends_on:
+      - studio-sandbox
+    networks:
+      - sandbox_net
+
+volumes:
+  sandbox_workspace:
+  sandbox_state:
+
+networks:
+  sandbox_net:
+    driver: bridge

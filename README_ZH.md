@@ -96,6 +96,7 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 | [小果 TPS 遥测看板专篇 (`docs/xiaoguo-panel.md`)](./docs/xiaoguo-panel.md) | Decode/E2E TPS、TTFT、掉缓存归因、10 通道上下文拆解与 Shadow DOM 嵌入 |
 | [MCP 插件手册 (`docs/mcp-plugins.md`)](./docs/mcp-plugins.md) | `relay-agents` 与 `ag-toolkit` 工具清单及一键接入配置 |
 | [配置与公网安全指南 (`docs/configuration.md`)](./docs/configuration.md) | 全部环境变量参数表 + Cloudflare Access 源站 JWT 验签指南 |
+| [🛡️ Claude / AI 云端隔离沙箱模板 (`docs/cloud-sandbox.md`)](./docs/cloud-sandbox.md) | 非 root 硬隔离 Docker 沙箱（降权/限额/固定出口 IP/Cloudflare Tunnel 零开端口/可选 Claude Code CLI） |
 | [🚀 零门槛在线互动 Demo](https://gyq901545-rgb.github.io/antigravity-studio/demo/) | 免部署直接在浏览器试玩主题装扮、5 款桌宠、议会室模拟与 TPS 看板 |
 
 ---

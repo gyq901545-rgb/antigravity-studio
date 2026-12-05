@@ -96,6 +96,7 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 | [Xiaoguo TPS Panel (`docs/xiaoguo-panel.md`)](./docs/xiaoguo-panel.md) | Decode/E2E TPS, TTFT, Prompt Cache miss attribution, 10-channel context & Shadow DOM |
 | [Bundled MCP Plugins (`docs/mcp-plugins.md`)](./docs/mcp-plugins.md) | `relay-agents` & `ag-toolkit` tools + copy-paste MCP client config |
 | [Configuration & Security (`docs/configuration.md`)](./docs/configuration.md) | Full `.env` table + Cloudflare Access fail-closed JWT setup |
+| [🛡️ Cloud-Isolated Sandbox (`docs/cloud-sandbox.md`)](./docs/cloud-sandbox.md) | Hardened non-root Docker sandbox for Claude / AI Agents (fixed egress IP + zero-port Tunnel) |
 | [Interactive Live Demo](https://gyq901545-rgb.github.io/antigravity-studio/demo/) | Try Theme Customizer, Mascots, Council Simulator & Telemetry right in your browser |
 
 ---
@@ -110,6 +111,8 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 ├── plugins/
 │   ├── relay-agents/        # Multi-model orchestration & live council MCP plugin
 │   └── ag-toolkit/          # Unified search/fetch/history/media MCP plugin
+├── deploy/
+│   └── cloud-sandbox/       # Hardened non-root Docker sandbox (Claude Code + fixed egress + Tunnel)
 ├── install.sh               # One-command macOS / Linux launcher (supports --lan)
 ├── install.ps1              # One-command Windows 10/11 launcher (supports -Lan)
 ├── docker-compose.yml       # Docker Compose orchestration
