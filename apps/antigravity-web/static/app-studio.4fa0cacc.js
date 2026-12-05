@@ -209,6 +209,7 @@
     const open = show !== void 0 ? show : side.classList.contains("hide");
     side.classList.toggle("hide", !open);
     mask.classList.toggle("on", open && window.innerWidth <= 760);
+    bus.emit("side:toggled", { open });
   }
   function normTextSig(s) {
     return String(s || "").replace(/\s+/g, " ").trim();
@@ -4188,8 +4189,10 @@
     relaySid = v;
   });
   var _SESS_CACHE = /* @__PURE__ */ new Map();
-  var _SESS_CACHE_MAX = 16;
+  var _SESS_CACHE_MAX = 32;
   var _SESS_INFLIGHT = /* @__PURE__ */ new Map();
+  var _prewarmTimer = 0;
+  var _prewarmRunning = false;
   function invalidateSessionCache(sid) {
     if (sid) _SESS_CACHE.delete(sid);
     else _SESS_CACHE.clear();
@@ -4238,11 +4241,50 @@
   function prefetchSession(sid) {
     if (!sid || !getToken() || sid === store.session) return;
     const hit = _SESS_CACHE.get(sid);
-    if (hit && Date.now() - hit.ts < 12e3) return;
+    if (hit && Date.now() - hit.ts < 25e3) return;
     if (_SESS_INFLIGHT.has(sid)) return;
-    _fetchSessionLoad(sid).catch(() => {
+    return _fetchSessionLoad(sid).catch(() => null);
+  }
+  function prewarmTopSessions(maxCount) {
+    if (_prewarmRunning || !getToken() || !Array.isArray(store.allSessions) || !store.allSessions.length) return;
+    const limit = Math.max(1, Math.min(8, Number(maxCount) || 5));
+    const queue = [];
+    for (const s of store.allSessions) {
+      if (!s || !s.sessionId || s.sessionId === store.session) continue;
+      const hit = _SESS_CACHE.get(s.sessionId);
+      if (hit && Date.now() - hit.ts < 25e3) continue;
+      if (_SESS_INFLIGHT.has(s.sessionId)) continue;
+      queue.push(s.sessionId);
+      if (queue.length >= limit) break;
+    }
+    if (!queue.length) return;
+    _prewarmRunning = true;
+    let idx = 0;
+    const runWorker = async () => {
+      while (idx < queue.length) {
+        const sid = queue[idx++];
+        if (sid === store.session) continue;
+        await _fetchSessionLoad(sid).catch(() => null);
+      }
+    };
+    Promise.all([runWorker(), runWorker()]).finally(() => {
+      _prewarmRunning = false;
     });
   }
+  function schedulePrewarmTopSessions(delayMs, maxCount) {
+    if (_prewarmTimer) clearTimeout(_prewarmTimer);
+    _prewarmTimer = setTimeout(() => {
+      _prewarmTimer = 0;
+      if (typeof requestIdleCallback === "function") {
+        requestIdleCallback(() => prewarmTopSessions(maxCount), { timeout: 900 });
+      } else {
+        prewarmTopSessions(maxCount);
+      }
+    }, delayMs || 280);
+  }
+  bus.on("side:toggled", (ev) => {
+    if (ev && ev.open) prewarmTopSessions(5);
+  });
   async function syncSessionFromServer(sid, opts) {
     if (!sid || LIVE_STREAMS[sid]) return false;
     opts = opts || {};
@@ -4815,6 +4857,7 @@
       d.onclick = () => openSession(s.sessionId);
       sessList.appendChild(d);
     });
+    schedulePrewarmTopSessions(300, 5);
   }
   function sessMenu(s, ev) {
     document.querySelectorAll(".sessmenu").forEach((x) => x.remove());
@@ -4973,17 +5016,42 @@
       toggleSide(false);
       return;
     }
+    const myNewSeq = ++_openSeq;
+    _cancelPinScroll();
+    store.CACHE_HINT = null;
+    renderCacheHint();
+    store.useRelay = null;
+    store.relaySid = null;
+    store.SESS_USAGE = {
+      in: 0,
+      out: 0,
+      cacheRead: 0,
+      cacheWrite: 0,
+      think: 0,
+      total: 0,
+      cacheRate: null,
+      cacheReported: false,
+      turns: 0
+    };
+    store.CTX = { used: 0, size: 0 };
+    updateUsageBar();
+    hTitle.textContent = "新对话";
+    updateWorktreeBadge(null, "");
+    welcome();
+    toggleSide(false);
     try {
-      const r = await fetch("/api/session/new", {
+      const reqModel = sel.value.startsWith("relay:") ? void 0 : sel.value;
+      const pNew = fetch("/api/session/new", {
         method: "POST",
         headers: hdrs(),
-        body: JSON.stringify({ model: sel.value.startsWith("relay:") ? void 0 : sel.value })
-      });
-      const c = await r.json();
+        body: JSON.stringify({ model: reqModel })
+      }).then((r) => r.json());
+      store._pendingNewSessionPromise = pNew;
+      const c = await pNew;
+      if (store._pendingNewSessionPromise === pNew) store._pendingNewSessionPromise = null;
+      if (myNewSeq !== _openSeq) return;
       if (c.error) throw new Error(c.error);
       store.session = c.session;
-      store.CACHE_HINT = null;
-      renderCacheHint();
       store.HIST_PAGE = { sid: store.session, start: 0, total: 0, hasMore: false, userBefore: 0, loading: false };
       try {
         localStorage.setItem("agy_last_sid", store.session);
@@ -4995,29 +5063,12 @@
         fillModels([], { forceClear: true });
       }
       if (sel.value && !sel.value.startsWith("relay:")) saveSessionModel(store.session, sel.value, "");
-      store.useRelay = null;
-      store.relaySid = null;
-      store.SESS_USAGE = {
-        in: 0,
-        out: 0,
-        cacheRead: 0,
-        cacheWrite: 0,
-        think: 0,
-        total: 0,
-        cacheRate: null,
-        cacheReported: false,
-        turns: 0
-      };
-      store.CTX = { used: 0, size: 0 };
-      updateUsageBar();
-      hTitle.textContent = "新对话";
       restoreDraft(store.session);
-      updateWorktreeBadge(null, "");
-      welcome();
       syncStreamUI();
       refreshSessions();
-      toggleSide(false);
     } catch (e) {
+      store._pendingNewSessionPromise = null;
+      if (myNewSeq !== _openSeq) return;
       log.innerHTML = '<div class="tip">开新会话失败：' + esc(e.message) + "</div>";
     }
   }
@@ -5256,8 +5307,8 @@
       return;
     }
     const savedScroll = opts.savedScroll || null;
-    const canChunk = !opts.sync && list.length > 10 && (!savedScroll || savedScroll.atBottom);
-    const tailCount = canChunk ? 8 : list.length;
+    const canChunk = !opts.sync && list.length > 8 && (!savedScroll || savedScroll.atBottom);
+    const tailCount = canChunk ? 6 : list.length;
     const splitAt = Math.max(0, list.length - tailCount);
     const recentFrom = Math.max(0, list.length - 8);
     const tailFrag = document.createDocumentFragment();
@@ -5275,20 +5326,35 @@
     if (!opts.skipScroll) {
       applySessionScroll(sid, savedScroll);
     }
-    requestAnimationFrame(() => {
+    let cursor = splitAt;
+    const pumpOlderChunk = () => {
       if (myRenderSeq !== _renderHistSeq || store.session !== sid) return;
+      const t0 = performance.now();
       const prevH = log.scrollHeight;
       const prevTop = log.scrollTop;
-      const headFrag = document.createDocumentFragment();
-      for (let i = 0; i < splitAt; i++) {
-        headFrag.appendChild(buildHistoryMsgNode(list[i], false));
+      const chunkNodes = [];
+      while (cursor > 0 && chunkNodes.length < 10) {
+        cursor--;
+        chunkNodes.push(buildHistoryMsgNode(list[cursor], cursor >= recentFrom));
+        if (performance.now() - t0 > 5) break;
       }
-      log.prepend(headFrag);
-      renderHistMoreBar();
-      const newH = log.scrollHeight;
-      _suppressScrollSaveUntil = Date.now() + 200;
-      log.scrollTop = prevTop + (newH - prevH);
-    });
+      if (chunkNodes.length) {
+        const headFrag = document.createDocumentFragment();
+        for (let i = chunkNodes.length - 1; i >= 0; i--) {
+          headFrag.appendChild(chunkNodes[i]);
+        }
+        log.prepend(headFrag);
+        const newH = log.scrollHeight;
+        _suppressScrollSaveUntil = Date.now() + 180;
+        log.scrollTop = prevTop + (newH - prevH);
+      }
+      if (cursor > 0) {
+        requestAnimationFrame(pumpOlderChunk);
+      } else {
+        renderHistMoreBar();
+      }
+    };
+    requestAnimationFrame(pumpOlderChunk);
   }
   function saveSessionModel(sid, val, eff) {
     if (!sid || !val) return;
@@ -8836,6 +8902,12 @@
       return;
     }
     if ($("modePicker").open || $("executionModePicker").open || store.dispatchGateBusy || taskSpaces && taskSpaces.isOpen() || dispatchBoard && dispatchBoard.isOpen()) return;
+    if (store._pendingNewSessionPromise) {
+      try {
+        await store._pendingNewSessionPromise;
+      } catch (_) {
+      }
+    }
     const hadNoSession = !store.session;
     syncSessionComposeBucket(store.session);
     const rawInp = inp.value.trim();
@@ -8914,7 +8986,7 @@
     let thinkBox = null, thinkBoxes = [], thinkLastLbl = 0, thinkTicker = null, thinkTotalMs = 0, serverThinkSec = 0, lastStreamKind = "", toolsBox = null, stageBox = null, stageTimer = null, stageStart = Date.now(), out = "";
     let mdDirty = false, mdRaf = 0, mdLastAt = 0, streamErrMsg = "", streamAborted = false;
     let frozenBlocks = [], frozenHtml = [], frozenWrap = null, liveTail = null;
-    let liveTailHtml = "", mdRenderedHtml = "", mdFinalSource = null;
+    let liveTailHtml = "", mdRenderedHtml = "", mdFinalSource = null, mdTimer = 0, mdLastDur = 0;
     const nearBottom = () => log.scrollHeight - log.scrollTop - log.clientHeight < 120;
     const splitClosedBlocks = (src) => window.AgMath && window.AgMath.splitClosedBlocks ? window.AgMath.splitClosedBlocks(src) : { closed: [], tail: src || "" };
     const flushMd = (force) => {
@@ -8922,10 +8994,14 @@
       if (force && mdFinalSource === out) return;
       mdDirty = false;
       if (mdRaf) {
-        clearTimeout(mdRaf);
+        cancelAnimationFrame(mdRaf);
         mdRaf = 0;
       }
-      mdLastAt = performance.now();
+      if (mdTimer) {
+        clearTimeout(mdTimer);
+        mdTimer = 0;
+      }
+      const _tFlush0 = performance.now();
       const stick = isViewingMine() && nearBottom();
       {
         const { closed, tail } = splitClosedBlocks(out);
@@ -8991,15 +9067,25 @@
       b.dataset.rawSig = normTextSig(out);
       if (stick) log.scrollTop = log.scrollHeight;
       if (force) repaintVisibleLog();
+      mdLastDur = performance.now() - _tFlush0;
     };
     const scheduleMd = () => {
       mdDirty = true;
-      if (!mdRaf) {
-        const wait = Math.max(16, 66 - (performance.now() - mdLastAt));
-        mdRaf = setTimeout(() => {
+      if (mdRaf || mdTimer) return;
+      if (mdLastDur <= 5.5) {
+        mdRaf = requestAnimationFrame(() => {
           mdRaf = 0;
-          requestAnimationFrame(() => flushMd(false));
-        }, wait);
+          flushMd(false);
+        });
+      } else {
+        const paceMs = Math.min(34, Math.ceil(mdLastDur * 2));
+        mdTimer = setTimeout(() => {
+          mdTimer = 0;
+          mdRaf = requestAnimationFrame(() => {
+            mdRaf = 0;
+            flushMd(false);
+          });
+        }, paceMs);
       }
     };
     let escShown = false;

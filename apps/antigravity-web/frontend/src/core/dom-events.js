@@ -99,6 +99,7 @@ export function toggleSide(show) {
   const open = show !== undefined ? show : side.classList.contains('hide');
   side.classList.toggle('hide', !open);
   mask.classList.toggle('on', open && window.innerWidth <= 760);
+  bus.emit('side:toggled', { open });
 }
 
 export function normTextSig(s) {

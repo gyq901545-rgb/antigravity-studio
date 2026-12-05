@@ -43,6 +43,7 @@ body {
   background: var(--side-bg) !important;
   border-right: 1px solid var(--line) !important;
   box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.02);
+  will-change: transform;
 }
 
 #side .side-top {
@@ -3186,6 +3187,22 @@ html[data-theme="solarized-light"] .model-pill {
   display: flex;
   flex-direction: column;
   gap: 0;
+  contain: layout style;
+}
+
+/* High-refresh-rate (90/120/144Hz) scroll virtualization: skip off-screen layout/paint for older messages
+   while keeping the newest 8 messages eagerly laid out for exact bottom anchoring */
+#log {
+  overscroll-behavior-y: contain;
+}
+
+#log > .msg:nth-last-child(n+9) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 140px;
+}
+
+.think.tl-think {
+  contain: layout style;
 }
 
 .tool.tl-tool {

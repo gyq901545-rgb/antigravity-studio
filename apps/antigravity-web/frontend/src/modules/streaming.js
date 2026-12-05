@@ -1000,6 +1000,7 @@ export function syncStreamUI(){
 export async function send(){
   if(qs.has('taskSpace') && document.body.dataset.taskSpaceReady!=='true'){toast('子空间尚未加载成功，未发送任何模型请求');return;}
   if ($('modePicker').open || $('executionModePicker').open || store.dispatchGateBusy || (taskSpaces && taskSpaces.isOpen()) || (dispatchBoard && dispatchBoard.isOpen())) return; // Never submit a message from the mode dialog.
+  if (store._pendingNewSessionPromise){ try{ await store._pendingNewSessionPromise; }catch(_){} }
   const hadNoSession = !store.session;
   syncSessionComposeBucket(store.session);
   const rawInp = inp.value.trim();
@@ -1065,7 +1066,7 @@ export async function send(){
   let thinkBox = null, thinkBoxes = [], thinkLastLbl = 0, thinkTicker = null, thinkTotalMs = 0, serverThinkSec = 0, lastStreamKind = '', toolsBox = null, stageBox = null, stageTimer = null, stageStart = Date.now(), out = '';
   let mdDirty = false, mdRaf = 0, mdLastAt = 0, streamErrMsg = '', streamAborted = false;
   let frozenBlocks = [], frozenHtml = [], frozenWrap = null, liveTail = null;
-  let liveTailHtml = '', mdRenderedHtml = '', mdFinalSource = null;
+  let liveTailHtml = '', mdRenderedHtml = '', mdFinalSource = null, mdTimer = 0, mdLastDur = 0;
   const nearBottom = () => (log.scrollHeight - log.scrollTop - log.clientHeight) < 120;
   // Shared token-aware splitter: never cut lists, fences or display math at
   // an internal blank line. If the engine is unavailable, render one live tail.
@@ -1075,8 +1076,9 @@ export async function send(){
     if (!force && !mdDirty) return;
     if (force && mdFinalSource === out) return;
     mdDirty = false;
-    if (mdRaf){ clearTimeout(mdRaf); mdRaf = 0; }
-    mdLastAt = performance.now();
+    if (mdRaf){ cancelAnimationFrame(mdRaf); mdRaf = 0; }
+    if (mdTimer){ clearTimeout(mdTimer); mdTimer = 0; }
+    const _tFlush0 = performance.now();
     const stick = isViewingMine() && nearBottom();
     // Use the same incremental path on completion, preserving already-painted
     // KaTeX nodes. Only fall back to a full DOM replacement if whole-document
@@ -1133,12 +1135,21 @@ export async function send(){
     b.dataset.rawSig = normTextSig(out);
     if (stick) log.scrollTop = log.scrollHeight;
     if (force) repaintVisibleLog();
+    mdLastDur = performance.now() - _tFlush0;
   };
   const scheduleMd = () => {
     mdDirty = true;
-    if (!mdRaf){
-      const wait = Math.max(16, 66 - (performance.now() - mdLastAt));
-      mdRaf = setTimeout(() => { mdRaf = 0; requestAnimationFrame(() => flushMd(false)); }, wait);
+    if (mdRaf || mdTimer) return;
+    // Native display VSync (60/90/120/144Hz): schedule directly on next animation frame
+    // whenever incremental render stays fast (<= 5.5ms); softly pace only on heavy blocks.
+    if (mdLastDur <= 5.5){
+      mdRaf = requestAnimationFrame(() => { mdRaf = 0; flushMd(false); });
+    } else {
+      const paceMs = Math.min(34, Math.ceil(mdLastDur * 2));
+      mdTimer = setTimeout(() => {
+        mdTimer = 0;
+        mdRaf = requestAnimationFrame(() => { mdRaf = 0; flushMd(false); });
+      }, paceMs);
     }
   };
   let escShown = false;
