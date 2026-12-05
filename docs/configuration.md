@@ -18,9 +18,14 @@ Copy `.env.example` to `.env` in the repository root and customize as needed.
 
 ## Exposing Safely via Cloudflare Access JWT
 To access your Studio securely from a tablet or phone over the public internet:
-1. Keep `AGY_BIND=127.0.0.1` and proxy via Nginx/Caddy or Cloudflare Tunnel.
+1. Keep `AGY_BIND=127.0.0.1` and proxy via Nginx/Caddy, **Cloudflare Tunnel (`cloudflared`)**, or **Tailscale (`tailscale serve --bg 4099`)**.
 2. Enable fail-closed origin JWT verification (`apps/antigravity-web/cf_access_jwt_verify.py`) by setting:
    - `CF_ACCESS_TEAM_DOMAIN=your-team.cloudflareaccess.com`
    - `CF_ACCESS_AUD=<your-cloudflare-access-aud>`
    - `CF_ACCESS_ALLOWED_EMAILS=you@example.com`
 3. Every request is verified against Cloudflare's JWKS before reaching application routes.
+
+## Quick Tablet / Phone PWA Checklist
+- Open the HTTPS URL on iPad Safari or Android Chrome and tap **Add to Home Screen** for edge-to-edge full-screen layout.
+- If using Antigravity CLI (`agy`) on the VPS, use **Account Center** (`🛡️`) in the sidebar to authorize slots directly from your mobile browser without SSH port forwarding.
+- Long-running agent turns stay alive on the VPS even if your tablet sleeps or switches networks; reopening the page automatically resumes the live stream.

@@ -126,6 +126,25 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
+### 方式三：VPS 部署反重力（Antigravity）+ 手机 / 平板随时远程畅玩（3 步指南）
+
+只要有一台 **2–4 GB 内存的 Linux VPS**，就能把反重力部署在云端 24 小时在线，用 **iPhone / 安卓手机 / iPad / 安卓平板**随时随地打开浏览器远程撸代码、跑命令、看多账号额度：
+
+1. **在 VPS 上装好 `agy` CLI 并一键启动 Web 工作台**
+   ```bash
+   git clone https://github.com/gyq901545-rgb/antigravity-studio.git
+   cd antigravity-studio && cp .env.example .env
+   bash install.sh   # 自动启动 127.0.0.1:4099（反重力工作台）+ 127.0.0.1:8787（TPS 看板）
+   cat ~/.antigravity-web/token.txt   # 查看首次生成的访问令牌
+   ```
+   > 若 VPS 上暂未安装 `agy` CLI，工作台会自动切换为 **独立中转模式**，填入 OpenAI / Anthropic / DeepSeek / `bf16.ai` 等 API Key 即可直接在手机/平板使用。
+2. **安全打通公网到手机 / 平板（零开放高危端口，二选一）**
+   - **Cloudflare Tunnel（推荐，支持公网 HTTPS + 邮箱门禁）**：用 `cloudflared` 将域名指向 `http://127.0.0.1:4099`，并建议开启 `docs/configuration.md` 中的 Cloudflare Access 源站 JWT 验签；
+   - **Tailscale 私有组网（最省心，免域名）**：VPS 与手机/平板登录同一 Tailscale 账号后，在 VPS 执行 `tailscale serve --bg 4099`，平板直接打开 Tailscale HTTPS 地址即可。
+3. **手机 / 平板浏览器直接开玩**
+   - 打开你的远程网址并输入访问令牌（推荐在浏览器菜单点 **「添加到主屏幕」**，获得接近原生 App 的全屏体验，支持断线自动续传与长任务后台保活）；
+   - 点击左侧 **「🛡️ 账号中心」** 即可直接在平板上完成反重力 OAuth 登录、多账号额度总览、一键推荐切号与壁纸/桌宠个性化装扮。
+
 ---
 
 ## 赞助致谢与开源协议

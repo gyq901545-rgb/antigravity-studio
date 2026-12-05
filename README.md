@@ -145,6 +145,25 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
+### Option 3: Self-Host Antigravity on a Linux VPS & Use From Any Phone / Tablet (3 Steps)
+
+Run Antigravity 24/7 on a lightweight **2–4 GB RAM Linux VPS** and drive it smoothly from an **iPad, Android tablet, or phone browser** anywhere:
+
+1. **Install Antigravity CLI (`agy`) on your VPS & launch Studio**
+   ```bash
+   git clone https://github.com/gyq901545-rgb/antigravity-studio.git
+   cd antigravity-studio && cp .env.example .env
+   bash install.sh   # Starts Web Studio on 127.0.0.1:4099 + TPS Panel on 127.0.0.1:8787
+   cat ~/.antigravity-web/token.txt   # Print auto-generated access token
+   ```
+   > No `agy` CLI installed yet? Studio automatically activates **Standalone Relay Mode** so you can plug in any OpenAI, Anthropic, DeepSeek, or `bf16.ai` API key right away.
+2. **Expose `:4099` safely to your phone / tablet (pick one — no open firewall ports needed)**
+   - **Cloudflare Tunnel (recommended)**: Map your custom domain to `http://127.0.0.1:4099` via `cloudflared`, and optionally enable fail-closed Cloudflare Access JWT verification (see [`docs/configuration.md`](./docs/configuration.md)).
+   - **Tailscale (zero domain required)**: Run `tailscale serve --bg 4099` on the VPS and open the private Tailscale HTTPS URL from your tablet/phone.
+3. **Open on your tablet or phone**
+   - Sign in with your access token (tip: use **Add to Home Screen** for a full-screen PWA experience with background long-task keepalive and reconnect recovery).
+   - Open **🛡️ Account Center** in the sidebar to link Antigravity OAuth accounts, check multi-slot quotas, switch accounts, and customize glass wallpapers, dock mascots & thinking icons.
+
 ---
 
 ## Development & Testing
