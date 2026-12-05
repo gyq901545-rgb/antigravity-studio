@@ -11,6 +11,11 @@ All notable changes to **Antigravity Studio** are documented in this file.
 - **Unified Translucent Glass under Wallpapers**: Tool receipt bars (`.tool.tl-tool`), expanded tool drawers, thinking capsules (`.think.tl-think`), top header, welcome hero cards, and bottom task-spaces button now seamlessly inherit `--panel-opacity-pct` and `--panel-blur` under custom wallpapers instead of rendering opaque dark slabs.
 - **Multi-Account Center v2 & Enhanced Quota Dashboard**: Added dedicated Account Center (`account-center.js`, `slot_login_manager.py`, `slot_vault.py`, `oauth-gate.html`), intelligent best-slot quota recommendation (`/api/account/recommend`), non-destructive estimated quota reset annotations (`estimatedReset` / `estimatedPct`), encrypted slot vault backup/restore, audit trail (`/api/account/audit`), and OAuth PKCE link reuse.
 
+### High-Refresh-Rate & Instant Session Switching Performance
+- **Native 90/120/144Hz VSync Streaming with 5.5ms Adaptive Pacing**: Replaced the legacy 66ms (15 FPS) streaming throttle in `streaming.js` with direct VSync `requestAnimationFrame` scheduling whenever incremental Markdown/KaTeX rendering stays `<= 5.5ms`, automatically pacing smoothly (`min(34ms, dur * 2)`) on unusually heavy blocks so scrolling and touch gestures never drop frames.
+- **Off-Screen Scroll Virtualization**: Applied `content-visibility: auto` + `contain-intrinsic-size: auto 140px` to older messages (`:nth-last-child(n+9)`), `contain: layout style` to tool/thinking capsules, and GPU `will-change: transform` to the sidebar rail while keeping the latest 8 messages eagerly laid out for exact bottom anchoring.
+- **Instant Session Switching & Optimistic New Chat**: Added idle & sidebar-open Top-5 session prewarming (2-way concurrency, 25s cooldown, 32-session LRU cache), 5ms-budget time-sliced older history rendering (`renderHistory`), and 0ms optimistic UI switching for `newSession()` with seamless send-time handoff.
+
 ## [v1.0.0] - 2026-12-04
 
 ### Highlights
