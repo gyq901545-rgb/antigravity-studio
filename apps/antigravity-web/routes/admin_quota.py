@@ -117,7 +117,31 @@ def handle_get(h, ctx, p):
         })
 
     if p == "/api/account/login_status":
-        return h._json(200, ctx.LOGIN_FLOW.status())
+        q = parse_qs(urlparse(h.path).query)
+        sid = (q.get("slotId") or [""])[0].strip() or None
+        return h._json(200, ctx.LOGIN_FLOW.status(slot_id=sid))
+
+    if p == "/api/account/recommend":
+        q = parse_qs(urlparse(h.path).query)
+        country = (q.get("country") or [""])[0].strip().upper() or None
+        si = ctx.get_agy_slots_public()
+        rec = ctx.QUOTA_DASHBOARD.recommend_best_slot(
+            country_filter=country,
+            threshold_pct=si.get("lowQuotaThreshold", 10),
+        )
+        rec["cooldownLeft"] = si.get("cooldownLeft", 0)
+        rec["cooldownSec"] = si.get("cooldownSec", 60)
+        return h._json(200, rec)
+
+    if p == "/api/account/audit":
+        from services.slot_vault import read_audit
+        q = parse_qs(urlparse(h.path).query)
+        try:
+            limit = max(1, min(500, int((q.get("limit") or ["200"])[0])))
+        except (TypeError, ValueError):
+            limit = 200
+        only_err = (q.get("errors") or [""])[0].lower() in ("1", "true", "yes")
+        return h._json(200, {"ok": True, "entries": read_audit(ctx.STATE, limit=limit, only_errors=only_err)})
 
     if p == "/api/usage/official":
         q = parse_qs(urlparse(h.path).query)
@@ -273,13 +297,10 @@ def handle_get(h, ctx, p):
                     "note": "读取本机 Colab 会话状态失败，未向云端校准。",
                 },
             }
-        _cli_ok, _standalone = detect_standalone_relay(ctx)
         return h._json(200, {
             "runtime": ctx.load_runtime(),
             "workdir": ctx.WORKDIR,
             "colab": colab_snap,
-            "cliAvailable": _cli_ok,
-            "standaloneRelay": _standalone,
         })
 
     if p == "/api/config":
@@ -351,11 +372,19 @@ def handle_post(h, ctx, p):
 
     if p == "/api/account/auth":
         b = h._body()
+        if not isinstance(b, dict):
+            b = {}
         mid = b.get("methodId") or "oauth-personal"
         logout_first = bool(b.get("logoutFirst"))
+        slot_id = str(b.get("slotId") or "").strip() or None
+        force_regen = bool(b.get("force") or b.get("forceRegen"))
         try:
             if mid in ("oauth-personal", "oauth-business"):
-                st = ctx.LOGIN_FLOW.start(logout_first=logout_first)
+                st = ctx.LOGIN_FLOW.start(
+                    logout_first=logout_first,
+                    force=force_regen,
+                    slot_id=slot_id,
+                )
                 return h._json(200, {
                     "ok": True,
                     "pending": not bool(st.get("done")),
@@ -380,86 +409,186 @@ def handle_post(h, ctx, p):
 
     if p == "/api/account/callback":
         b = h._body()
+        if not isinstance(b, dict):
+            b = {}
         raw = b.get("input") or b.get("url") or b.get("code") or ""
         run_id = b.get("runId")
+        slot_id = str(b.get("slotId") or "").strip() or None
         try:
-            st = ctx.LOGIN_FLOW.submit_callback(raw, expected_run_id=run_id)
+            st = ctx.LOGIN_FLOW.submit_callback(raw, expected_run_id=run_id, slot_id=slot_id)
             return h._json(200, {"ok": True, **st})
         except Exception as e:
-            return h._json(400, {"error": str(e)[:250], "login": ctx.LOGIN_FLOW.status()})
+            return h._json(400, {"error": str(e)[:250], "login": ctx.LOGIN_FLOW.status(slot_id=slot_id)})
         return None
 
     if p == "/api/account/login_cancel":
-        h._drain_body()
-        ctx.LOGIN_FLOW.cancel()
-        return h._json(200, {"ok": True})
+        b = {}
+        try:
+            if int(h.headers.get("content-length") or 0) > 0:
+                b = h._body() or {}
+            else:
+                h._drain_body()
+        except Exception:
+            b = {}
+        if isinstance(b, dict) and b.get("all") and hasattr(ctx.LOGIN_FLOW, "cancel_all"):
+            ctx.LOGIN_FLOW.cancel_all()
+        else:
+            sid = str(b.get("slotId") or "").strip() or None if isinstance(b, dict) else None
+            ctx.LOGIN_FLOW.cancel(slot_id=sid)
+        return h._json(200, {"ok": True, "activeFlows": ctx.LOGIN_FLOW.active_flows_summary() if hasattr(ctx.LOGIN_FLOW, "active_flows_summary") else {}})
 
     if p == "/api/account/slots/switch":
+        from services import acp_slots as _as_mod
+        from services.slot_vault import append_audit as _append_audit
         b = h._body()
+        if not isinstance(b, dict):
+            b = {}
         slot_id = str(b.get("slotId") or "").strip()
         force = bool(b.get("force"))
-        data = ctx.load_agy_slots()
-        target = next((s for s in data["slots"] if s["id"] == slot_id), None)
-        if not target:
-            return h._json(404, {"error": "槽位不存在"})
-        target_alert = ctx._evaluate_slot_country_health(target)
-        if target_alert and not force:
-            return h._json(409, {
-                "error": target_alert["message"],
-                "code": target_alert["code"],
-                "countryAlert": target_alert,
-                "slotsInfo": ctx.get_agy_slots_public(),
-            })
-        if data["activeSlot"] != slot_id:
-            now = time.time()
-            left = int(round(data["cooldownSec"] - (now - data["lastSwitchTs"]))) if data["lastSwitchTs"] > 0 else 0
-            if left > 0 and not force:
-                return h._json(429, {
-                    "error": "切号防连点保护中：请等待 %d 秒后再切槽位（降低多号高频切换风控）" % left,
-                    "cooldownLeft": left,
+        if not _as_mod.SLOT_SWITCH_LOCK.acquire(blocking=False):
+            return h._json(409, {"error": "另一个切号操作正在进行中，请稍候片刻再试", "code": "SWITCH_IN_PROGRESS"})
+        try:
+            t0 = time.monotonic()
+            data = ctx.load_agy_slots()
+            target = next((s for s in data["slots"] if s["id"] == slot_id), None)
+            if not target:
+                return h._json(404, {"error": "槽位不存在"})
+            if target.get("disabled") and not force:
+                return h._json(409, {"error": "该槽位已被设为禁用状态，请先启用或选择强制切换", "code": "SLOT_DISABLED"})
+            target_alert = ctx._evaluate_slot_country_health(target)
+            if target_alert and not force:
+                _append_audit(ctx.STATE, "slot_switch_blocked", slot_id=slot_id, status="error", detail=target_alert["message"])
+                return h._json(409, {
+                    "error": target_alert["message"],
+                    "code": target_alert["code"],
+                    "countryAlert": target_alert,
                     "slotsInfo": ctx.get_agy_slots_public(),
                 })
-            data["activeSlot"] = slot_id
-            data["lastSwitchTs"] = now
-            ctx.save_agy_slots(data)
-        ctx.LOGIN_FLOW.cancel()
-        ok = ctx.ACP.restart()
-        if ok:
-            try:
-                ctx.ACP.ensure_models()
-            except Exception:
-                pass
-        _s = ctx.get_active_agy_slot()
-        _r = ctx.AGY_REGIONS.get(_s.get("region") or "direct", ctx.AGY_REGIONS["direct"])
-        _si = ctx.get_agy_slots_public()
-        return h._json(200, {
-            "ok": True,
-            "ready": ctx.ACP.ready,
-            "email": ctx._agy_current_email(),
-            "tier": ctx.ACP.tier,
-            "models": ctx.ACP.models,
-            "slotId": _s["id"],
-            "slotName": _s["name"],
-            "lockedCountry": _s.get("lockedCountry") or _r["country"],
-            "lockedCountryLabel": ctx._country_label(_s.get("lockedCountry") or _r["country"]),
-            "region": _r["id"],
-            "regionLabel": _r["label"],
-            "regionShort": _r["short"],
-            "installationIdShort": ctx._slot_installation_id(_s["appDataDir"])[:8],
-            "countryAlert": _si.get("activeAlert"),
-            "slotsInfo": _si,
-        })
+            # Active-Work Guard: prevent cutting off streaming chats unless explicitly forced
+            if data["activeSlot"] != slot_id and data.get("activeWorkGuard", True) and not force:
+                active_runs = 0
+                try:
+                    with ctx.ACP.active_lock:
+                        active_runs += len(ctx.ACP.active_prompts)
+                except Exception:
+                    pass
+                try:
+                    with ctx._LIVE_LOCK:
+                        active_runs = max(active_runs, len(ctx._LIVE_RUNS))
+                except Exception:
+                    pass
+                if active_runs > 0:
+                    _append_audit(
+                        ctx.STATE, "active_work_guard", slot_id=slot_id, status="warn",
+                        detail="切号被活跃任务护栏拦截（当前有 %d 个进行中的对话）" % active_runs,
+                    )
+                    return h._json(409, {
+                        "error": "检测到当前有 %d 个正在运行中的对话，切号会重启官方引擎并中断生成。请等待完成，或选择强制切换。" % active_runs,
+                        "code": "ACTIVE_WORK_GUARD",
+                        "activeRuns": active_runs,
+                        "slotsInfo": ctx.get_agy_slots_public(),
+                    })
+            prev_slot_id = data["activeSlot"]
+            if prev_slot_id != slot_id:
+                now = time.time()
+                left = int(round(data["cooldownSec"] - (now - data["lastSwitchTs"]))) if data["lastSwitchTs"] > 0 else 0
+                if left > 0 and not force:
+                    return h._json(429, {
+                        "error": "切号防连点保护中：请等待 %d 秒后再切槽位（降低多号高频切换风控）" % left,
+                        "cooldownLeft": left,
+                        "slotsInfo": ctx.get_agy_slots_public(),
+                    })
+                for s in data["slots"]:
+                    if s["id"] in (prev_slot_id, slot_id):
+                        s["lastUsedAt"] = now
+                data["activeSlot"] = slot_id
+                data["lastSwitchTs"] = now
+                ctx.save_agy_slots(data)
+            ctx.LOGIN_FLOW.cancel(slot_id=prev_slot_id)
+            ok = ctx.ACP.restart()
+            if ok:
+                try:
+                    ctx.ACP.ensure_models()
+                except Exception:
+                    pass
+            _s = ctx.get_active_agy_slot()
+            _r = ctx.AGY_REGIONS.get(_s.get("region") or "direct", ctx.AGY_REGIONS["direct"])
+            _si = ctx.get_agy_slots_public()
+            em = ctx._agy_current_email()
+            _append_audit(
+                ctx.STATE,
+                "slot_switch_force" if force else "slot_switch",
+                slot_id=slot_id,
+                email=em,
+                status="ok" if ok else "warn",
+                detail="从 %s 切换至 %s（%s）" % (prev_slot_id, slot_id, _r["short"]),
+                duration_ms=int(round((time.monotonic() - t0) * 1000)),
+            )
+            return h._json(200, {
+                "ok": True,
+                "ready": ctx.ACP.ready,
+                "email": em,
+                "tier": ctx.ACP.tier,
+                "models": ctx.ACP.models,
+                "slotId": _s["id"],
+                "slotName": _s["name"],
+                "lockedCountry": _s.get("lockedCountry") or _r["country"],
+                "lockedCountryLabel": ctx._country_label(_s.get("lockedCountry") or _r["country"]),
+                "region": _r["id"],
+                "regionLabel": _r["label"],
+                "regionShort": _r["short"],
+                "installationIdShort": ctx._slot_installation_id(_s["appDataDir"])[:8],
+                "countryAlert": _si.get("activeAlert"),
+                "slotsInfo": _si,
+            })
+        finally:
+            _as_mod.SLOT_SWITCH_LOCK.release()
 
     if p == "/api/account/slots/config":
+        from services import acp_slots as _as_mod
+        from services.slot_vault import append_audit as _append_audit
         b = h._body()
-        slot_id = str(b.get("slotId") or "").strip()
+        if not isinstance(b, dict):
+            return h._json(400, {"error": "请求必须是对象"})
         data = ctx.load_agy_slots()
+        # Support top-level policy updates without requiring slotId
+        if isinstance(b.get("policy"), dict):
+            pol = b["policy"]
+            if "cooldownSec" in pol:
+                try:
+                    data["cooldownSec"] = max(0, min(600, int(pol["cooldownSec"])))
+                except (TypeError, ValueError):
+                    pass
+            if "lowQuotaThreshold" in pol:
+                try:
+                    data["lowQuotaThreshold"] = max(1, min(50, int(pol["lowQuotaThreshold"])))
+                except (TypeError, ValueError):
+                    pass
+            if "activeWorkGuard" in pol:
+                data["activeWorkGuard"] = bool(pol["activeWorkGuard"])
+            if "maskEmailsDefault" in pol:
+                data["maskEmailsDefault"] = bool(pol["maskEmailsDefault"])
+            ctx.save_agy_slots(data)
+            _append_audit(ctx.STATE, "policy_update", status="ok", detail="更新多账号安全与提醒策略")
+            if not b.get("slotId"):
+                return h._json(200, {"ok": True, "slotsInfo": ctx.get_agy_slots_public()})
+        slot_id = str(b.get("slotId") or "").strip()
         target = next((s for s in data["slots"] if s["id"] == slot_id), None)
         if not target:
             return h._json(404, {"error": "槽位不存在"})
         region_changed = False
         if "name" in b and str(b.get("name") or "").strip():
             target["name"] = str(b["name"]).strip()[:32]
+        if "note" in b:
+            target["note"] = str(b.get("note") or "").strip()[:64]
+        if "disabled" in b:
+            if bool(b.get("disabled")) and data["activeSlot"] == slot_id:
+                return h._json(400, {"error": "不能禁用当前正在使用的槽位，请先切换到其他槽位"})
+            target["disabled"] = bool(b.get("disabled"))
+        if "health" in b:
+            hv = str(b.get("health") or "healthy").strip()
+            if hv in _as_mod._VALID_SLOT_HEALTH:
+                target["health"] = hv
         if "region" in b:
             reg = str(b.get("region") or "").strip()
             if reg not in ctx.AGY_REGIONS:
@@ -467,6 +596,8 @@ def handle_post(h, ctx, p):
             locked = str(target.get("lockedCountry") or ctx.AGY_REGIONS[target["region"]]["country"]).upper()
             new_country = ctx.AGY_REGIONS[reg]["country"]
             if new_country != locked:
+                _append_audit(ctx.STATE, "country_mismatch_blocked", slot_id=slot_id, status="error",
+                              detail="拦截跨国修改：%s -> %s" % (locked, new_country))
                 return h._json(409, {
                     "error": (
                         "🚨 跨国 IP 冲突拦截！「%s」已硬锁定仅限【%s】IP，"
@@ -500,10 +631,14 @@ def handle_post(h, ctx, p):
         })
 
     if p == "/api/account/slots/create":
+        from services import acp_slots as _as_mod
+        from services.slot_vault import append_audit as _append_audit
         b = h._body()
+        if not isinstance(b, dict):
+            b = {}
         data = ctx.load_agy_slots()
-        if len(data["slots"]) >= 8:
-            return h._json(400, {"error": "最多支持 8 个独立槽位"})
+        if len(data["slots"]) >= _as_mod.MAX_AGY_SLOTS:
+            return h._json(400, {"error": "最多支持 %d 个独立槽位" % _as_mod.MAX_AGY_SLOTS})
         existing_ids = {s["id"] for s in data["slots"]}
         idx = len(data["slots"]) + 1
         while f"slot-{idx}" in existing_ids:
@@ -519,9 +654,14 @@ def handle_post(h, ctx, p):
                 reg = "direct"
             locked = ctx.AGY_REGIONS[reg]["country"]
         nm = str(b.get("name") or f"槽位 {idx} · {ctx._country_label(locked)}").strip()[:32]
+        note = str(b.get("note") or "").strip()[:64]
         new_slot = {
             "id": sid,
             "name": nm,
+            "note": note,
+            "disabled": False,
+            "health": "healthy",
+            "lastUsedAt": 0.0,
             "appDataDir": f"antigravity-cli-slot{idx}",
             "lockedCountry": locked,
             "region": reg,
@@ -529,11 +669,14 @@ def handle_post(h, ctx, p):
         ctx._ensure_slot_dir(new_slot)
         data["slots"].append(new_slot)
         ctx.save_agy_slots(data)
+        _append_audit(ctx.STATE, "slot_create", slot_id=sid, status="ok", detail="新建槽位 %s（🔒 %s）" % (nm, locked))
         return h._json(200, {"ok": True, "slotId": sid, "slotsInfo": ctx.get_agy_slots_public()})
 
     if p == "/api/account/slots/delete":
+        from services import acp_slots as _as_mod
+        from services.slot_vault import append_audit as _append_audit
         b = h._body()
-        slot_id = str(b.get("slotId") or "").strip()
+        slot_id = str((b or {}).get("slotId") or "").strip()
         data = ctx.load_agy_slots()
         if slot_id == "slot-1":
             return h._json(400, {"error": "默认主力槽位不可删除"})
@@ -543,8 +686,151 @@ def handle_post(h, ctx, p):
         data["slots"] = [s for s in data["slots"] if s["id"] != slot_id]
         if len(data["slots"]) == before:
             return h._json(404, {"error": "槽位不存在"})
+        ctx.LOGIN_FLOW.cancel(slot_id=slot_id)
+        _as_mod.cleanup_slot_home(slot_id)
         ctx.save_agy_slots(data)
+        _append_audit(ctx.STATE, "slot_delete", slot_id=slot_id, status="ok", detail="移除槽位配置（保留目录数据防误删）")
         return h._json(200, {"ok": True, "slotsInfo": ctx.get_agy_slots_public()})
+
+    if p == "/api/account/slots/probe_exit":
+        from services import acp_slots as _as_mod
+        from services.slot_vault import append_audit as _append_audit
+        b = h._body()
+        if not isinstance(b, dict):
+            b = {}
+        slot_id = str(b.get("slotId") or "").strip() or ctx.get_active_agy_slot()["id"]
+        data = ctx.load_agy_slots()
+        target = next((s for s in data["slots"] if s["id"] == slot_id), None)
+        if not target:
+            return h._json(404, {"error": "槽位不存在"})
+        probe = _as_mod._probe_slot_google_tunnel(target, force=bool(b.get("force", True)))
+        if not probe.get("ok"):
+            _append_audit(ctx.STATE, "tunnel_probe_fail", slot_id=slot_id, status="error", detail=probe.get("error") or "隧道不可达")
+        return h._json(200, {"ok": True, "slotId": slot_id, "probe": probe, "slotsInfo": ctx.get_agy_slots_public()})
+
+    if p == "/api/account/slots/import_token":
+        from services import acp_slots as _as_mod
+        from services.slot_vault import append_audit as _append_audit, parse_oauth_token_json, write_slot_token_atomic
+        b = h._body()
+        if not isinstance(b, dict):
+            return h._json(400, {"error": "请求必须是对象"})
+        slot_id = str(b.get("slotId") or "").strip()
+        allow_dup = bool(b.get("allowDuplicate"))
+        data = ctx.load_agy_slots()
+        target = next((s for s in data["slots"] if s["id"] == slot_id), None)
+        if not target:
+            return h._json(404, {"error": "目标槽位不存在"})
+        try:
+            tok_obj, email = parse_oauth_token_json(b.get("tokenJson") or b.get("raw") or "")
+        except ValueError as ve:
+            return h._json(400, {"error": str(ve)})
+        dups = _as_mod.find_duplicate_email_slots(email, exclude_slot_id=slot_id) if email else []
+        if dups and not allow_dup:
+            return h._json(409, {
+                "error": "该邮箱已绑定在其他槽位（%s），为避免重复占用请确认是否覆盖导入" % ", ".join(d["id"] for d in dups),
+                "code": "DUPLICATE_EMAIL",
+                "duplicateSlots": dups,
+            })
+        abs_dir = _as_mod._ensure_slot_dir(target)
+        write_slot_token_atomic(abs_dir, tok_obj)
+        restarted = False
+        if data["activeSlot"] == slot_id:
+            ctx.ACP.restart()
+            restarted = True
+        _append_audit(ctx.STATE, "token_import", slot_id=slot_id, email=email, status="ok",
+                      detail="直接导入原生 OAuth 凭证 JSON%s" % ("（已重启当前 ACP）" if restarted else "（后台零打断）"))
+        return h._json(200, {"ok": True, "slotId": slot_id, "email": email, "restarted": restarted, "slotsInfo": ctx.get_agy_slots_public()})
+
+    if p == "/api/account/vault/export":
+        from services import acp_slots as _as_mod
+        from services.slot_vault import append_audit as _append_audit, export_vault_encrypted
+        b = h._body()
+        if not isinstance(b, dict):
+            return h._json(400, {"error": "请求必须是对象"})
+        passphrase = str(b.get("passphrase") or "")
+        slot_id = str(b.get("slotId") or "").strip() or None
+        try:
+            vault = export_vault_encrypted(ctx.load_agy_slots(), _as_mod._slot_abs_dir, passphrase, slot_id=slot_id)
+        except ValueError as ve:
+            return h._json(400, {"error": str(ve)})
+        _append_audit(ctx.STATE, "vault_export", slot_id=slot_id or "all", status="ok",
+                      detail="导出 AES-256-GCM 加密金库（%d 个槽位）" % vault["slotCount"])
+        return h._json(200, {"ok": True, "vault": vault})
+
+    if p == "/api/account/vault/import":
+        from services import acp_slots as _as_mod
+        from services.slot_vault import (
+            append_audit as _append_audit, decrypt_vault_encrypted, parse_oauth_token_json, write_slot_token_atomic,
+        )
+        b = h._body()
+        if not isinstance(b, dict):
+            return h._json(400, {"error": "请求必须是对象"})
+        passphrase = str(b.get("passphrase") or "")
+        payload = b.get("vault") or b.get("raw") or ""
+        try:
+            decoded = decrypt_vault_encrypted(payload, passphrase)
+        except ValueError as ve:
+            _append_audit(ctx.STATE, "vault_import_fail", status="error", detail=str(ve))
+            return h._json(400, {"error": str(ve)})
+        data = ctx.load_agy_slots()
+        imported = []
+        skipped = []
+        active_touched = False
+        for item in decoded.get("slots") or []:
+            if not isinstance(item, dict):
+                continue
+            tok_raw = item.get("oauthToken")
+            if not tok_raw:
+                skipped.append({"id": item.get("id"), "reason": "空槽位无凭证"})
+                continue
+            try:
+                tok_obj, email = parse_oauth_token_json(tok_raw)
+            except ValueError as ve:
+                skipped.append({"id": item.get("id"), "reason": str(ve)})
+                continue
+            # Match existing empty slot with same country, or create a new slot
+            locked = str(item.get("lockedCountry") or "US").upper()
+            if locked not in ctx.AGY_COUNTRIES:
+                locked = "US"
+            reg = str(item.get("region") or "").strip()
+            if reg not in ctx.AGY_REGIONS or ctx.AGY_REGIONS[reg]["country"] != locked:
+                reg = ctx._default_region_for_country(locked)
+            target = next(
+                (s for s in data["slots"] if s.get("lockedCountry") == locked and not _as_mod._slot_has_token(s.get("appDataDir"))),
+                None,
+            )
+            if target is None:
+                if len(data["slots"]) >= _as_mod.MAX_AGY_SLOTS:
+                    skipped.append({"id": item.get("id"), "email": email, "reason": "已达最大槽位上限"})
+                    continue
+                existing_ids = {s["id"] for s in data["slots"]}
+                idx = len(data["slots"]) + 1
+                while f"slot-{idx}" in existing_ids:
+                    idx += 1
+                sid = f"slot-{idx}"
+                target = {
+                    "id": sid,
+                    "name": str(item.get("name") or f"槽位 {idx} · {ctx._country_label(locked)}")[:32],
+                    "note": str(item.get("note") or "")[:64],
+                    "disabled": bool(item.get("disabled")),
+                    "health": "healthy",
+                    "lastUsedAt": 0.0,
+                    "appDataDir": f"antigravity-cli-slot{idx}",
+                    "lockedCountry": locked,
+                    "region": reg,
+                }
+                data["slots"].append(target)
+            abs_dir = _as_mod._ensure_slot_dir(target)
+            write_slot_token_atomic(abs_dir, tok_obj)
+            if data["activeSlot"] == target["id"]:
+                active_touched = True
+            imported.append({"slotId": target["id"], "email": email, "lockedCountry": locked})
+        ctx.save_agy_slots(data)
+        if active_touched:
+            ctx.ACP.restart()
+        _append_audit(ctx.STATE, "vault_import", status="ok",
+                      detail="从加密金库导入 %d 个账号，跳过 %d 个" % (len(imported), len(skipped)))
+        return h._json(200, {"ok": True, "imported": imported, "skipped": skipped, "slotsInfo": ctx.get_agy_slots_public()})
 
     if p == "/api/server/reload":
         b_rel = {}

@@ -41,7 +41,7 @@ jobs:
         run: node tests/verify_model_selection.cjs
       - name: Run Python core regression tests
         working-directory: apps/antigravity-web
-        run: pytest tests/test_standalone_and_i18n.py tests/test_council_room.py tests/test_phase3b_routes_contracts.py tests/test_phase4b_esm_modules.py -q
+        run: pytest tests/test_standalone_and_i18n.py tests/test_council_room.py tests/test_phase3b_routes_contracts.py tests/test_phase4b_esm_modules.py tests/test_account_center_v2.py -q
 
   panel-tests:
     runs-on: ubuntu-latest

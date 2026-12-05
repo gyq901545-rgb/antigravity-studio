@@ -23,7 +23,13 @@ STATE = _resolve_state_dir()
 AGY = os.environ.get("AGY_BIN") or shutil.which("agy") or "/root/.local/bin/agy"
 AGY_SLOTS_FILE = os.path.join(STATE, "agy_slots.json")
 _AGY_SLOTS_LOCK = threading.Lock()
+SLOT_SWITCH_LOCK = threading.Lock()
+MAX_AGY_SLOTS = 12
 _AGY_SLOT_DIR_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
+_VALID_SLOT_HEALTH = ("healthy", "verify_required", "forbidden", "rate_limited")
+_TUNNEL_PROBE_CACHE = {}
+_TUNNEL_PROBE_LOCK = threading.Lock()
+_TUNNEL_PROBE_TTL = 300.0
 
 _EMAIL_LOG_RE = re.compile(
     r"(?:authenticated successfully as |applyAuthResult:\s*email=)([^\s,;]+@[^\s,;]+)"
@@ -177,6 +183,123 @@ def _slot_has_token(app_data_dir):
         return False
 
 
+def _slot_token_email(app_data_dir):
+    """Authoritatively read id_token_email from antigravity-oauth-token JSON, falling back to logs."""
+    try:
+        tp = os.path.join(_slot_abs_dir(app_data_dir), "antigravity-oauth-token")
+        if os.path.isfile(tp) and os.path.getsize(tp) > 20:
+            with open(tp, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                em = str(data.get("id_token_email") or "").strip()
+                if "@" in em:
+                    return em
+    except Exception:
+        pass
+    return _slot_last_email(app_data_dir)
+
+
+def find_duplicate_email_slots(email, exclude_slot_id=""):
+    """Return list of other slots that already hold the same email (case-insensitive)."""
+    target = str(email or "").strip().lower()
+    if not target or "@" not in target:
+        return []
+    hits = []
+    data = load_agy_slots()
+    for s in data.get("slots") or []:
+        if exclude_slot_id and s.get("id") == exclude_slot_id:
+            continue
+        if not _slot_has_token(s.get("appDataDir")):
+            continue
+        em = _slot_token_email(s.get("appDataDir")).strip().lower()
+        if em and em == target:
+            hits.append({"id": s["id"], "name": s.get("name") or s["id"], "email": em})
+    return hits
+
+
+def cleanup_slot_home(slot_id):
+    """Clean up lightweight quota HOME symlink shell when a slot is deleted (never deletes OAuth tokens)."""
+    sid = re.sub(r"[^A-Za-z0-9_-]", "_", str(slot_id or ""))
+    if not sid:
+        return
+    fake_home = os.path.join(STATE, "slot_homes", sid)
+    if os.path.isdir(fake_home):
+        try:
+            shutil.rmtree(fake_home, ignore_errors=True)
+        except Exception:
+            pass
+
+
+def _probe_slot_google_tunnel(slot, force=False):
+    """Probe end-to-end Google domain reachability through the slot's exact proxy tunnel.
+
+    Uses https://www.google.com/generate_204 (NOT third-party IP-Geo sites) because sing-box
+    selectively routes only Google/Antigravity domains through the JP/US proxy while sending
+    non-Google traffic direct. Cached for 5 minutes; never called during passive GETs.
+    """
+    alert = _evaluate_slot_country_health(slot)
+    if alert and alert.get("level") == "error":
+        return {
+            "ok": False,
+            "status": 0,
+            "latencyMs": 0,
+            "checkedAt": int(time.time()),
+            "error": alert.get("message") or "国家硬锁或代理离线阻断",
+            "code": alert.get("code") or "BLOCKED",
+        }
+    reg = AGY_REGIONS.get(slot.get("region") or "direct", AGY_REGIONS["direct"])
+    proxy_url = (reg.get("proxyUrl") or "").strip()
+    cache_key = (slot.get("id") or "", reg["id"], proxy_url)
+    now = time.time()
+    if not force:
+        with _TUNNEL_PROBE_LOCK:
+            cached = _TUNNEL_PROBE_CACHE.get(cache_key)
+            if cached and (now - cached.get("checkedAt", 0)) < _TUNNEL_PROBE_TTL:
+                return dict(cached)
+
+    import urllib.request
+    t0 = time.monotonic()
+    try:
+        proxies = {"http": proxy_url, "https": proxy_url} if proxy_url else {}
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler(proxies))
+        req = urllib.request.Request(
+            "https://www.google.com/generate_204",
+            headers={"User-Agent": "antigravity-tunnel-probe/1.0"},
+        )
+        with opener.open(req, timeout=4.5) as resp:
+            code = int(getattr(resp, "status", 204) or 204)
+        ms = max(1, int(round((time.monotonic() - t0) * 1000)))
+        res = {
+            "ok": 200 <= code < 400,
+            "status": code,
+            "latencyMs": ms,
+            "checkedAt": int(time.time()),
+            "error": "" if 200 <= code < 400 else ("HTTP %d" % code),
+            "code": "OK" if 200 <= code < 400 else "HTTP_ERROR",
+        }
+    except Exception as exc:
+        ms = max(1, int(round((time.monotonic() - t0) * 1000)))
+        res = {
+            "ok": False,
+            "status": 0,
+            "latencyMs": ms,
+            "checkedAt": int(time.time()),
+            "error": "Google 隧道探测失败：%s" % str(exc)[:120],
+            "code": "TUNNEL_UNREACHABLE",
+        }
+    with _TUNNEL_PROBE_LOCK:
+        _TUNNEL_PROBE_CACHE[cache_key] = dict(res)
+    return res
+
+
+def _cached_slot_tunnel_probe(slot):
+    reg = AGY_REGIONS.get(slot.get("region") or "direct", AGY_REGIONS["direct"])
+    cache_key = (slot.get("id") or "", reg["id"], (reg.get("proxyUrl") or "").strip())
+    with _TUNNEL_PROBE_LOCK:
+        cached = _TUNNEL_PROBE_CACHE.get(cache_key)
+        return dict(cached) if cached else None
+
+
 def _slot_last_email(app_data_dir):
     try:
         log_dir = os.path.join(_slot_abs_dir(app_data_dir), "log")
@@ -319,12 +442,25 @@ def load_agy_slots():
                 locked = AGY_REGIONS[reg]["country"]
                 need_save = True
             nm = str(s.get("name") or sid).strip()[:32] or sid
+            note = str(s.get("note") or "").strip()[:64]
+            disabled = bool(s.get("disabled"))
+            health = str(s.get("health") or "healthy").strip()
+            if health not in _VALID_SLOT_HEALTH:
+                health = "healthy"
+            try:
+                last_used_at = float(s.get("lastUsedAt") or 0.0)
+            except (TypeError, ValueError):
+                last_used_at = 0.0
             slot_obj = {
                 "id": sid,
                 "name": nm,
                 "appDataDir": app_dir,
                 "lockedCountry": locked,
                 "region": reg,
+                "note": note,
+                "disabled": disabled,
+                "health": health,
+                "lastUsedAt": last_used_at,
             }
             _ensure_slot_dir(slot_obj)
             clean_slots.append(slot_obj)
@@ -338,10 +474,17 @@ def load_agy_slots():
         if active_id not in {s["id"] for s in clean_slots}:
             active_id = clean_slots[0]["id"]
             need_save = True
+        try:
+            low_thresh = max(1, min(50, int(data.get("lowQuotaThreshold") if data.get("lowQuotaThreshold") is not None else 10)))
+        except (TypeError, ValueError):
+            low_thresh = 10
         out = {
             "activeSlot": active_id,
             "lastSwitchTs": float(data.get("lastSwitchTs") or 0.0),
             "cooldownSec": max(0, min(600, int(data.get("cooldownSec") if data.get("cooldownSec") is not None else 60))),
+            "lowQuotaThreshold": low_thresh,
+            "activeWorkGuard": bool(data.get("activeWorkGuard") if data.get("activeWorkGuard") is not None else True),
+            "maskEmailsDefault": bool(data.get("maskEmailsDefault") or False),
             "slots": clean_slots,
         }
         if need_save:
@@ -399,14 +542,19 @@ def get_agy_slots_public():
         has_tok = _slot_has_token(s["appDataDir"])
         if is_active and _is_acp_logged_out():
             has_tok = False
-        em = _slot_last_email(s["appDataDir"]) if has_tok else ""
+        em = _slot_token_email(s["appDataDir"]) if has_tok else ""
         alert = _evaluate_slot_country_health(s)
         if is_active and alert:
             active_alert = alert
         locked = s.get("lockedCountry") or reg["country"]
+        from services.slot_vault import mask_email as _mask_email
         items.append({
             "id": s["id"],
             "name": s["name"],
+            "note": s.get("note") or "",
+            "disabled": bool(s.get("disabled")),
+            "health": s.get("health") or "healthy",
+            "lastUsedAt": float(s.get("lastUsedAt") or 0.0),
             "appDataDir": s["appDataDir"],
             "lockedCountry": locked,
             "lockedCountryLabel": _country_label(locked),
@@ -416,14 +564,20 @@ def get_agy_slots_public():
             "regionShort": reg["short"],
             "loggedIn": has_tok,
             "email": em,
+            "maskedEmail": _mask_email(em) if em else "",
             "installationIdShort": iid[:8] if iid else "",
             "active": is_active,
             "countryAlert": alert,
+            "tunnelProbe": _cached_slot_tunnel_probe(s),
         })
     return {
         "activeSlot": data["activeSlot"],
         "cooldownSec": data["cooldownSec"],
         "cooldownLeft": left,
+        "maxSlots": MAX_AGY_SLOTS,
+        "lowQuotaThreshold": data.get("lowQuotaThreshold", 10),
+        "activeWorkGuard": bool(data.get("activeWorkGuard", True)),
+        "maskEmailsDefault": bool(data.get("maskEmailsDefault", False)),
         "countries": list(AGY_COUNTRIES.values()),
         "regions": avail_regions,
         "slots": items,
@@ -514,6 +668,248 @@ def _quota_dashboard_slots():
             if s["id"] in configs]
 
 
+def _classify_usage_error(stderr_text, stdout_text=""):
+    """Translate raw agy usage stderr into a concise, actionable Chinese reason (never leaks tokens)."""
+    raw = (stderr_text or "").strip() or (stdout_text or "").strip()
+    low = raw.lower()
+    if "not currently available in your location" in low or "eligibility check failed" in low or "not eligible" in low:
+        return "Google 账号归属地区不支持 Antigravity（not available in your location）"
+    if "verify" in low or "verification" in low:
+        return "Google 要求先完成账号验证后才能使用"
+    if "403" in low or "forbidden" in low or "suspended" in low:
+        return "账号权限受限或被封禁（403 Forbidden）"
+    if "invalid_grant" in low or "unauthenticated" in low or "not logged in" in low or "token expired" in low:
+        return "登录凭证已过期或失效，请重新绑定该槽位"
+    if "429" in low or "rate limit" in low or "resource_exhausted" in low:
+        return "触发 Google 临时限流（429），请稍后再试"
+    if "proxy" in low or "connect" in low or "timeout" in low or "timed out" in low:
+        return "代理或网络连接超时，请检查该槽位隧道状态"
+    first = next((ln.strip() for ln in raw.splitlines() if ln.strip()), "")
+    if first:
+        first = re.sub(r"(?i)(ya29\.|1//)[A-Za-z0-9._-]+", "[REDACTED]", first)
+        return "额度查询失败：" + first[:95]
+    return "额度查询失败，请检查登录状态与网络"
+
+
+_HUB_QUOTA_UA = "antigravity/hub/2.34.0 (aidev_client; os_type=linux; arch=amd64; cl=1021296516)"
+
+
+def _query_quota_via_fetch_models(slot):
+    """Fallback read-only quota query via CloudCode retrieveUserQuotaSummary (+ fetchAvailableModels).
+
+    Used when `agy usage --json` fails (e.g. CLI eligibility gate false-rejecting a standard-tier
+    account that works normally in ACP). Strictly obeys fail-closed country lock.
+    """
+    alert = _evaluate_slot_country_health(slot)
+    if alert and alert.get("level") == "error":
+        return None
+    tp = os.path.join(_slot_abs_dir(slot.get("appDataDir")), "antigravity-oauth-token")
+    if not os.path.isfile(tp):
+        return None
+    try:
+        tok_doc = json.loads(open(tp, "r", encoding="utf-8").read())
+        access_token = str(((tok_doc.get("token") or {}).get("access_token")) or "").strip()
+    except Exception:
+        return None
+    if len(access_token) < 20:
+        return None
+
+    reg = AGY_REGIONS.get(slot.get("region") or "direct", AGY_REGIONS["direct"])
+    proxy_url = (reg.get("proxyUrl") or "").strip()
+    import urllib.request
+    proxies = {"http": proxy_url, "https": proxy_url} if proxy_url else {}
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler(proxies))
+
+    # 1) Primary API fallback: retrieveUserQuotaSummary (returns full 5h + weekly grouped buckets)
+    summary = None
+    for endpoint in (
+        "https://daily-cloudcode-pa.googleapis.com/v1internal:retrieveUserQuotaSummary",
+        "https://daily-cloudcode-pa.sandbox.googleapis.com/v1internal:retrieveUserQuotaSummary",
+    ):
+        req = urllib.request.Request(
+            endpoint,
+            data=json.dumps({"project": "aicode-consumers"}).encode("utf-8"),
+            method="POST",
+            headers={
+                "Authorization": "Bearer " + access_token,
+                "Content-Type": "application/json",
+                "User-Agent": _HUB_QUOTA_UA,
+            },
+        )
+        try:
+            with opener.open(req, timeout=8.0) as resp:
+                if 200 <= int(getattr(resp, "status", 200)) < 300:
+                    cand = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                    if isinstance(cand, dict) and isinstance(cand.get("groups"), list) and cand["groups"]:
+                        summary = cand
+                        break
+        except Exception:
+            continue
+
+    if summary:
+        rows = []
+        for grp in summary.get("groups") or []:
+            if not isinstance(grp, dict):
+                continue
+            gname = str(grp.get("displayName") or grp.get("name") or "其他")[:100]
+            for b in grp.get("buckets") or []:
+                if not isinstance(b, dict):
+                    continue
+                bid = str(b.get("bucketId") or "").strip()
+                win = str(b.get("window") or "").strip()
+                frac = b.get("remainingFraction")
+                # Proto3 omits remainingFraction when exhausted (0.0) while keeping bucketId/window
+                if frac is None and bid and win:
+                    frac = 0.0
+                if isinstance(frac, bool) or not isinstance(frac, (int, float)):
+                    continue
+                if not (0.0 <= float(frac) <= 1.0):
+                    continue
+                reset = str(b.get("resetTime") or "").strip()
+                if reset.startswith("1970-01-01"):
+                    reset = ""
+                rows.append({
+                    "group": gname,
+                    "label": str(b.get("displayName") or bid or win)[:100],
+                    "window": win[:32],
+                    "pct": round(float(frac) * 100.0, 1),
+                    "resetAt": reset[:80],
+                })
+        if rows:
+            return {"ok": True, "quotas": rows, "fetchedAt": int(time.time()), "source": "retrieveUserQuotaSummary"}
+
+    # 2) Secondary fallback: fetchAvailableModels (5h rolling per group)
+    body = None
+    for endpoint in (
+        "https://daily-cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels",
+        "https://cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels",
+    ):
+        req = urllib.request.Request(
+            endpoint,
+            data=b"{}",
+            method="POST",
+            headers={
+                "Authorization": "Bearer " + access_token,
+                "Content-Type": "application/json",
+                "User-Agent": _HUB_QUOTA_UA,
+            },
+        )
+        try:
+            with opener.open(req, timeout=8.0) as resp:
+                if 200 <= int(getattr(resp, "status", 200)) < 300:
+                    body = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                    if isinstance(body, dict) and isinstance(body.get("models"), dict):
+                        break
+        except Exception:
+            continue
+    if not isinstance(body, dict) or not isinstance(body.get("models"), dict):
+        return None
+
+    groups = {}
+    for mid, info in body["models"].items():
+        if not isinstance(info, dict):
+            continue
+        qi = info.get("quotaInfo")
+        if not isinstance(qi, dict):
+            continue
+        frac = qi.get("remainingFraction")
+        if isinstance(frac, bool) or not isinstance(frac, (int, float)):
+            continue
+        if not (0.0 <= float(frac) <= 1.0):
+            continue
+        low = str(mid).lower()
+        if "tab_" in low or "autocomplete" in low:
+            continue
+        if "claude" in low or "gpt" in low:
+            gname = "Claude and GPT models"
+        elif "gemini" in low:
+            gname = "Gemini Models"
+        else:
+            continue
+        reset = str(qi.get("resetTime") or "").strip()
+        if reset.startswith("1970-01-01"):
+            reset = ""
+        cur = groups.get(gname)
+        if cur is None or float(frac) < cur["frac"]:
+            groups[gname] = {"frac": float(frac), "resetAt": reset}
+
+    rows = []
+    for gname, gval in groups.items():
+        rows.append({
+            "group": gname,
+            "label": "5-hour rolling (API)",
+            "window": "5h",
+            "pct": round(gval["frac"] * 100.0, 1),
+            "resetAt": gval["resetAt"][:80],
+        })
+    if not rows:
+        return None
+    return {"ok": True, "quotas": rows, "fetchedAt": int(time.time()), "source": "fetchAvailableModels"}
+
+
+def _fetch_slot_tier(slot):
+    """Best-effort read-only tier detection via loadCodeAssist through the slot's locked proxy."""
+    alert = _evaluate_slot_country_health(slot)
+    if alert and alert.get("level") == "error":
+        return ""
+    tp = os.path.join(_slot_abs_dir(slot.get("appDataDir")), "antigravity-oauth-token")
+    if not os.path.isfile(tp):
+        return ""
+    try:
+        tok_doc = json.loads(open(tp, "r", encoding="utf-8").read())
+        access_token = str(((tok_doc.get("token") or {}).get("access_token")) or "").strip()
+    except Exception:
+        return ""
+    if len(access_token) < 20:
+        return ""
+    reg = AGY_REGIONS.get(slot.get("region") or "direct", AGY_REGIONS["direct"])
+    proxy_url = (reg.get("proxyUrl") or "").strip()
+    import urllib.request
+    proxies = {"http": proxy_url, "https": proxy_url} if proxy_url else {}
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler(proxies))
+    req = urllib.request.Request(
+        "https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist",
+        data=json.dumps({"metadata": {"ideType": "ANTIGRAVITY"}}).encode("utf-8"),
+        method="POST",
+        headers={
+            "Authorization": "Bearer " + access_token,
+            "Content-Type": "application/json",
+            "User-Agent": _HUB_QUOTA_UA,
+        },
+    )
+    try:
+        with opener.open(req, timeout=5.0) as resp:
+            if 200 <= int(getattr(resp, "status", 200)) < 300:
+                lca = json.loads(resp.read().decode("utf-8", errors="ignore"))
+                tid = str(((lca.get("currentTier") or {}).get("id")) or "").strip().lower()
+                tname = str(((lca.get("currentTier") or {}).get("name")) or "").strip().lower()
+                comb = tid + " " + tname
+                if "ultra" in comb:
+                    return "ULTRA"
+                if "standard" in comb or "pro" in comb:
+                    return "PRO"
+                if "free" in comb:
+                    return "FREE"
+    except Exception:
+        pass
+    return ""
+
+
+def _merge_missing_quota_buckets(primary_quotas, extra_quotas):
+    """Fill missing (group, window) buckets from fallback without overwriting primary values."""
+    out = list(primary_quotas or [])
+    seen = {
+        (str(q.get("group") or "").strip().lower(), str(q.get("window") or "").strip().lower())
+        for q in out
+    }
+    for q in extra_quotas or []:
+        key = (str(q.get("group") or "").strip().lower(), str(q.get("window") or "").strip().lower())
+        if key not in seen:
+            out.append(q)
+            seen.add(key)
+    return out
+
+
 def _query_dashboard_slot(row):
     slot = row["_slot"]
     alert = _evaluate_slot_country_health(slot)
@@ -524,8 +920,59 @@ def _query_dashboard_slot(row):
     result = subprocess.run([AGY, "usage", "--json"], capture_output=True, text=True,
                             env=env, timeout=15)
     if result.returncode != 0:
-        raise RuntimeError("额度查询失败，请检查登录状态与网络")
+        # Automatic fallback to CloudCode retrieveUserQuotaSummary / fetchAvailableModels
+        fb_fn = globals().get("_query_quota_via_fetch_models")
+        tier_fn = globals().get("_fetch_slot_tier")
+        fb = fb_fn(slot) if callable(fb_fn) else None
+        if fb and fb.get("ok") and fb.get("quotas"):
+            tier = tier_fn(slot) if callable(tier_fn) else ""
+            if tier:
+                fb["tier"] = tier
+            try:
+                from services.slot_vault import append_audit
+                append_audit(
+                    STATE,
+                    "quota_query_fallback",
+                    slot_id=slot.get("id") or "",
+                    email=row.get("email") or "",
+                    status="ok",
+                    detail="CLI usage 不可用，已自动通过 CloudCode API 兜底查到额度（%d 组）" % len(fb["quotas"]),
+                )
+            except Exception:
+                pass
+            try:
+                from usage_ledger import get_ledger
+                get_ledger(STATE).record_quota(slot["id"], fb)
+            except Exception:
+                pass
+            return fb
+        err_fn = globals().get("_classify_usage_error")
+        reason = err_fn(result.stderr, result.stdout) if callable(err_fn) else "额度查询失败，请检查登录状态与网络"
+        try:
+            from services.slot_vault import append_audit
+            append_audit(
+                STATE,
+                "quota_query_error",
+                slot_id=slot.get("id") or "",
+                email=row.get("email") or "",
+                status="error",
+                detail=reason,
+            )
+        except Exception:
+            pass
+        raise RuntimeError(reason)
     data = quota_dashboard_mod.parse_usage(result.stdout)
+    # If CLI usage returned incomplete buckets (< 4), top up missing buckets via retrieveUserQuotaSummary
+    if len(data.get("quotas") or []) < 4:
+        fb_fn = globals().get("_query_quota_via_fetch_models")
+        merge_fn = globals().get("_merge_missing_quota_buckets")
+        fb = fb_fn(slot) if callable(fb_fn) else None
+        if fb and fb.get("ok") and fb.get("quotas") and callable(merge_fn):
+            data["quotas"] = merge_fn(data.get("quotas"), fb.get("quotas"))
+    tier_fn = globals().get("_fetch_slot_tier")
+    tier = tier_fn(slot) if callable(tier_fn) else ""
+    if tier:
+        data["tier"] = tier
     try:
         from usage_ledger import get_ledger
         get_ledger(STATE).record_quota(slot["id"], data)

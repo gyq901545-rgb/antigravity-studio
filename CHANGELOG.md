@@ -2,6 +2,15 @@
 
 All notable changes to **Antigravity Studio** are documented in this file.
 
+## [v1.1.0] - 2026-12-05
+
+### New Features & Visual Upgrades
+- **Custom Mascot Beautifier Studio (`mascot-studio.js`)**: Automatically detects tall portrait/wide photos vs. transparent PNGs and transforms arbitrary user photos into crisp 512×512 transparent PNG dock mascots with live composer preview, touch/mouse pan & zoom, and **6 Canvas 2D beautifier styles** (Circle Sticker, Acrylic Standee, Mini Polaroid, Soft Blend, Edge-Flood Smart Cutout with vinyl white outline, and Raw Transparent Auto-Trim).
+- **Long-Press Draggable Dock Mascot**: Hold the mascot for 380ms (mouse or tablet touch) to freely drag and reposition it anywhere in the viewport with viewport-safe clamping, haptic feedback, one-click reset, and persisted offsets (`mascotOffsetX` / `mascotOffsetY`) — while keeping `pointer-events: none` at rest so scrolling and tapping never misfire.
+- **3 Selectable Native-Refresh-Rate Thinking Icons**: Replaced the cluttered brain glyph with 3 bespoke 20×20 SVGs (**Antigravity Orbit**, **Inspire Sparkle**, and **Thought Bubbles**) powered by GPU-composited CSS animations at native display refresh rate (60/90/120/144Hz), zero-jitter in-place timer updates, and instant switching in Theme Studio.
+- **Unified Translucent Glass under Wallpapers**: Tool receipt bars (`.tool.tl-tool`), expanded tool drawers, thinking capsules (`.think.tl-think`), top header, welcome hero cards, and bottom task-spaces button now seamlessly inherit `--panel-opacity-pct` and `--panel-blur` under custom wallpapers instead of rendering opaque dark slabs.
+- **Multi-Account Center v2 & Enhanced Quota Dashboard**: Added dedicated Account Center (`account-center.js`, `slot_login_manager.py`, `slot_vault.py`, `oauth-gate.html`), intelligent best-slot quota recommendation (`/api/account/recommend`), non-destructive estimated quota reset annotations (`estimatedReset` / `estimatedPct`), encrypted slot vault backup/restore, audit trail (`/api/account/audit`), and OAuth PKCE link reuse.
+
 ## [v1.0.0] - 2026-12-04
 
 ### Highlights

@@ -1085,8 +1085,31 @@ def _run_micro_gate(fp, before_src, after_src):
     return note
 
 
+def _is_protected_memory_jsonl(fp):
+    """阻止文件类工具直接覆盖/编辑/删除 memory.jsonl，强制走结构化 memory 工具。"""
+    if not fp:
+        return False
+    target = os.path.realpath(os.path.abspath(os.path.expanduser(str(fp))))
+    candidates = [
+        os.path.expanduser("~/.gemini/memory/memory.jsonl"),
+        os.path.join(STATE_DIR, "memory.jsonl"),
+    ]
+    env_mem = (os.environ.get("AGY_MEMORY_JSONL") or "").strip()
+    if env_mem:
+        candidates.append(env_mem)
+    for cand in candidates:
+        if cand and target == os.path.realpath(os.path.abspath(os.path.expanduser(cand))):
+            return True
+    return False
+
+
+_MEMORY_JSONL_DENY_MSG = "错误：禁止直接编辑、覆盖或删除 memory.jsonl（以免破坏实体合并与原子写入），请改用 memory 工具"
+
+
 def _atomic_write_with_gate(fp, before_src, after_src):
     """写前硬门禁 + 同目录临时文件原子替换，彻底杜绝写坏源码导致远程自举变砖。"""
+    if _is_protected_memory_jsonl(fp):
+        return False, _MEMORY_JSONL_DENY_MSG
     hard_err, gate_note = _run_micro_gate_detail(fp, before_src, after_src)
     if hard_err:
         return False, "错误：已阻止落盘（原文件未改动）%s" % gate_note
@@ -1239,6 +1262,8 @@ def t_multi_edit(a):
 
 def t_delete(a):
     fp = _abs(a.get("path"))
+    if _is_protected_memory_jsonl(fp):
+        return _MEMORY_JSONL_DENY_MSG
     fp_real = os.path.realpath(fp)
     protected = {
         "", "/", "/root", "/etc", "/usr",
@@ -2663,6 +2688,8 @@ def t_begin_write(a):
     if not p:
         return "错误：缺少 path"
     fp = _abs(p)
+    if _is_protected_memory_jsonl(fp):
+        return _MEMORY_JSONL_DENY_MSG
     if os.path.isdir(fp):
         return "错误：%s 是目录" % fp
     r = _stg.begin(fp)
@@ -2693,6 +2720,8 @@ def t_commit_write(a):
         _enforce_workspace_jail(target_fp)
     except PermissionError as pe:
         return "错误：%s" % str(pe)
+    if _is_protected_memory_jsonl(target_fp):
+        return _MEMORY_JSONL_DENY_MSG
     # 写前硬微门禁校验（与 t_write / t_edit 一致，防止提交损坏代码）
     gate_note = ""
     if target_fp.endswith((".py", ".js", ".mjs")):
@@ -3116,7 +3145,36 @@ def memory_context_block():
     return _mem_block().strip()
 
 
-_QUALITY_PRESERVING_ECONOMY = """\n\n【保质节额】不擅自降低用户所选模型、思考档位、必要证据或验收标准，不为省额硬截推理或历史。派工只传该分片所需原题/文件、公共条件、限制与证据索引，缺证据再补读；不因长会话或图片就自动派代理。复核使用全新子会话，输入排除初解答案、草稿、父会话历史与倾向提示；先独立提交再对撞，一致仍核对依据、关键图示及适用条件，有矛盾再定向重推，不无理由整卷重做。计时、状态轮询、计数、格式转换用本地程序，不另开模型；已通过且输入未变的检查不重复，有新修改/证据再验。不擅自新建会话、切模型或压缩历史。独立分片优先使用实际可用的聚合等待，一次派发、本地收集结果后主控汇总；等待进度不另开推理轮。取消、失败、超时及中途决策必须可见，不无限等待，不假设固定缓存有效期，不改变模型档位。小图含密集字母、箭头、近远点、三维绕向、晶胞或键线式，客观触发局部放大或显式点位/方向映射，不凭自信免检。按题型风险选验算，不机械叠加符号/数值/仿真；结果提交答案、关键依据、原题位置、核验、疑点与完整材料索引，不能删必要证明和条件。整卷或独立复核按需读 /root/.gemini/config/skills/quality-preserving-review/SKILL.md。"""
+_QUALITY_PRESERVING_ECONOMY = """\n\n【保质节额】不擅自降低用户所选主任务模型、思考档位、必要证据或验收标准；边界清楚且可验收的机械子任务已授权使用更便宜且足够胜任的模型，确定性工作优先本地程序，不扩大外发和供应商授权。不为省额硬截推理或历史。派工只传该分片所需原题/文件、公共条件、限制与证据索引，缺证据再补读；不因长会话或图片就自动派代理。复核使用全新子会话，输入排除初解答案、草稿、父会话历史与倾向提示；先独立提交再对撞，一致仍核对依据、关键图示及适用条件，有矛盾再定向重推，不无理由整卷重做。计时、状态轮询、计数、格式转换用本地程序，不另开模型；已通过且输入未变的检查不重复，有新修改/证据再验。不擅自新建会话、切模型或压缩历史。独立分片优先使用实际可用的聚合等待，一次派发、本地收集结果后主控汇总；等待进度不另开推理轮。取消、失败、超时及中途决策必须可见，不无限等待，不假设固定缓存有效期，不改变主任务模型档位。小图含密集字母、箭头、近远点、三维绕向、晶胞或键线式，客观触发局部放大或显式点位/方向映射，不凭自信免检。按题型风险选验算，不机械叠加符号/数值/仿真；交主控的验收回执提交答案、关键依据、原题位置、核验、疑点与完整材料索引；用户正文不机械复制内部表格，不重复整份报告，不能删必要证明和条件。整卷或独立复核按需读 /root/.gemini/config/skills/quality-preserving-review/SKILL.md。"""
+
+
+# Compact only when the same prompt carries the matching shared safeguards.
+# This is exact-clause prompt deduplication, not history/evidence truncation.
+_ECONOMY_SHARED_CLAUSES = (
+    "代码、依赖、配置、环境及相关运行状态",
+    "不因跨消息机械重读",
+    "主任务保留用户所选模型与思考档位",
+    "仅用已挂载且获授权的模型工具，不扩大外发范围",
+    "派工只传该分片所需原题/文件、公共条件、限制与证据索引",
+    "需人工决策、依赖解除、失败或超时可提前返回",
+    "全新子会话，共享原始资料，排除初解答案、草稿、父会话历史与倾向提示",
+    "先独立提交再与主控结果对撞",
+    "一致仍核对依据、关键图示及适用条件",
+    "有矛盾定向重推，不无理由整卷重做",
+    "当前工具已实际提供的聚合等待能力",
+    "不为省额硬截推理或历史",
+    "验算按题型风险选择",
+    "保留完整推导与必要核验",
+)
+
+_QUALITY_PRESERVING_COMPACT = """\n\n【保质节额】派工、证据复用、模型分工、隔离盲审与停止条件依下方全局规则 §2/§6–8。不擅自新建会话、切模型或压缩历史，不假设固定缓存有效期；不因长会话或图片就自动派代理。计时/轮询/计数/转换交本地程序，不为等待另开模型。密集字母、箭头、近远点、三维绕向、晶胞、键线式须放大或明确点位/方向映射。内部回执含答案、依据、原题位置、核验、疑点与材料索引；用户正文不重复表格，必要证明与条件不能删。整卷/独立复核按需读 /root/.gemini/config/skills/quality-preserving-review/SKILL.md。"""
+
+
+def _quality_economy_block(personal_rules):
+    # An absent, filtered or revised shared clause makes deduplication unsafe.
+    if personal_rules and all(c in personal_rules for c in _ECONOMY_SHARED_CLAUSES):
+        return _QUALITY_PRESERVING_COMPACT
+    return _QUALITY_PRESERVING_ECONOMY
 
 
 def _user_skills_block(prof="code"):
@@ -3168,7 +3226,7 @@ def _user_skills_block(prof="code"):
         return ""
     return (
         "\n\n【本机已安装技能（与第一方 Antigravity 共享，匹配必先读）】\n"
-        "凡任务涉及下列技能（尤其高中数理化生语英讲题/整卷/作文、本地数学生物知识库、Colab GPU 等），哪怕用户先问解题方案或只发试卷/PDF，动笔前也必须先调用 `read_file` 读取对应 `SKILL.md` 并严格按其中流程（零泄露隔离答案、并行分片与独立盲审、PIL 放大核图、Python 验算、按需查书与个人档案）执行，严禁跳过技能凭印象裸答：\n"
+        "相关任务（含只问题目方案或只发试卷/PDF）动笔前须先读对应 `SKILL.md`；同版本全文仍在当前上下文且条件未变可复用，新上下文或版本变化须重读。仅执行满足触发条件的子流程，不把并行、盲审、PIL、Python全部变成每题必跑；必要原文、个人档案、核图及证明不得因省额跳过：\n"
         + "\n".join(rows)
     )
 
@@ -3291,9 +3349,10 @@ def system_prompt(profile="code", include_memory=False, strict_tools=None):
                 )
             )
         base += _OP.authorization_prompt(strict_tools=eff_strict)
-        base += _QUALITY_PRESERVING_ECONOMY
+        personal_rules = _personal_rules_block()
+        base += _quality_economy_block(personal_rules)
         base += _user_skills_block(prof)
-        base += _personal_rules_block()
+        base += personal_rules
     if include_memory:
         return base + _mem_block()
     return base

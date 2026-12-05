@@ -59,6 +59,9 @@ DEFAULT_SETTINGS = {
     "mascotEnabled": False,
     "mascotStyle": "peek",
     "mascotSize": 96,
+    "mascotOffsetX": 0,
+    "mascotOffsetY": 0,
+    "thinkIcon": "orbit",
     "avatarSize": 28,
     "bubbleColor": "",
     "composerColor": "",
@@ -173,6 +176,14 @@ def _normalize_setting_value(key, val, prefix=""):
             return max(56, min(160, int(round(float(val)))))
         except Exception:
             return DEFAULT_SETTINGS["mascotSize"]
+    if key in ("mascotOffsetX", "mascotOffsetY"):
+        try:
+            return max(-2400, min(2400, int(round(float(val)))))
+        except Exception:
+            return 0
+    if key == "thinkIcon":
+        s = str(val or "orbit").strip().lower()
+        return s if s in ("orbit", "star", "bubbles") else "orbit"
     if key == "avatarSize":
         try:
             return max(20, min(64, int(round(float(val)))))

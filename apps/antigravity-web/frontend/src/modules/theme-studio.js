@@ -11,9 +11,10 @@
  */
 import { getBasePrefix, getToken, hdrs } from '../core/api-auth.js';
 import { $, bus, esc, toast } from '../core/dom-events.js';
-import { iconSvg } from '../core/icons.js';
+import { iconSvg, THINK_ICON_PRESETS, normalizeThinkIconStyle, thinkIconSvg } from '../core/icons.js';
 import { CFG, store } from '../core/store.js';
 import { prepareImageForUpload, uploadRawBinary } from './composer.js';
+import { openMascotBeautifier } from './mascot-studio.js';
 
 export const THEME_CATALOG = [
   { id: 'dark', name: '暗夜 Obsidian', group: 'dark', bg: '#0a0d14', side: '#0c1018', card: '#171d2b', text: '#edf0f7', acc: '#6e7bf2' },
@@ -426,6 +427,9 @@ function writeThemeLocalCache() {
       wallpaperBlur: CFG.wallpaperBlur,
       mascotStyle: CFG.mascotStyle,
       mascotSize: CFG.mascotSize,
+      mascotOffsetX: Math.round(Number(CFG.mascotOffsetX) || 0),
+      mascotOffsetY: Math.round(Number(CFG.mascotOffsetY) || 0),
+      thinkIcon: normalizeThinkIconStyle(CFG.thinkIcon),
       avatarSize: CFG.avatarSize,
       bubbleColor: CFG.bubbleColor,
       composerColor: CFG.composerColor,
@@ -492,22 +496,205 @@ export function syncWallpaperAndMascot() {
     mLayer = document.createElement('div');
     mLayer.id = 'chatMascotLayer';
     mLayer.setAttribute('aria-hidden', 'true');
-    mLayer.innerHTML = '<img alt="" decoding="async">';
+    mLayer.innerHTML = '<img alt="" decoding="async"><span class="mascot-drag-pill">松手固定位置</span>';
     preferredHost.appendChild(mLayer);
   }
   if (mLayer) {
     if (showMascot && mLayer.parentElement !== preferredHost) {
       preferredHost.appendChild(mLayer);
     }
+    if (!mLayer.querySelector('.mascot-drag-pill')) {
+      const pill = document.createElement('span');
+      pill.className = 'mascot-drag-pill';
+      pill.textContent = '松手固定位置';
+      mLayer.appendChild(pill);
+    }
     mLayer.dataset.style = mStyle;
     mLayer.dataset.anchored = dockHost ? 'dock' : 'fixed';
     mLayer.style.setProperty('--mascot-size', mSize + 'px');
     mLayer.style.display = showMascot ? 'block' : 'none';
+    if (showMascot) {
+      applyClampedMascotOffset(mLayer, Number(CFG.mascotOffsetX) || 0, Number(CFG.mascotOffsetY) || 0);
+    }
     const img = mLayer.querySelector('img');
     if (img && showMascot && img.getAttribute('src') !== mascotUrl) {
       img.src = mascotUrl;
     }
   }
+}
+
+function clampMascotOffsets(mLayer, ox, oy) {
+  const rawX = Math.round(Number(ox) || 0);
+  const rawY = Math.round(Number(oy) || 0);
+  if (!mLayer || typeof window === 'undefined') return { x: rawX, y: rawY };
+  const curX = Number(mLayer.dataset.ox || 0);
+  const curY = Number(mLayer.dataset.oy || 0);
+  const rect = mLayer.getBoundingClientRect();
+  if (!rect || rect.width < 4 || rect.height < 4) return { x: rawX, y: rawY };
+  const baseLeft = rect.left - curX;
+  const baseTop = rect.top - curY;
+  const vw = window.innerWidth || 1024;
+  const vh = window.innerHeight || 768;
+  const margin = 6;
+  const minX = margin - baseLeft;
+  const maxX = Math.max(minX, vw - margin - rect.width - baseLeft);
+  const minY = margin - baseTop;
+  const maxY = Math.max(minY, vh - margin - rect.height - baseTop);
+  return {
+    x: Math.round(Math.max(minX, Math.min(maxX, rawX))),
+    y: Math.round(Math.max(minY, Math.min(maxY, rawY))),
+  };
+}
+
+function applyClampedMascotOffset(mLayer, ox, oy) {
+  const clamped = clampMascotOffsets(mLayer, ox, oy);
+  mLayer.dataset.ox = String(clamped.x);
+  mLayer.dataset.oy = String(clamped.y);
+  mLayer.style.setProperty('--mascot-x', clamped.x + 'px');
+  mLayer.style.setProperty('--mascot-y', clamped.y + 'px');
+  return clamped;
+}
+
+let _mascotDragInit = false;
+function initMascotDrag() {
+  if (_mascotDragInit || typeof document === 'undefined') return;
+  _mascotDragInit = true;
+
+  const HOLD_MS = 380;
+  const MOVE_CANCEL_PX = 10;
+
+  let pressTimer = 0;
+  let activePointerId = null;
+  let pressing = false;
+  let dragging = false;
+  let startClientX = 0;
+  let startClientY = 0;
+  let baseOx = 0;
+  let baseOy = 0;
+  let curOx = 0;
+  let curOy = 0;
+  let settleTimer = 0;
+
+  const isOverlayOpen = () => {
+    const drawer = $('themeDrawer');
+    if (drawer && drawer.classList.contains('on')) return true;
+    if ($('mascotStudioOverlay')) return true;
+    return false;
+  };
+
+  const cleanupPress = () => {
+    if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; }
+    pressing = false;
+    activePointerId = null;
+  };
+
+  const finishDrag = (commit) => {
+    if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; }
+    const wasDragging = dragging;
+    pressing = false;
+    dragging = false;
+    activePointerId = null;
+    document.body.classList.remove('mascot-dragging');
+    const mLayer = $('chatMascotLayer');
+    if (mLayer) {
+      mLayer.classList.remove('is-dragging');
+      if (wasDragging) {
+        mLayer.classList.add('is-settling');
+        if (settleTimer) clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          mLayer.classList.remove('is-settling');
+          settleTimer = 0;
+        }, 240);
+      }
+    }
+    if (wasDragging && commit) {
+      const fx = Math.round(curOx);
+      const fy = Math.round(curOy);
+      CFG.mascotOffsetX = fx;
+      CFG.mascotOffsetY = fy;
+      writeThemeLocalCache();
+      patchCfg({ mascotOffsetX: fx, mascotOffsetY: fy }, { apply: false });
+      toast('桌宠位置已保存');
+    }
+  };
+
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (isOverlayOpen()) return;
+    const mLayer = $('chatMascotLayer');
+    if (!mLayer || mLayer.style.display === 'none') return;
+    const rect = mLayer.getBoundingClientRect();
+    if (!rect || rect.width < 8 || rect.height < 8) return;
+    if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+      return;
+    }
+
+    cleanupPress();
+    pressing = true;
+    dragging = false;
+    activePointerId = e.pointerId;
+    startClientX = e.clientX;
+    startClientY = e.clientY;
+    baseOx = Number(mLayer.dataset.ox ?? CFG.mascotOffsetX ?? 0) || 0;
+    baseOy = Number(mLayer.dataset.oy ?? CFG.mascotOffsetY ?? 0) || 0;
+    curOx = baseOx;
+    curOy = baseOy;
+
+    pressTimer = setTimeout(() => {
+      pressTimer = 0;
+      if (!pressing) return;
+      dragging = true;
+      mLayer.classList.remove('is-settling');
+      mLayer.classList.add('is-dragging');
+      document.body.classList.add('mascot-dragging');
+      try { if (navigator.vibrate) navigator.vibrate(18); } catch (_) {}
+    }, HOLD_MS);
+  }, { passive: true });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!pressing && !dragging) return;
+    if (activePointerId !== null && e.pointerId !== activePointerId) return;
+    const dx = e.clientX - startClientX;
+    const dy = e.clientY - startClientY;
+    if (!dragging) {
+      if (Math.hypot(dx, dy) > MOVE_CANCEL_PX) {
+        cleanupPress();
+      }
+      return;
+    }
+    const mLayer = $('chatMascotLayer');
+    if (!mLayer) return;
+    const clamped = applyClampedMascotOffset(mLayer, baseOx + dx, baseOy + dy);
+    curOx = clamped.x;
+    curOy = clamped.y;
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    if (dragging) e.preventDefault();
+  }, { passive: false });
+
+  window.addEventListener('pointerup', (e) => {
+    if (!pressing && !dragging) return;
+    if (activePointerId !== null && e.pointerId !== activePointerId) return;
+    finishDrag(true);
+  }, { passive: true });
+
+  window.addEventListener('pointercancel', (e) => {
+    if (!pressing && !dragging) return;
+    if (activePointerId !== null && e.pointerId !== activePointerId) return;
+    finishDrag(false);
+  }, { passive: true });
+
+  document.addEventListener('contextmenu', (e) => {
+    if (pressing || dragging) e.preventDefault();
+  });
+
+  window.addEventListener('resize', () => {
+    const mLayer = $('chatMascotLayer');
+    if (mLayer && mLayer.style.display !== 'none') {
+      applyClampedMascotOffset(mLayer, Number(CFG.mascotOffsetX) || 0, Number(CFG.mascotOffsetY) || 0);
+    }
+  });
 }
 
 export function applyCfg() {
@@ -598,6 +785,7 @@ export function applyCfg() {
   }
 
   syncWallpaperAndMascot();
+  syncThinkIcons();
   renderAcctCard();
   writeThemeLocalCache();
   bus.emit('theme:applied', { effective, isWide });
@@ -666,6 +854,18 @@ export function avatarHtml(isUser, size, opts) {
   }
   const ch = v || ((CFG.userName || '你').trim().slice(0, 1).toUpperCase() || '你');
   return '<span class="av" style="width:' + s + 'px;height:' + s + 'px;font-size:' + fs + 'px">' + esc(ch) + '</span>';
+}
+
+function syncThinkIcons() {
+  const st = normalizeThinkIconStyle(CFG.thinkIcon);
+  document.documentElement.dataset.thinkIcon = st;
+  const svgHtml = thinkIconSvg(st, { size: 15 });
+  document.querySelectorAll('.tl-think-ico').forEach(el => {
+    if (el.dataset.thinkIcon !== st) {
+      el.dataset.thinkIcon = st;
+      el.innerHTML = svgHtml;
+    }
+  });
 }
 
 export function renderAcctCard() {
@@ -929,6 +1129,7 @@ export function renderThemeDrawerBody() {
   const mascotStyle = String(CFG.mascotStyle || 'peek').toLowerCase() === 'badge' ? 'badge' : 'peek';
   const mascotSize = Math.max(56, Math.min(160, Math.round(Number(CFG.mascotSize ?? 96) || 96)));
   const avatarSize = Math.max(20, Math.min(64, Math.round(Number(CFG.avatarSize ?? 28) || 28)));
+  const thinkIcon = normalizeThinkIconStyle(CFG.thinkIcon);
   const panelOpPct = Math.round(Math.max(0.15, Math.min(0.98, Number(CFG.panelOpacity ?? 0.62) || 0.62)) * 100);
   const panelBlur = Math.max(0, Math.min(24, Math.round(Number(CFG.panelBlur ?? 0) || 0)));
   const bubbleColor = String(CFG.bubbleColor || '').trim();
@@ -1029,6 +1230,18 @@ export function renderThemeDrawerBody() {
         '<input type="range" id="tsAvSizeRng" min="20" max="64" step="2" value="' + avatarSize + '">' +
       '</div>' +
       '<div class="tsd-sub-block">' +
+        '<div class="tsd-sub-lbl">思考过程图标（支持原生高刷动效）</div>' +
+        '<div class="ts-think-grid">' +
+          THINK_ICON_PRESETS.map(tp => {
+            const on = thinkIcon === tp.id;
+            return '<button type="button" class="ts-think-card' + (on ? ' on is-thinking' : '') + '" data-think-icon="' + tp.id + '" title="' + esc(tp.desc) + '">' +
+              '<span class="ts-think-pv">' + thinkIconSvg(tp.id, { size: 20 }) + '</span>' +
+              '<span class="ts-think-nm">' + esc(tp.name) + '</span>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<div class="tsd-sub-block">' +
         '<div class="tsd-sub-lbl">按当前模型 / 标签独立配置角色头像</div>' +
         '<div style="display:flex;gap:6px">' +
           '<input class="inp2" id="tsModelKeyInp" placeholder="模型ID 或 tag:标签ID（留空用当前模型）" style="flex:1;font-size:12px">' +
@@ -1075,11 +1288,13 @@ export function renderThemeDrawerBody() {
         '<button type="button" class="btn ghost sm ts-mstyle-btn' + (mascotStyle === 'badge' ? ' on' : '') + '" data-mstyle="badge" style="flex:1">圆形徽章</button>' +
       '</div>' +
       '<div class="tsd-slider-block" style="margin-top:6px">' +
-        '<div class="tsd-slider-hd"><span>桌宠大小</span><span class="tsd-mono" id="tsMascotSizeVal">' + mascotSize + 'px</span></div>' +
+        '<div class="tsd-slider-hd"><span>桌宠大小（长按桌宠可拖动位置）</span><span class="tsd-mono" id="tsMascotSizeVal">' + mascotSize + 'px</span></div>' +
         '<input type="range" id="tsMascotSizeRng" min="56" max="160" step="4" value="' + mascotSize + '">' +
       '</div>' +
       '<div class="tsd-mascot-row" style="margin-top:6px">' +
-        '<button type="button" class="btn ghost sm" id="tsMascotUpBtn" style="flex:1">' + iconSvg('sparkles', { size: 14 }) + '<span>上传自定义 PNG</span></button>' +
+        '<button type="button" class="btn sm primary" id="tsMascotUpBtn" style="flex:1">' + iconSvg('sparkles', { size: 14 }) + '<span>上传照片 / 自定义桌宠</span></button>' +
+        (CFG.mascotImage ? '<button type="button" class="btn ghost sm" id="tsMascotEditBtn" style="width:auto">美化</button>' : '') +
+        ((Number(CFG.mascotOffsetX) || Number(CFG.mascotOffsetY)) ? '<button type="button" class="btn ghost sm" id="tsMascotResetPosBtn" style="width:auto">归位</button>' : '') +
         '<button type="button" class="btn ghost sm' + (CFG.mascotEnabled ? ' on' : '') + '" id="tsMascotTgBtn" style="width:auto">' + (CFG.mascotEnabled ? '已展示' : '已隐藏') + '</button>' +
         (CFG.mascotImage ? '<button type="button" class="btn ghost sm" id="tsMascotClrBtn" style="width:auto">清除</button>' : '') +
       '</div>' +
@@ -1270,6 +1485,13 @@ export function renderThemeDrawerBody() {
       renderThemeDrawerBody();
     };
   });
+  body.querySelectorAll('[data-think-icon]').forEach(btn => {
+    btn.onclick = async () => {
+      const st = normalizeThinkIconStyle(btn.dataset.thinkIcon);
+      await patchCfg({ thinkIcon: st });
+      renderThemeDrawerBody();
+    };
+  });
   if ($('tsModelAvBindBtn')) {
     $('tsModelAvBindBtn').onclick = async () => {
       const rawKey = ($('tsModelKeyInp') && $('tsModelKeyInp').value || '').trim();
@@ -1347,6 +1569,13 @@ export function renderThemeDrawerBody() {
     };
     wpBlurRng.onchange = () => patchCfg({ wallpaperBlur: Number(wpBlurRng.value) });
   }
+  const applyBeautifiedMascotBlob = async (pngBlob) => {
+    const fileObj = new File([pngBlob], 'mascot_beautified.png', { type: 'image/png' });
+    const canonical = await uploadVisualAsset(fileObj, { preserveAlpha: true, prefix: 'mascot' });
+    await patchCfg({ mascotImage: canonical, mascotEnabled: true, mascotStyle: 'peek' });
+    toast('美化桌宠已启用');
+    renderThemeDrawerBody();
+  };
   if ($('tsMascotUpBtn')) {
     $('tsMascotUpBtn').onclick = () => {
       const fi = $('tsMascotInput');
@@ -1355,16 +1584,23 @@ export function renderThemeDrawerBody() {
       fi.onchange = async (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        try {
-          const canonical = await uploadVisualAsset(file, { preserveAlpha: true, prefix: 'mascot' });
-          await patchCfg({ mascotImage: canonical, mascotEnabled: true });
-          toast('陪伴立绘已启用');
-          renderThemeDrawerBody();
-        } catch (err) {
-          toast('立绘上传失败：' + err.message);
-        }
+        await openMascotBeautifier(file, applyBeautifiedMascotBlob);
       };
       fi.click();
+    };
+  }
+  if ($('tsMascotEditBtn')) {
+    $('tsMascotEditBtn').onclick = async () => {
+      const curUrl = resolveAssetUrl(CFG.mascotImage || '');
+      if (!curUrl) return;
+      await openMascotBeautifier(curUrl, applyBeautifiedMascotBlob);
+    };
+  }
+  if ($('tsMascotResetPosBtn')) {
+    $('tsMascotResetPosBtn').onclick = async () => {
+      await patchCfg({ mascotOffsetX: 0, mascotOffsetY: 0 });
+      toast('桌宠已归位');
+      renderThemeDrawerBody();
     };
   }
   if ($('tsMascotTgBtn')) {
@@ -1470,6 +1706,7 @@ export function initThemeStudio() {
   if (_themeStudioInit) return;
   _themeStudioInit = true;
   hydrateThemeCache();
+  initMascotDrag();
 
   if (typeof window !== 'undefined' && window.matchMedia) {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');

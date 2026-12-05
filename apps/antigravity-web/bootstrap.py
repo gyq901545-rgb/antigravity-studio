@@ -19,6 +19,7 @@ import scheduler as sched
 from services import (
     acp_client,
     acp_slots,
+    slot_login_manager,
     colab_status,
     event_hub,
     interaction_service,
@@ -439,7 +440,10 @@ def build_application(config=None, *, bind_globals=False) -> AppServices:
 
     events = event_hub.EventBus(load_transcript_fn=transcript_repo._load_agy_transcript)
     acp = acp_client.AcpClient(auto_start=False, events=events)
-    login_flow = acp_client.LoginFlow(acp_getter=lambda: acp_client.ACP if bind_globals else acp)
+    login_flow = slot_login_manager.SlotLoginManager(
+        acp_getter=lambda: acp_client.ACP if bind_globals else acp,
+        state_getter=lambda: cfg.state_dir,
+    )
     checkpoints = session_service.CheckpointManager(
         roots=[
             cfg.here,

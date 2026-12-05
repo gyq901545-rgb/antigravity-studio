@@ -294,7 +294,7 @@
     });
   }
 
-  // ../../../antigravity-web/node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
+  // node_modules/@floating-ui/utils/dist/floating-ui.utils.mjs
   var min = Math.min;
   var max = Math.max;
   var round = Math.round;
@@ -422,7 +422,7 @@
     };
   }
 
-  // ../../../antigravity-web/node_modules/@floating-ui/core/dist/floating-ui.core.mjs
+  // node_modules/@floating-ui/core/dist/floating-ui.core.mjs
   function computeCoordsFromPlacement(_ref, placement, rtl) {
     let {
       reference,
@@ -933,7 +933,7 @@
     };
   };
 
-  // ../../../antigravity-web/node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs
+  // node_modules/@floating-ui/utils/dist/floating-ui.utils.dom.mjs
   function hasWindow() {
     return typeof window !== "undefined";
   }
@@ -1089,7 +1089,7 @@
     return win.parent && Object.getPrototypeOf(win.parent) ? win.frameElement : null;
   }
 
-  // ../../../antigravity-web/node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
+  // node_modules/@floating-ui/dom/dist/floating-ui.dom.mjs
   function getCssDimensions(element) {
     const css = getComputedStyle2(element);
     let width = parseFloat(css.width) || 0;
@@ -1883,7 +1883,7 @@
     return { open, close, toggle, update, isOpen: () => openState, destroy };
   }
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/activity.mjs
+  // node_modules/lucide/dist/esm/icons/activity.mjs
   var Activity = [
     [
       "path",
@@ -1893,13 +1893,13 @@
     ]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/arrow-down.mjs
+  // node_modules/lucide/dist/esm/icons/arrow-down.mjs
   var ArrowDown = [
     ["path", { d: "M12 5v14" }],
     ["path", { d: "m19 12-7 7-7-7" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/arrow-left-right.mjs
+  // node_modules/lucide/dist/esm/icons/arrow-left-right.mjs
   var ArrowLeftRight = [
     ["path", { d: "M8 3 4 7l4 4" }],
     ["path", { d: "M4 7h16" }],
@@ -1907,7 +1907,7 @@
     ["path", { d: "M20 17H4" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/bot.mjs
+  // node_modules/lucide/dist/esm/icons/bot.mjs
   var Bot = [
     ["path", { d: "M12 8V4H8" }],
     ["rect", { width: "16", height: "12", x: "4", y: "8", rx: "2" }],
@@ -1917,7 +1917,7 @@
     ["path", { d: "M9 13v2" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/brain.mjs
+  // node_modules/lucide/dist/esm/icons/brain.mjs
   var Brain = [
     ["path", { d: "M12 18V5" }],
     ["path", { d: "M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4" }],
@@ -1929,7 +1929,7 @@
     ["path", { d: "M6.004 5.125a4 4 0 0 0-2.526 5.77" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/chart-column.mjs
+  // node_modules/lucide/dist/esm/icons/chart-column.mjs
   var ChartColumn = [
     ["path", { d: "M3 3v16a2 2 0 0 0 2 2h16" }],
     ["path", { d: "M18 17V9" }],
@@ -1937,48 +1937,48 @@
     ["path", { d: "M8 17v-3" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/check.mjs
+  // node_modules/lucide/dist/esm/icons/check.mjs
   var Check = [["path", { d: "M20 6 9 17l-5-5" }]];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/chevron-down.mjs
+  // node_modules/lucide/dist/esm/icons/chevron-down.mjs
   var ChevronDown = [["path", { d: "m6 9 6 6 6-6" }]];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/chevron-right.mjs
+  // node_modules/lucide/dist/esm/icons/chevron-right.mjs
   var ChevronRight = [["path", { d: "m9 18 6-6-6-6" }]];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/circle-check.mjs
+  // node_modules/lucide/dist/esm/icons/circle-check.mjs
   var CircleCheck = [
     ["circle", { cx: "12", cy: "12", r: "10" }],
     ["path", { d: "m16 9-5.5 5.5L8 12" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/circle-exclamation-point.mjs
+  // node_modules/lucide/dist/esm/icons/circle-exclamation-point.mjs
   var CircleExclamationPoint = [
     ["circle", { cx: "12", cy: "12", r: "10" }],
     ["line", { x1: "12", x2: "12", y1: "8", y2: "12" }],
     ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/clock.mjs
+  // node_modules/lucide/dist/esm/icons/clock.mjs
   var Clock = [
     ["circle", { cx: "12", cy: "12", r: "10" }],
     ["path", { d: "M12 6v6l4 2" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/code-xml.mjs
+  // node_modules/lucide/dist/esm/icons/code-xml.mjs
   var CodeXml = [
     ["path", { d: "m18 16 4-4-4-4" }],
     ["path", { d: "m6 8-4 4 4 4" }],
     ["path", { d: "m14.5 4-5 16" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/copy.mjs
+  // node_modules/lucide/dist/esm/icons/copy.mjs
   var Copy = [
     ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2" }],
     ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/cpu.mjs
+  // node_modules/lucide/dist/esm/icons/cpu.mjs
   var Cpu = [
     ["path", { d: "M12 20v2" }],
     ["path", { d: "M12 2v2" }],
@@ -1996,28 +1996,28 @@
     ["rect", { x: "8", y: "8", width: "8", height: "8", rx: "1" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/download.mjs
+  // node_modules/lucide/dist/esm/icons/download.mjs
   var Download = [
     ["path", { d: "M12 15V3" }],
     ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }],
     ["path", { d: "m7 10 5 5 5-5" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/ellipsis.mjs
+  // node_modules/lucide/dist/esm/icons/ellipsis.mjs
   var Ellipsis = [
     ["circle", { cx: "12", cy: "12", r: "1" }],
     ["circle", { cx: "19", cy: "12", r: "1" }],
     ["circle", { cx: "5", cy: "12", r: "1" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/external-link.mjs
+  // node_modules/lucide/dist/esm/icons/external-link.mjs
   var ExternalLink = [
     ["path", { d: "M15 3h6v6" }],
     ["path", { d: "M10 14 21 3" }],
     ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/file-code.mjs
+  // node_modules/lucide/dist/esm/icons/file-code.mjs
   var FileCode = [
     [
       "path",
@@ -2030,7 +2030,7 @@
     ["path", { d: "m14 12.5 2 2.5-2 2.5" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/file-diff.mjs
+  // node_modules/lucide/dist/esm/icons/file-diff.mjs
   var FileDiff = [
     [
       "path",
@@ -2043,7 +2043,7 @@
     ["path", { d: "M9 17h6" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/folder-open.mjs
+  // node_modules/lucide/dist/esm/icons/folder-open.mjs
   var FolderOpen = [
     [
       "path",
@@ -2053,7 +2053,7 @@
     ]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/folder.mjs
+  // node_modules/lucide/dist/esm/icons/folder.mjs
   var Folder = [
     [
       "path",
@@ -2063,28 +2063,28 @@
     ]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/git-branch.mjs
+  // node_modules/lucide/dist/esm/icons/git-branch.mjs
   var GitBranch = [
     ["path", { d: "M15 6a9 9 0 0 0-9 9V3" }],
     ["circle", { cx: "18", cy: "6", r: "3" }],
     ["circle", { cx: "6", cy: "18", r: "3" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/globe.mjs
+  // node_modules/lucide/dist/esm/icons/globe.mjs
   var Globe = [
     ["circle", { cx: "12", cy: "12", r: "10" }],
     ["path", { d: "M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" }],
     ["path", { d: "M2 12h20" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/image.mjs
+  // node_modules/lucide/dist/esm/icons/image.mjs
   var Image2 = [
     ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", ry: "2" }],
     ["circle", { cx: "9", cy: "9", r: "2" }],
     ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/layers.mjs
+  // node_modules/lucide/dist/esm/icons/layers.mjs
   var Layers = [
     [
       "path",
@@ -2096,16 +2096,16 @@
     ["path", { d: "M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/loader-circle.mjs
+  // node_modules/lucide/dist/esm/icons/loader-circle.mjs
   var LoaderCircle = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56" }]];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/lock.mjs
+  // node_modules/lucide/dist/esm/icons/lock.mjs
   var Lock = [
     ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2" }],
     ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/maximize-2.mjs
+  // node_modules/lucide/dist/esm/icons/maximize-2.mjs
   var Maximize2 = [
     ["path", { d: "M15 3h6v6" }],
     ["path", { d: "m21 3-7 7" }],
@@ -2113,14 +2113,14 @@
     ["path", { d: "M9 21H3v-6" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/menu.mjs
+  // node_modules/lucide/dist/esm/icons/menu.mjs
   var Menu = [
     ["path", { d: "M4 5h16" }],
     ["path", { d: "M4 12h16" }],
     ["path", { d: "M4 19h16" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/minimize-2.mjs
+  // node_modules/lucide/dist/esm/icons/minimize-2.mjs
   var Minimize2 = [
     ["path", { d: "m14 10 7-7" }],
     ["path", { d: "M20 10h-6V4" }],
@@ -2128,14 +2128,14 @@
     ["path", { d: "M4 14h6v6" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/monitor.mjs
+  // node_modules/lucide/dist/esm/icons/monitor.mjs
   var Monitor = [
     ["rect", { width: "20", height: "14", x: "2", y: "3", rx: "2" }],
     ["line", { x1: "8", x2: "16", y1: "21", y2: "21" }],
     ["line", { x1: "12", x2: "12", y1: "17", y2: "21" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/moon.mjs
+  // node_modules/lucide/dist/esm/icons/moon.mjs
   var Moon = [
     [
       "path",
@@ -2145,7 +2145,7 @@
     ]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/palette.mjs
+  // node_modules/lucide/dist/esm/icons/palette.mjs
   var Palette = [
     [
       "path",
@@ -2159,20 +2159,20 @@
     ["circle", { cx: "8.5", cy: "7.5", r: ".5", fill: "currentColor" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/panel-right-open.mjs
+  // node_modules/lucide/dist/esm/icons/panel-right-open.mjs
   var PanelRightOpen = [
     ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }],
     ["path", { d: "M15 3v18" }],
     ["path", { d: "m10 15-3-3 3-3" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/panel-right.mjs
+  // node_modules/lucide/dist/esm/icons/panel-right.mjs
   var PanelRight = [
     ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }],
     ["path", { d: "M15 3v18" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/pen-line.mjs
+  // node_modules/lucide/dist/esm/icons/pen-line.mjs
   var PenLine = [
     ["path", { d: "M13 21h8" }],
     [
@@ -2183,7 +2183,7 @@
     ]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/pin.mjs
+  // node_modules/lucide/dist/esm/icons/pin.mjs
   var Pin = [
     ["path", { d: "M12 17v5" }],
     [
@@ -2194,13 +2194,13 @@
     ]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/plus.mjs
+  // node_modules/lucide/dist/esm/icons/plus.mjs
   var Plus = [
     ["path", { d: "M5 12h14" }],
     ["path", { d: "M12 5v14" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/refresh-cw.mjs
+  // node_modules/lucide/dist/esm/icons/refresh-cw.mjs
   var RefreshCw = [
     ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" }],
     ["path", { d: "M21 3v5h-5" }],
@@ -2208,13 +2208,13 @@
     ["path", { d: "M8 16H3v5" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/rotate-ccw.mjs
+  // node_modules/lucide/dist/esm/icons/rotate-ccw.mjs
   var RotateCcw = [
     ["path", { d: "M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" }],
     ["path", { d: "M3 3v5h5" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/scale.mjs
+  // node_modules/lucide/dist/esm/icons/scale.mjs
   var Scale = [
     ["path", { d: "M12 3v18" }],
     ["path", { d: "m19 8 3 8a5 5 0 0 1-6 0zV7" }],
@@ -2223,13 +2223,13 @@
     ["path", { d: "M7 21h10" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/search.mjs
+  // node_modules/lucide/dist/esm/icons/search.mjs
   var Search = [
     ["path", { d: "m21 21-4.34-4.34" }],
     ["circle", { cx: "11", cy: "11", r: "8" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/send.mjs
+  // node_modules/lucide/dist/esm/icons/send.mjs
   var Send = [
     [
       "path",
@@ -2240,7 +2240,7 @@
     ["path", { d: "M20.7 3.3 9.34 14.66" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/shield.mjs
+  // node_modules/lucide/dist/esm/icons/shield.mjs
   var Shield = [
     [
       "path",
@@ -2250,7 +2250,7 @@
     ]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/sliders-horizontal.mjs
+  // node_modules/lucide/dist/esm/icons/sliders-horizontal.mjs
   var SlidersHorizontal = [
     ["path", { d: "M10 5H3" }],
     ["path", { d: "M12 19H3" }],
@@ -2263,7 +2263,7 @@
     ["path", { d: "M8 12H3" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/sparkles.mjs
+  // node_modules/lucide/dist/esm/icons/sparkles.mjs
   var Sparkles = [
     [
       "path",
@@ -2276,10 +2276,10 @@
     ["circle", { cx: "4", cy: "20", r: "2" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/square.mjs
+  // node_modules/lucide/dist/esm/icons/square.mjs
   var Square = [["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2" }]];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/sun.mjs
+  // node_modules/lucide/dist/esm/icons/sun.mjs
   var Sun = [
     ["circle", { cx: "12", cy: "12", r: "4" }],
     ["path", { d: "M12 2v2" }],
@@ -2292,7 +2292,7 @@
     ["path", { d: "m19.07 4.93-1.41 1.41" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/tag.mjs
+  // node_modules/lucide/dist/esm/icons/tag.mjs
   var Tag = [
     [
       "path",
@@ -2303,13 +2303,13 @@
     ["circle", { cx: "7.5", cy: "7.5", r: ".5", fill: "currentColor" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/terminal.mjs
+  // node_modules/lucide/dist/esm/icons/terminal.mjs
   var Terminal = [
     ["path", { d: "M12 19h8" }],
     ["path", { d: "m4 17 6-6-6-6" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/trash.mjs
+  // node_modules/lucide/dist/esm/icons/trash.mjs
   var Trash = [
     ["path", { d: "M10 11v6" }],
     ["path", { d: "M14 11v6" }],
@@ -2318,14 +2318,14 @@
     ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/upload.mjs
+  // node_modules/lucide/dist/esm/icons/upload.mjs
   var Upload = [
     ["path", { d: "M12 3v12" }],
     ["path", { d: "m17 8-5-5-5 5" }],
     ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/wrench.mjs
+  // node_modules/lucide/dist/esm/icons/wrench.mjs
   var Wrench = [
     [
       "path",
@@ -2335,13 +2335,13 @@
     ]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/x.mjs
+  // node_modules/lucide/dist/esm/icons/x.mjs
   var X = [
     ["path", { d: "M18 6 6 18" }],
     ["path", { d: "m6 6 12 12" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/zap.mjs
+  // node_modules/lucide/dist/esm/icons/zap.mjs
   var Zap = [
     [
       "path",
@@ -2351,7 +2351,7 @@
     ]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/zoom-in.mjs
+  // node_modules/lucide/dist/esm/icons/zoom-in.mjs
   var ZoomIn = [
     ["circle", { cx: "11", cy: "11", r: "8" }],
     ["line", { x1: "21", x2: "16.65", y1: "21", y2: "16.65" }],
@@ -2359,7 +2359,7 @@
     ["line", { x1: "8", x2: "14", y1: "11", y2: "11" }]
   ];
 
-  // ../../../antigravity-web/node_modules/lucide/dist/esm/icons/zoom-out.mjs
+  // node_modules/lucide/dist/esm/icons/zoom-out.mjs
   var ZoomOut = [
     ["circle", { cx: "11", cy: "11", r: "8" }],
     ["line", { x1: "21", x2: "16.65", y1: "21", y2: "16.65" }],
@@ -2443,6 +2443,28 @@
     }).join("");
     return '<svg class="' + escAttr(cls) + '" viewBox="0 0 24 24" width="' + size3 + '" height="' + size3 + '" stroke="currentColor" stroke-width="' + strokeWidth + '" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">' + body + "</svg>";
   }
+  var THINK_ICON_PRESETS = [
+    { id: "orbit", name: "反重力星轨", desc: "星轨流光公转" },
+    { id: "star", name: "灵感四芒星", desc: "双星轻柔微闪" },
+    { id: "bubbles", name: "思绪云泡", desc: "轻盈气泡浮起" }
+  ];
+  function normalizeThinkIconStyle(raw) {
+    const s = String(raw || "orbit").trim().toLowerCase();
+    return s === "star" || s === "bubbles" || s === "orbit" ? s : "orbit";
+  }
+  function thinkIconSvg(style, opts) {
+    const st = normalizeThinkIconStyle(style);
+    const o = opts || {};
+    const size3 = Number(o.size) || 15;
+    const cls = "tk-svg tk-svg-" + st + (o.cls ? " " + o.cls : "");
+    if (st === "star") {
+      return '<svg class="' + escAttr(cls) + '" viewBox="0 0 20 20" width="' + size3 + '" height="' + size3 + '" fill="none" aria-hidden="true"><path class="tk-star-main" d="M8.8 3.6 Q9.5 10.1 16.0 10.8 Q9.5 11.5 8.8 18.0 Q8.1 11.5 1.6 10.8 Q8.1 10.1 8.8 3.6 Z" fill="currentColor"/><path class="tk-star-sub" d="M15.6 1.8 Q15.9 4.1 18.2 4.4 Q15.9 4.7 15.6 7.0 Q15.3 4.7 13.0 4.4 Q15.3 4.1 15.6 1.8 Z" fill="currentColor"/></svg>';
+    }
+    if (st === "bubbles") {
+      return '<svg class="' + escAttr(cls) + '" viewBox="0 0 20 20" width="' + size3 + '" height="' + size3 + '" fill="none" aria-hidden="true"><circle class="tk-bub-1" cx="4.0" cy="15.8" r="1.45" fill="currentColor" fill-opacity="0.72"/><circle class="tk-bub-2" cx="7.9" cy="12.2" r="2.25" fill="currentColor" fill-opacity="0.88"/><g class="tk-bub-3"><circle cx="13.4" cy="7.3" r="4.15" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.45"/><circle cx="12.0" cy="6.0" r="0.95" fill="currentColor" fill-opacity="0.88"/></g></svg>';
+    }
+    return '<svg class="' + escAttr(cls) + '" viewBox="0 0 20 20" width="' + size3 + '" height="' + size3 + '" fill="none" aria-hidden="true"><ellipse class="tk-orb-ring" cx="10" cy="10" rx="7.6" ry="3.3" transform="rotate(-28 10 10)" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.32"/><ellipse class="tk-orb-comet" cx="10" cy="10" rx="7.6" ry="3.3" transform="rotate(-28 10 10)" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-dasharray="10 26" stroke-dashoffset="0"/><circle class="tk-orb-core" cx="10" cy="10" r="2.25" fill="currentColor"/></svg>';
+  }
   function applyChromeIcons() {
     const replacements = [
       ["menuBtn", iconSvg("menu", { size: 16 })],
@@ -2489,6 +2511,7 @@
       en: 'Click "Confirm" to apply. Keeps current model/effort and never interrupts active tasks.'
     }],
     ["newBtn", { zh: "+ 新建会话", en: "+ New Chat", onlyIfIn: ["+ 新建会话", "+ New Chat", "新建会话", "New Chat"] }],
+    ["accountCenterBtn", { zh: "🛡️ 账号中心", en: "🛡️ Account Center" }],
     ["send", { zh: "发送", en: "Send", onlyIfIn: ["发送", "Send"] }]
   ];
   var TITLE_MAP = [
@@ -2583,6 +2606,10 @@
     if (slotWrap) {
       slotWrap.style.display = isStandalone ? "none" : "";
     }
+    const acctCenterBtn = document.getElementById("accountCenterBtn");
+    if (acctCenterBtn) {
+      acctCenterBtn.style.display = isStandalone ? "none" : "";
+    }
     if (isStandalone && !hasProviders) {
       const logEl = document.getElementById("log");
       if (logEl && !document.getElementById("standaloneRelayCard")) {
@@ -2656,6 +2683,9 @@
     mascotEnabled: false,
     mascotStyle: "peek",
     mascotSize: 96,
+    mascotOffsetX: 0,
+    mascotOffsetY: 0,
+    thinkIcon: "orbit",
     avatarSize: 28,
     bubbleColor: "",
     composerColor: "",
@@ -8342,12 +8372,30 @@
     return { item, el, res };
   }
   function renderThinkLabelHtml(titleText, metaText) {
-    return '<span class="tl-think-ico">' + iconSvg("brain", { size: 13 }) + '</span><span class="tl-think-title">' + esc(titleText || "思考过程") + "</span>" + (metaText ? '<span class="tl-think-meta">' + esc(metaText) + "</span>" : "") + '<span class="tl-chev">' + iconSvg("chevronRight", { size: 13 }) + "</span>";
+    return '<span class="tl-think-ico">' + thinkIconSvg(CFG.thinkIcon, { size: 15 }) + '</span><span class="tl-think-title">' + esc(titleText || "思考过程") + "</span>" + (metaText ? '<span class="tl-think-meta">' + esc(metaText) + "</span>" : '<span class="tl-think-meta" style="display:none"></span>') + '<span class="tl-chev">' + iconSvg("chevronRight", { size: 13 }) + "</span>";
+  }
+  function updateThinkLabelInPlace(lblEl, titleText, metaText) {
+    if (!lblEl) return;
+    const tEl = lblEl.querySelector(".tl-think-title");
+    const mEl = lblEl.querySelector(".tl-think-meta");
+    if (!tEl || !mEl) {
+      lblEl.innerHTML = renderThinkLabelHtml(titleText, metaText);
+      return;
+    }
+    tEl.textContent = titleText || "思考过程";
+    if (metaText) {
+      mEl.textContent = metaText;
+      mEl.style.display = "";
+    } else {
+      mEl.textContent = "";
+      mEl.style.display = "none";
+    }
   }
   function createThinkCapsule(opts) {
     const o = opts || {};
+    const isLive = Boolean(o.thinking || o.title === "思考中");
     const tb = document.createElement("div");
-    tb.className = "think tl-think" + (o.expanded ? "" : " collapsed");
+    tb.className = "think tl-think" + (o.expanded ? "" : " collapsed") + (isLive ? " is-thinking" : "");
     tb.dataset.chars = String(o.chars || 0);
     if (o.t0) tb._t0 = o.t0;
     const l = document.createElement("span");
@@ -9257,6 +9305,7 @@
           const closeCurrentThinkBox = () => {
             if (!thinkBox || thinkBox.dataset.closed === "1") return;
             thinkBox.dataset.closed = "1";
+            thinkBox.classList.remove("is-thinking");
             const dtMs = Math.max(100, Date.now() - (thinkBox._t0 || Date.now()));
             thinkBox._sec = dtMs / 1e3;
             thinkTotalMs += dtMs;
@@ -9265,18 +9314,19 @@
             if (prevL) {
               const metaBits = [_fmtThinkSec(thinkBox._sec)];
               if (prevN) metaBits.push(fmtN(prevN) + " 字");
-              prevL.innerHTML = renderThinkLabelHtml("思考过程", metaBits.join(" · "));
+              updateThinkLabelInPlace(prevL, "思考过程", metaBits.join(" · "));
             }
           };
           const refreshThinkLiveLbl = (tb) => {
             if (!tb || tb.dataset.closed === "1") return;
+            tb.classList.add("is-thinking");
             const l = tb.querySelector(".lbl");
             if (!l) return;
             const curSec = Math.max(0, (Date.now() - (tb._t0 || Date.now())) / 1e3);
             const curChars = Number(tb.dataset.chars || 0);
             const metaBits = [_fmtThinkSec(curSec)];
             if (curChars) metaBits.push(fmtN(curChars) + " 字");
-            l.innerHTML = renderThinkLabelHtml("思考中", metaBits.join(" · "));
+            updateThinkLabelInPlace(l, "思考中", metaBits.join(" · "));
           };
           if (ev.think && CFG.showThinking) {
             const needNewThink = !thinkBox || lastStreamKind === "tool";
@@ -9534,12 +9584,13 @@
             tb.dataset.closed = "1";
             tb._sec = Math.max(0.1, (Date.now() - (tb._t0 || Date.now())) / 1e3);
           }
+          tb.classList.remove("is-thinking");
           const l = tb.querySelector(".lbl");
           const n = Number(tb.dataset.chars || 0);
           const mBits = [];
           if (tb._sec) mBits.push(_fmtThinkSec(tb._sec));
           if (n) mBits.push(fmtN(n) + " 字");
-          if (l) l.innerHTML = renderThinkLabelHtml("思考过程", mBits.join(" · "));
+          if (l) updateThinkLabelInPlace(l, "思考过程", mBits.join(" · "));
         }
       }
       syncStreamUI();
@@ -10382,7 +10433,7 @@
   }
   function openCmds() {
     const box = $("cmdList");
-    const render = (q) => {
+    const render2 = (q) => {
       box.innerHTML = "";
       const list = q ? store.CMDS.filter((c) => (c.name + " " + c.desc).toLowerCase().includes(q.toLowerCase())) : store.CMDS;
       if (!list.length) {
@@ -10402,9 +10453,9 @@
         box.appendChild(d);
       });
     };
-    render("");
+    render2("");
     $("cmdSearch").value = "";
-    $("cmdSearch").oninput = (e) => render(e.target.value);
+    $("cmdSearch").oninput = (e) => render2(e.target.value);
     $("cmdPanel").classList.add("on");
     setTimeout(() => $("cmdSearch").focus(), 60);
   }
@@ -10574,6 +10625,691 @@
       updateAc();
     });
     if ($("cmdBtn")) $("cmdBtn").onclick = openCmds;
+  }
+
+  // frontend/src/modules/mascot-studio.js
+  var MASCOT_BEAUTIFY_STYLES = [
+    { id: "circle", name: "圆徽贴纸", hint: "圆形徽章 + 贴纸描边，百搭所有照片" },
+    { id: "squircle", name: "亚克力立牌", hint: "圆角立牌 + 玻璃高光，适合人物/萌宠" },
+    { id: "polaroid", name: "拍立得小卡", hint: "微倾拍立得相纸，俏皮挂在输入框角" },
+    { id: "soft", name: "柔边融合", hint: "边缘羽化渐变，柔和融入背景无硬框" },
+    { id: "cutout", name: "智能去底", hint: "自动抠除纯色/浅色背景，可选贴纸白边" },
+    { id: "raw", name: "原图透明", hint: "保留透明 PNG 轮廓，自动裁去多余留白" }
+  ];
+  function loadImageElement(source) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      let revokeUrl = "";
+      img.onload = () => {
+        if (revokeUrl) {
+          try {
+            URL.revokeObjectURL(revokeUrl);
+          } catch (_) {
+          }
+        }
+        resolve(img);
+      };
+      img.onerror = () => {
+        if (revokeUrl) {
+          try {
+            URL.revokeObjectURL(revokeUrl);
+          } catch (_) {
+          }
+        }
+        reject(new Error("图片解码失败，请换一张常见格式图片"));
+      };
+      if (typeof source === "string") {
+        img.src = source;
+      } else if (source instanceof Blob) {
+        revokeUrl = URL.createObjectURL(source);
+        img.src = revokeUrl;
+      } else {
+        reject(new Error("不支持的图片来源"));
+      }
+    });
+  }
+  function analyzeImageMetrics(img) {
+    const sw = img.naturalWidth || img.width || 1;
+    const sh = img.naturalHeight || img.height || 1;
+    const aspect = sw / sh;
+    const SAMPLE = 96;
+    let alphaRatio = 0;
+    try {
+      const c = document.createElement("canvas");
+      c.width = SAMPLE;
+      c.height = SAMPLE;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      if (ctx) {
+        ctx.clearRect(0, 0, SAMPLE, SAMPLE);
+        ctx.drawImage(img, 0, 0, SAMPLE, SAMPLE);
+        const data = ctx.getImageData(0, 0, SAMPLE, SAMPLE).data;
+        let transparent = 0;
+        const total = SAMPLE * SAMPLE;
+        for (let i = 3; i < data.length; i += 4) {
+          if (data[i] < 220) transparent++;
+        }
+        alphaRatio = transparent / total;
+      }
+    } catch (_) {
+      alphaRatio = 0;
+    }
+    const hasAlpha = alphaRatio > 0.06;
+    const isPortrait = sh > sw * 1.15;
+    const isLandscape = sw > sh * 1.15;
+    const isExtremeAspect = aspect < 0.72 || aspect > 1.45;
+    return {
+      width: sw,
+      height: sh,
+      aspect,
+      alphaRatio,
+      hasAlpha,
+      isPortrait,
+      isLandscape,
+      isExtremeAspect
+    };
+  }
+  function drawRoundedRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function computeSquareCrop(sw, sh, zoom, panX, panY) {
+    const z = Math.max(1, Math.min(3.5, Number(zoom) || 1));
+    const baseSide = Math.min(sw, sh);
+    const cropSide = baseSide / z;
+    const maxDx = Math.max(0, (sw - cropSide) / 2);
+    const maxDy = Math.max(0, (sh - cropSide) / 2);
+    const cx = sw / 2 + Math.max(-1, Math.min(1, Number(panX) || 0)) * maxDx;
+    const cy = sh / 2 + Math.max(-1, Math.min(1, Number(panY) || 0)) * maxDy;
+    return {
+      sx: Math.max(0, Math.min(sw - cropSide, cx - cropSide / 2)),
+      sy: Math.max(0, Math.min(sh - cropSide, cy - cropSide / 2)),
+      sSize: cropSide
+    };
+  }
+  function applyEdgeCutout(ctx, size3, tolerance, pad) {
+    const imgData = ctx.getImageData(0, 0, size3, size3);
+    const d = imgData.data;
+    const tol = Math.max(8, Math.min(110, Number(tolerance) || 34));
+    const tolSq = tol * tol;
+    const softTol = tol + 18;
+    const softTolSq = softTol * softTol;
+    const p = Math.max(0, Math.min(Math.floor(size3 / 4), Math.round(Number(pad) || 0)));
+    const xMin = p;
+    const xMax = size3 - 1 - p;
+    const yMin = p;
+    const yMax = size3 - 1 - p;
+    const samples = [];
+    const span = Math.max(1, xMax - xMin);
+    const step = Math.max(1, Math.floor(span / 24));
+    const pushSample = (x, y) => {
+      const idx = (y * size3 + x) * 4;
+      if (d[idx + 3] > 200) {
+        samples.push([d[idx], d[idx + 1], d[idx + 2]]);
+      }
+    };
+    for (let x = xMin; x <= xMax; x += step) {
+      pushSample(x, yMin);
+      pushSample(x, yMax);
+    }
+    for (let y = yMin; y <= yMax; y += step) {
+      pushSample(xMin, y);
+      pushSample(xMax, y);
+    }
+    if (!samples.length) return;
+    const centers = [samples[0]];
+    for (const s of samples) {
+      let near = false;
+      for (const c of centers) {
+        const dr = s[0] - c[0], dg = s[1] - c[1], db = s[2] - c[2];
+        if (dr * dr + dg * dg + db * db < 1500) {
+          near = true;
+          break;
+        }
+      }
+      if (!near && centers.length < 4) centers.push(s);
+    }
+    const distSqToBg = (r, g, b) => {
+      let best = 1e9;
+      for (let i = 0; i < centers.length; i++) {
+        const c = centers[i];
+        const dr = r - c[0], dg = g - c[1], db = b - c[2];
+        const dist = dr * dr + dg * dg + db * db;
+        if (dist < best) best = dist;
+      }
+      return best;
+    };
+    const visited = new Uint8Array(size3 * size3);
+    const bgMask = new Uint8Array(size3 * size3);
+    const queue = new Int32Array(size3 * size3);
+    let qHead = 0, qTail = 0;
+    const trySeed = (x, y) => {
+      const pos = y * size3 + x;
+      if (visited[pos]) return;
+      const idx = pos * 4;
+      if (d[idx + 3] < 20 || distSqToBg(d[idx], d[idx + 1], d[idx + 2]) <= tolSq) {
+        visited[pos] = 1;
+        bgMask[pos] = 1;
+        queue[qTail++] = pos;
+      }
+    };
+    for (let x = xMin; x <= xMax; x++) {
+      trySeed(x, yMin);
+      trySeed(x, yMax);
+    }
+    for (let y = yMin + 1; y < yMax; y++) {
+      trySeed(xMin, y);
+      trySeed(xMax, y);
+    }
+    while (qHead < qTail) {
+      const pos = queue[qHead++];
+      const x = pos % size3;
+      const y = (pos - x) / size3;
+      const pIdx = pos * 4;
+      const pr = d[pIdx], pg = d[pIdx + 1], pb = d[pIdx + 2];
+      const neighbors = [];
+      if (x > 0) neighbors.push(pos - 1);
+      if (x < size3 - 1) neighbors.push(pos + 1);
+      if (y > 0) neighbors.push(pos - size3);
+      if (y < size3 - 1) neighbors.push(pos + size3);
+      for (let i = 0; i < neighbors.length; i++) {
+        const nPos = neighbors[i];
+        if (visited[nPos]) continue;
+        const nIdx = nPos * 4;
+        const nr = d[nIdx], ng = d[nIdx + 1], nb = d[nIdx + 2];
+        const dBg = distSqToBg(nr, ng, nb);
+        const dr = nr - pr, dg = ng - pg, db = nb - pb;
+        const dLocal = dr * dr + dg * dg + db * db;
+        if (d[nIdx + 3] < 20 || dBg <= tolSq || dBg <= softTolSq && dLocal <= tolSq * 0.45) {
+          visited[nPos] = 1;
+          bgMask[nPos] = 1;
+          queue[qTail++] = nPos;
+        }
+      }
+    }
+    for (let y = 0; y < size3; y++) {
+      for (let x = 0; x < size3; x++) {
+        const pos = y * size3 + x;
+        const idx = pos * 4;
+        if (bgMask[pos]) {
+          d[idx + 3] = 0;
+        } else {
+          let bgAdj = 0;
+          if (x > 0 && bgMask[pos - 1]) bgAdj++;
+          if (x < size3 - 1 && bgMask[pos + 1]) bgAdj++;
+          if (y > 0 && bgMask[pos - size3]) bgAdj++;
+          if (y < size3 - 1 && bgMask[pos + size3]) bgAdj++;
+          if (bgAdj > 0) {
+            const dBg = Math.sqrt(distSqToBg(d[idx], d[idx + 1], d[idx + 2]));
+            if (dBg < softTol) {
+              const keep = Math.max(0.15, Math.min(1, (dBg - tol * 0.7) / Math.max(8, softTol - tol * 0.7)));
+              d[idx + 3] = Math.round(d[idx + 3] * keep);
+            } else if (bgAdj >= 3) {
+              d[idx + 3] = Math.round(d[idx + 3] * 0.55);
+            }
+          }
+        }
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+  function compositeStickerOutline(targetCtx, fgCanvas, size3, strokePx) {
+    const maskCanvas = document.createElement("canvas");
+    maskCanvas.width = size3;
+    maskCanvas.height = size3;
+    const mctx = maskCanvas.getContext("2d");
+    if (!mctx) return;
+    mctx.drawImage(fgCanvas, 0, 0);
+    mctx.globalCompositeOperation = "source-in";
+    mctx.fillStyle = "#ffffff";
+    mctx.fillRect(0, 0, size3, size3);
+    const steps = 16;
+    targetCtx.save();
+    targetCtx.shadowColor = "rgba(0, 0, 0, 0.22)";
+    targetCtx.shadowBlur = Math.max(4, Math.round(size3 * 0.022));
+    targetCtx.shadowOffsetY = Math.max(2, Math.round(size3 * 0.01));
+    for (let i = 0; i < steps; i++) {
+      const a = i / steps * Math.PI * 2;
+      targetCtx.drawImage(maskCanvas, Math.cos(a) * strokePx, Math.sin(a) * strokePx);
+    }
+    targetCtx.shadowColor = "transparent";
+    targetCtx.drawImage(fgCanvas, 0, 0);
+    targetCtx.restore();
+  }
+  function findAlphaBounds(img) {
+    const sw = img.naturalWidth || img.width || 1;
+    const sh = img.naturalHeight || img.height || 1;
+    const MAX = 160;
+    const scale = Math.min(1, MAX / Math.max(sw, sh));
+    const w = Math.max(1, Math.round(sw * scale));
+    const h = Math.max(1, Math.round(sh * scale));
+    try {
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return { x: 0, y: 0, w: sw, h: sh };
+      ctx.drawImage(img, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
+      let minX = w, minY = h, maxX = -1, maxY = -1;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (data[(y * w + x) * 4 + 3] > 20) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+      if (maxX < minX || maxY < minY) return { x: 0, y: 0, w: sw, h: sh };
+      return {
+        x: Math.max(0, Math.floor(minX / scale)),
+        y: Math.max(0, Math.floor(minY / scale)),
+        w: Math.min(sw, Math.ceil((maxX - minX + 1) / scale)),
+        h: Math.min(sh, Math.ceil((maxY - minY + 1) / scale))
+      };
+    } catch (_) {
+      return { x: 0, y: 0, w: sw, h: sh };
+    }
+  }
+  function renderBeautifiedMascot(img, opts, targetCanvas) {
+    const o = opts || {};
+    const style = String(o.style || "circle");
+    const zoom = Math.max(1, Math.min(3.5, Number(o.zoom) || 1));
+    const panX = Math.max(-1, Math.min(1, Number(o.panX) || 0));
+    const panY = Math.max(-1, Math.min(1, Number(o.panY) || 0));
+    const stickerBorder = o.stickerBorder !== false;
+    const enhance = o.enhance !== false;
+    const cutoutTolerance = Math.max(8, Math.min(110, Number(o.cutoutTolerance) || 34));
+    const size3 = targetCanvas.width || 512;
+    targetCanvas.height = size3;
+    const ctx = targetCanvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return targetCanvas;
+    ctx.clearRect(0, 0, size3, size3);
+    const sw = img.naturalWidth || img.width || 1;
+    const sh = img.naturalHeight || img.height || 1;
+    const crop = computeSquareCrop(sw, sh, zoom, panX, panY);
+    const filterStr = enhance ? "contrast(1.05) saturate(1.09) brightness(1.02)" : "none";
+    if (style === "circle") {
+      const cx = size3 / 2;
+      const cy = size3 / 2;
+      const outerR = size3 * 0.44;
+      const borderW = stickerBorder ? size3 * 0.044 : 0;
+      const imgR = outerR - borderW;
+      if (stickerBorder) {
+        ctx.save();
+        ctx.shadowColor = "rgba(0, 0, 0, 0.26)";
+        ctx.shadowBlur = size3 * 0.045;
+        ctx.shadowOffsetY = size3 * 0.016;
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.96)";
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, imgR, 0, Math.PI * 2);
+      ctx.closePath();
+      ctx.clip();
+      ctx.filter = filterStr;
+      ctx.drawImage(img, crop.sx, crop.sy, crop.sSize, crop.sSize, cx - imgR, cy - imgR, imgR * 2, imgR * 2);
+      ctx.filter = "none";
+      const sheen = ctx.createLinearGradient(cx - imgR, cy - imgR, cx + imgR * 0.5, cy + imgR * 0.35);
+      sheen.addColorStop(0, "rgba(255, 255, 255, 0.24)");
+      sheen.addColorStop(0.45, "rgba(255, 255, 255, 0.03)");
+      sheen.addColorStop(1, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = sheen;
+      ctx.fillRect(cx - imgR, cy - imgR, imgR * 2, imgR * 2);
+      ctx.beginPath();
+      ctx.arc(cx, cy, imgR - 0.5, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.32)";
+      ctx.lineWidth = Math.max(1.5, size3 * 6e-3);
+      ctx.stroke();
+      ctx.restore();
+      return targetCanvas;
+    }
+    if (style === "squircle") {
+      const padX = size3 * 0.09;
+      const padTop = size3 * 0.1;
+      const boxSize = size3 - padX * 2;
+      const borderW = stickerBorder ? size3 * 0.038 : 0;
+      const outerR = boxSize * 0.28;
+      const innerR = Math.max(4, outerR - borderW * 0.85);
+      if (stickerBorder) {
+        ctx.save();
+        ctx.shadowColor = "rgba(0, 0, 0, 0.26)";
+        ctx.shadowBlur = size3 * 0.045;
+        ctx.shadowOffsetY = size3 * 0.018;
+        drawRoundedRectPath(ctx, padX, padTop, boxSize, boxSize, outerR);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+        ctx.fill();
+        ctx.restore();
+      }
+      const ix = padX + borderW;
+      const iy = padTop + borderW;
+      const is = boxSize - borderW * 2;
+      ctx.save();
+      drawRoundedRectPath(ctx, ix, iy, is, is, innerR);
+      ctx.clip();
+      ctx.filter = filterStr;
+      ctx.drawImage(img, crop.sx, crop.sy, crop.sSize, crop.sSize, ix, iy, is, is);
+      ctx.filter = "none";
+      const sheen = ctx.createLinearGradient(ix, iy, ix + is * 0.85, iy + is * 0.75);
+      sheen.addColorStop(0, "rgba(255, 255, 255, 0.28)");
+      sheen.addColorStop(0.32, "rgba(255, 255, 255, 0.06)");
+      sheen.addColorStop(0.55, "rgba(255, 255, 255, 0)");
+      ctx.fillStyle = sheen;
+      ctx.fillRect(ix, iy, is, is);
+      drawRoundedRectPath(ctx, ix + 1, iy + 1, is - 2, is - 2, innerR);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+      ctx.lineWidth = Math.max(1.5, size3 * 6e-3);
+      ctx.stroke();
+      ctx.restore();
+      return targetCanvas;
+    }
+    if (style === "polaroid") {
+      ctx.save();
+      ctx.translate(size3 / 2, size3 * 0.51);
+      ctx.rotate(-4.2 * Math.PI / 180);
+      const cardW = size3 * 0.78;
+      const cardH = size3 * 0.86;
+      const cardX = -cardW / 2;
+      const cardY = -cardH / 2;
+      const cardR = size3 * 0.035;
+      ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
+      ctx.shadowBlur = size3 * 0.045;
+      ctx.shadowOffsetY = size3 * 0.02;
+      drawRoundedRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
+      ctx.fillStyle = "#faf9f5";
+      ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.07)";
+      ctx.lineWidth = Math.max(1, size3 * 4e-3);
+      ctx.stroke();
+      const margin = size3 * 0.052;
+      const photoSize = cardW - margin * 2;
+      const px = cardX + margin;
+      const py = cardY + margin;
+      const pr = size3 * 0.018;
+      ctx.save();
+      drawRoundedRectPath(ctx, px, py, photoSize, photoSize, pr);
+      ctx.clip();
+      ctx.filter = filterStr;
+      ctx.drawImage(img, crop.sx, crop.sy, crop.sSize, crop.sSize, px, py, photoSize, photoSize);
+      ctx.filter = "none";
+      ctx.restore();
+      drawRoundedRectPath(ctx, px, py, photoSize, photoSize, pr);
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.08)";
+      ctx.lineWidth = Math.max(1, size3 * 3e-3);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.52)";
+      drawRoundedRectPath(ctx, -size3 * 0.09, cardY - size3 * 0.018, size3 * 0.18, size3 * 0.044, size3 * 0.01);
+      ctx.fill();
+      ctx.restore();
+      return targetCanvas;
+    }
+    if (style === "soft") {
+      const pad2 = size3 * 0.05;
+      const drawS = size3 - pad2 * 2;
+      const work2 = document.createElement("canvas");
+      work2.width = size3;
+      work2.height = size3;
+      const wctx2 = work2.getContext("2d");
+      if (wctx2) {
+        wctx2.filter = filterStr;
+        wctx2.drawImage(img, crop.sx, crop.sy, crop.sSize, crop.sSize, pad2, pad2, drawS, drawS);
+        wctx2.filter = "none";
+        wctx2.globalCompositeOperation = "destination-in";
+        const grad = wctx2.createRadialGradient(size3 / 2, size3 * 0.47, size3 * 0.24, size3 / 2, size3 * 0.49, size3 * 0.47);
+        grad.addColorStop(0, "rgba(0, 0, 0, 1)");
+        grad.addColorStop(0.68, "rgba(0, 0, 0, 0.96)");
+        grad.addColorStop(0.88, "rgba(0, 0, 0, 0.35)");
+        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        wctx2.fillStyle = grad;
+        wctx2.fillRect(0, 0, size3, size3);
+        const bGrad = wctx2.createLinearGradient(0, 0, 0, size3);
+        bGrad.addColorStop(0, "rgba(0, 0, 0, 1)");
+        bGrad.addColorStop(0.74, "rgba(0, 0, 0, 1)");
+        bGrad.addColorStop(0.96, "rgba(0, 0, 0, 0)");
+        wctx2.fillStyle = bGrad;
+        wctx2.fillRect(0, 0, size3, size3);
+        ctx.drawImage(work2, 0, 0);
+      }
+      return targetCanvas;
+    }
+    if (style === "cutout") {
+      const pad2 = Math.round(size3 * 0.08);
+      const inner = size3 - pad2 * 2;
+      const work2 = document.createElement("canvas");
+      work2.width = size3;
+      work2.height = size3;
+      const wctx2 = work2.getContext("2d", { willReadFrequently: true });
+      if (wctx2) {
+        wctx2.filter = filterStr;
+        wctx2.drawImage(img, crop.sx, crop.sy, crop.sSize, crop.sSize, pad2, pad2, inner, inner);
+        wctx2.filter = "none";
+        applyEdgeCutout(wctx2, size3, cutoutTolerance, pad2);
+        if (stickerBorder) {
+          compositeStickerOutline(ctx, work2, size3, Math.max(3, Math.round(size3 * 0.022)));
+        } else {
+          ctx.drawImage(work2, 0, 0);
+        }
+      }
+      return targetCanvas;
+    }
+    const bounds = findAlphaBounds(img);
+    const pad = Math.round(size3 * 0.06);
+    const avail = size3 - pad * 2;
+    const scale = Math.min(avail / bounds.w, avail / bounds.h);
+    const dw = Math.round(bounds.w * scale);
+    const dh = Math.round(bounds.h * scale);
+    const dx = Math.round((size3 - dw) / 2);
+    const dy = Math.round(size3 - pad - dh);
+    const work = document.createElement("canvas");
+    work.width = size3;
+    work.height = size3;
+    const wctx = work.getContext("2d");
+    if (wctx) {
+      wctx.filter = filterStr;
+      wctx.drawImage(img, bounds.x, bounds.y, bounds.w, bounds.h, dx, dy, dw, dh);
+      wctx.filter = "none";
+      if (stickerBorder) {
+        compositeStickerOutline(ctx, work, size3, Math.max(3, Math.round(size3 * 0.02)));
+      } else {
+        ctx.drawImage(work, 0, 0);
+      }
+    }
+    return targetCanvas;
+  }
+  async function openMascotBeautifier(source, onApply) {
+    let img;
+    try {
+      img = await loadImageElement(source);
+    } catch (err) {
+      toast(String(err && err.message || err || "无法读取图片"));
+      return;
+    }
+    const metrics = analyzeImageMetrics(img);
+    const state = {
+      style: metrics.hasAlpha ? "raw" : "circle",
+      zoom: metrics.hasAlpha ? 1 : metrics.isPortrait ? 1.12 : 1.04,
+      panX: 0,
+      panY: metrics.hasAlpha ? 0 : metrics.isPortrait ? -0.32 : 0,
+      stickerBorder: !metrics.hasAlpha,
+      enhance: !metrics.hasAlpha,
+      cutoutTolerance: 36
+    };
+    const prev = $("mascotStudioOverlay");
+    if (prev) prev.remove();
+    const aspectBadge = metrics.hasAlpha ? "已识别透明 PNG · 自动贴合边缘" : metrics.isExtremeAspect ? "检测到" + (metrics.isPortrait ? "竖屏长图" : "宽幅长图") + " · 已自动构图美化" : "已自动转为贴纸桌宠 · 可拖动微调";
+    const overlay = document.createElement("div");
+    overlay.id = "mascotStudioOverlay";
+    overlay.className = "ms-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "自定义桌宠美化工作台");
+    overlay.innerHTML = '<div class="ms-card"><div class="ms-hd"><div class="ms-title">' + iconSvg("sparkles", { size: 16 }) + '<span>桌宠美化工作台</span></div><button type="button" class="iconbtn ms-close" id="msCloseBtn" aria-label="关闭">' + iconSvg("x", { size: 16 }) + '</button></div><div class="ms-bd"><div class="ms-stage" id="msStage" title="按住拖动调整照片位置"><div class="ms-badge-hint">' + esc(aspectBadge) + '</div><div class="ms-mock-dock"><div class="ms-mock-mascot" id="msDragTarget"><canvas id="msPreviewCanvas" width="256" height="256"></canvas></div><div class="ms-mock-input"><span class="ms-mock-ph">输入消息…（拖动上方桌宠可调整构图）</span><span class="ms-mock-send"></span></div></div></div><div class="ms-sec-lbl">美化样式</div><div class="ms-style-grid" id="msStyleGrid">' + MASCOT_BEAUTIFY_STYLES.map(
+      (st) => '<button type="button" class="ms-style-btn' + (state.style === st.id ? " on" : "") + '" data-ms-style="' + st.id + '" title="' + esc(st.hint) + '"><span>' + esc(st.name) + "</span></button>"
+    ).join("") + '</div><div class="ms-style-hint" id="msStyleHint"></div><div class="ms-ctrl-row" id="msZoomRow"><div class="ms-ctrl-hd"><span>画面缩放</span><span class="tsd-mono" id="msZoomVal"></span></div><div class="ms-zoom-line"><input type="range" id="msZoomRng" min="100" max="300" step="2" value="' + Math.round(state.zoom * 100) + '"><button type="button" class="btn ghost sm" id="msResetCropBtn" style="width:auto">复位</button></div></div><div class="ms-ctrl-row" id="msTolRow" style="display:none"><div class="ms-ctrl-hd"><span>去底容差（越大抠得越干净）</span><span class="tsd-mono" id="msTolVal">' + state.cutoutTolerance + '</span></div><input type="range" id="msTolRng" min="12" max="90" step="2" value="' + state.cutoutTolerance + '"></div><div class="ms-toggles"><button type="button" class="btn ghost sm ms-tog' + (state.stickerBorder ? " on" : "") + '" id="msBorderTog">贴纸白边</button><button type="button" class="btn ghost sm ms-tog' + (state.enhance ? " on" : "") + '" id="msEnhanceTog">色彩润色</button></div></div><div class="ms-ft"><button type="button" class="btn ghost sm" id="msCancelBtn" style="width:auto">取消</button><button type="button" class="btn primary sm" id="msApplyBtn" style="width:auto">应用美化桌宠</button></div></div>';
+    document.body.appendChild(overlay);
+    const canvas = $("msPreviewCanvas");
+    const styleHintEl = $("msStyleHint");
+    const zoomRow = $("msZoomRow");
+    const zoomRng = $("msZoomRng");
+    const zoomVal = $("msZoomVal");
+    const tolRow = $("msTolRow");
+    const tolRng = $("msTolRng");
+    const tolVal = $("msTolVal");
+    const borderTog = $("msBorderTog");
+    const enhanceTog = $("msEnhanceTog");
+    const applyBtn = $("msApplyBtn");
+    const stage = $("msStage");
+    let rafId = 0;
+    const scheduleRender = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        renderBeautifiedMascot(img, state, canvas);
+      });
+    };
+    const syncUi = () => {
+      overlay.querySelectorAll("[data-ms-style]").forEach((btn) => {
+        btn.classList.toggle("on", btn.dataset.msStyle === state.style);
+      });
+      const meta = MASCOT_BEAUTIFY_STYLES.find((s) => s.id === state.style);
+      if (styleHintEl) styleHintEl.textContent = meta ? meta.hint : "";
+      if (zoomRow) zoomRow.style.display = state.style === "raw" ? "none" : "";
+      if (zoomVal) zoomVal.textContent = state.zoom.toFixed(2) + "×";
+      if (zoomRng) zoomRng.value = String(Math.round(state.zoom * 100));
+      if (tolRow) tolRow.style.display = state.style === "cutout" ? "" : "none";
+      if (tolVal) tolVal.textContent = String(state.cutoutTolerance);
+      if (borderTog) {
+        borderTog.style.display = state.style === "polaroid" || state.style === "soft" ? "none" : "";
+        borderTog.classList.toggle("on", state.stickerBorder);
+      }
+      if (enhanceTog) enhanceTog.classList.toggle("on", state.enhance);
+      scheduleRender();
+    };
+    const closeModal = () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      document.removeEventListener("keydown", onKey);
+      overlay.remove();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") closeModal();
+    };
+    document.addEventListener("keydown", onKey);
+    overlay.onclick = (e) => {
+      if (e.target === overlay) closeModal();
+    };
+    $("msCloseBtn").onclick = closeModal;
+    $("msCancelBtn").onclick = closeModal;
+    overlay.querySelectorAll("[data-ms-style]").forEach((btn) => {
+      btn.onclick = () => {
+        state.style = btn.dataset.msStyle;
+        if (state.style === "raw") state.stickerBorder = false;
+        else if (state.style === "circle" || state.style === "squircle" || state.style === "cutout") state.stickerBorder = true;
+        syncUi();
+      };
+    });
+    if (zoomRng) {
+      zoomRng.oninput = () => {
+        state.zoom = Math.max(1, Math.min(3, Number(zoomRng.value) / 100));
+        if (zoomVal) zoomVal.textContent = state.zoom.toFixed(2) + "×";
+        scheduleRender();
+      };
+    }
+    if ($("msResetCropBtn")) {
+      $("msResetCropBtn").onclick = () => {
+        state.zoom = metrics.isPortrait ? 1.12 : 1.04;
+        state.panX = 0;
+        state.panY = metrics.isPortrait ? -0.32 : 0;
+        syncUi();
+      };
+    }
+    if (tolRng) {
+      tolRng.oninput = () => {
+        state.cutoutTolerance = Number(tolRng.value);
+        if (tolVal) tolVal.textContent = String(state.cutoutTolerance);
+        scheduleRender();
+      };
+    }
+    if (borderTog) {
+      borderTog.onclick = () => {
+        state.stickerBorder = !state.stickerBorder;
+        syncUi();
+      };
+    }
+    if (enhanceTog) {
+      enhanceTog.onclick = () => {
+        state.enhance = !state.enhance;
+        syncUi();
+      };
+    }
+    let dragging = false;
+    let startX = 0, startY = 0, basePanX = 0, basePanY = 0;
+    if (stage) {
+      stage.onpointerdown = (e) => {
+        if (state.style === "raw") return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        basePanX = state.panX;
+        basePanY = state.panY;
+        try {
+          stage.setPointerCapture(e.pointerId);
+        } catch (_) {
+        }
+      };
+      stage.onpointermove = (e) => {
+        if (!dragging) return;
+        const dx = (e.clientX - startX) / 72;
+        const dy = (e.clientY - startY) / 72;
+        state.panX = Math.max(-1, Math.min(1, basePanX - dx));
+        state.panY = Math.max(-1, Math.min(1, basePanY - dy));
+        scheduleRender();
+      };
+      const endDrag = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        try {
+          stage.releasePointerCapture(e.pointerId);
+        } catch (_) {
+        }
+      };
+      stage.onpointerup = endDrag;
+      stage.onpointercancel = endDrag;
+    }
+    applyBtn.onclick = async () => {
+      applyBtn.disabled = true;
+      applyBtn.textContent = "生成中…";
+      try {
+        const exportCanvas = document.createElement("canvas");
+        exportCanvas.width = 512;
+        exportCanvas.height = 512;
+        renderBeautifiedMascot(img, state, exportCanvas);
+        const blob = await new Promise((resolve, reject) => {
+          exportCanvas.toBlob((b) => b ? resolve(b) : reject(new Error("PNG 导出失败")), "image/png");
+        });
+        if (typeof onApply === "function") {
+          await onApply(blob, { ...state, metrics });
+        }
+        closeModal();
+      } catch (err) {
+        toast("桌宠生成失败：" + (err && err.message || err));
+        applyBtn.disabled = false;
+        applyBtn.textContent = "应用美化桌宠";
+      }
+    };
+    syncUi();
   }
 
   // frontend/src/modules/theme-studio.js
@@ -10977,6 +11713,9 @@
         wallpaperBlur: CFG.wallpaperBlur,
         mascotStyle: CFG.mascotStyle,
         mascotSize: CFG.mascotSize,
+        mascotOffsetX: Math.round(Number(CFG.mascotOffsetX) || 0),
+        mascotOffsetY: Math.round(Number(CFG.mascotOffsetY) || 0),
+        thinkIcon: normalizeThinkIconStyle(CFG.thinkIcon),
         avatarSize: CFG.avatarSize,
         bubbleColor: CFG.bubbleColor,
         composerColor: CFG.composerColor,
@@ -11039,22 +11778,197 @@
       mLayer = document.createElement("div");
       mLayer.id = "chatMascotLayer";
       mLayer.setAttribute("aria-hidden", "true");
-      mLayer.innerHTML = '<img alt="" decoding="async">';
+      mLayer.innerHTML = '<img alt="" decoding="async"><span class="mascot-drag-pill">松手固定位置</span>';
       preferredHost.appendChild(mLayer);
     }
     if (mLayer) {
       if (showMascot && mLayer.parentElement !== preferredHost) {
         preferredHost.appendChild(mLayer);
       }
+      if (!mLayer.querySelector(".mascot-drag-pill")) {
+        const pill = document.createElement("span");
+        pill.className = "mascot-drag-pill";
+        pill.textContent = "松手固定位置";
+        mLayer.appendChild(pill);
+      }
       mLayer.dataset.style = mStyle;
       mLayer.dataset.anchored = dockHost ? "dock" : "fixed";
       mLayer.style.setProperty("--mascot-size", mSize + "px");
       mLayer.style.display = showMascot ? "block" : "none";
+      if (showMascot) {
+        applyClampedMascotOffset(mLayer, Number(CFG.mascotOffsetX) || 0, Number(CFG.mascotOffsetY) || 0);
+      }
       const img = mLayer.querySelector("img");
       if (img && showMascot && img.getAttribute("src") !== mascotUrl) {
         img.src = mascotUrl;
       }
     }
+  }
+  function clampMascotOffsets(mLayer, ox, oy) {
+    const rawX = Math.round(Number(ox) || 0);
+    const rawY = Math.round(Number(oy) || 0);
+    if (!mLayer || typeof window === "undefined") return { x: rawX, y: rawY };
+    const curX = Number(mLayer.dataset.ox || 0);
+    const curY = Number(mLayer.dataset.oy || 0);
+    const rect = mLayer.getBoundingClientRect();
+    if (!rect || rect.width < 4 || rect.height < 4) return { x: rawX, y: rawY };
+    const baseLeft = rect.left - curX;
+    const baseTop = rect.top - curY;
+    const vw = window.innerWidth || 1024;
+    const vh = window.innerHeight || 768;
+    const margin = 6;
+    const minX = margin - baseLeft;
+    const maxX = Math.max(minX, vw - margin - rect.width - baseLeft);
+    const minY = margin - baseTop;
+    const maxY = Math.max(minY, vh - margin - rect.height - baseTop);
+    return {
+      x: Math.round(Math.max(minX, Math.min(maxX, rawX))),
+      y: Math.round(Math.max(minY, Math.min(maxY, rawY)))
+    };
+  }
+  function applyClampedMascotOffset(mLayer, ox, oy) {
+    const clamped = clampMascotOffsets(mLayer, ox, oy);
+    mLayer.dataset.ox = String(clamped.x);
+    mLayer.dataset.oy = String(clamped.y);
+    mLayer.style.setProperty("--mascot-x", clamped.x + "px");
+    mLayer.style.setProperty("--mascot-y", clamped.y + "px");
+    return clamped;
+  }
+  var _mascotDragInit = false;
+  function initMascotDrag() {
+    if (_mascotDragInit || typeof document === "undefined") return;
+    _mascotDragInit = true;
+    const HOLD_MS = 380;
+    const MOVE_CANCEL_PX = 10;
+    let pressTimer = 0;
+    let activePointerId = null;
+    let pressing = false;
+    let dragging = false;
+    let startClientX = 0;
+    let startClientY = 0;
+    let baseOx = 0;
+    let baseOy = 0;
+    let curOx = 0;
+    let curOy = 0;
+    let settleTimer = 0;
+    const isOverlayOpen = () => {
+      const drawer = $("themeDrawer");
+      if (drawer && drawer.classList.contains("on")) return true;
+      if ($("mascotStudioOverlay")) return true;
+      return false;
+    };
+    const cleanupPress = () => {
+      if (pressTimer) {
+        clearTimeout(pressTimer);
+        pressTimer = 0;
+      }
+      pressing = false;
+      activePointerId = null;
+    };
+    const finishDrag = (commit) => {
+      if (pressTimer) {
+        clearTimeout(pressTimer);
+        pressTimer = 0;
+      }
+      const wasDragging = dragging;
+      pressing = false;
+      dragging = false;
+      activePointerId = null;
+      document.body.classList.remove("mascot-dragging");
+      const mLayer = $("chatMascotLayer");
+      if (mLayer) {
+        mLayer.classList.remove("is-dragging");
+        if (wasDragging) {
+          mLayer.classList.add("is-settling");
+          if (settleTimer) clearTimeout(settleTimer);
+          settleTimer = setTimeout(() => {
+            mLayer.classList.remove("is-settling");
+            settleTimer = 0;
+          }, 240);
+        }
+      }
+      if (wasDragging && commit) {
+        const fx = Math.round(curOx);
+        const fy = Math.round(curOy);
+        CFG.mascotOffsetX = fx;
+        CFG.mascotOffsetY = fy;
+        writeThemeLocalCache();
+        patchCfg({ mascotOffsetX: fx, mascotOffsetY: fy }, { apply: false });
+        toast("桌宠位置已保存");
+      }
+    };
+    document.addEventListener("pointerdown", (e) => {
+      if (e.button !== void 0 && e.button !== 0) return;
+      if (isOverlayOpen()) return;
+      const mLayer = $("chatMascotLayer");
+      if (!mLayer || mLayer.style.display === "none") return;
+      const rect = mLayer.getBoundingClientRect();
+      if (!rect || rect.width < 8 || rect.height < 8) return;
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+        return;
+      }
+      cleanupPress();
+      pressing = true;
+      dragging = false;
+      activePointerId = e.pointerId;
+      startClientX = e.clientX;
+      startClientY = e.clientY;
+      baseOx = Number(mLayer.dataset.ox ?? CFG.mascotOffsetX ?? 0) || 0;
+      baseOy = Number(mLayer.dataset.oy ?? CFG.mascotOffsetY ?? 0) || 0;
+      curOx = baseOx;
+      curOy = baseOy;
+      pressTimer = setTimeout(() => {
+        pressTimer = 0;
+        if (!pressing) return;
+        dragging = true;
+        mLayer.classList.remove("is-settling");
+        mLayer.classList.add("is-dragging");
+        document.body.classList.add("mascot-dragging");
+        try {
+          if (navigator.vibrate) navigator.vibrate(18);
+        } catch (_) {
+        }
+      }, HOLD_MS);
+    }, { passive: true });
+    window.addEventListener("pointermove", (e) => {
+      if (!pressing && !dragging) return;
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      const dx = e.clientX - startClientX;
+      const dy = e.clientY - startClientY;
+      if (!dragging) {
+        if (Math.hypot(dx, dy) > MOVE_CANCEL_PX) {
+          cleanupPress();
+        }
+        return;
+      }
+      const mLayer = $("chatMascotLayer");
+      if (!mLayer) return;
+      const clamped = applyClampedMascotOffset(mLayer, baseOx + dx, baseOy + dy);
+      curOx = clamped.x;
+      curOy = clamped.y;
+    }, { passive: true });
+    window.addEventListener("touchmove", (e) => {
+      if (dragging) e.preventDefault();
+    }, { passive: false });
+    window.addEventListener("pointerup", (e) => {
+      if (!pressing && !dragging) return;
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      finishDrag(true);
+    }, { passive: true });
+    window.addEventListener("pointercancel", (e) => {
+      if (!pressing && !dragging) return;
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      finishDrag(false);
+    }, { passive: true });
+    document.addEventListener("contextmenu", (e) => {
+      if (pressing || dragging) e.preventDefault();
+    });
+    window.addEventListener("resize", () => {
+      const mLayer = $("chatMascotLayer");
+      if (mLayer && mLayer.style.display !== "none") {
+        applyClampedMascotOffset(mLayer, Number(CFG.mascotOffsetX) || 0, Number(CFG.mascotOffsetY) || 0);
+      }
+    });
   }
   function applyCfg() {
     const effective = resolveDayNightTheme();
@@ -11136,6 +12050,7 @@
       }
     }
     syncWallpaperAndMascot();
+    syncThinkIcons();
     renderAcctCard();
     writeThemeLocalCache();
     bus.emit("theme:applied", { effective, isWide });
@@ -11194,6 +12109,17 @@
     }
     const ch = v || ((CFG.userName || "你").trim().slice(0, 1).toUpperCase() || "你");
     return '<span class="av" style="width:' + s + "px;height:" + s + "px;font-size:" + fs + 'px">' + esc(ch) + "</span>";
+  }
+  function syncThinkIcons() {
+    const st = normalizeThinkIconStyle(CFG.thinkIcon);
+    document.documentElement.dataset.thinkIcon = st;
+    const svgHtml = thinkIconSvg(st, { size: 15 });
+    document.querySelectorAll(".tl-think-ico").forEach((el) => {
+      if (el.dataset.thinkIcon !== st) {
+        el.dataset.thinkIcon = st;
+        el.innerHTML = svgHtml;
+      }
+    });
   }
   function renderAcctCard() {
     const card = $("acctCard");
@@ -11402,6 +12328,7 @@
     const mascotStyle = String(CFG.mascotStyle || "peek").toLowerCase() === "badge" ? "badge" : "peek";
     const mascotSize = Math.max(56, Math.min(160, Math.round(Number(CFG.mascotSize ?? 96) || 96)));
     const avatarSize = Math.max(20, Math.min(64, Math.round(Number(CFG.avatarSize ?? 28) || 28)));
+    const thinkIcon = normalizeThinkIconStyle(CFG.thinkIcon);
     const panelOpPct = Math.round(Math.max(0.15, Math.min(0.98, Number(CFG.panelOpacity ?? 0.62) || 0.62)) * 100);
     const panelBlur = Math.max(0, Math.min(24, Math.round(Number(CFG.panelBlur ?? 0) || 0)));
     const bubbleColor = String(CFG.bubbleColor || "").trim();
@@ -11423,14 +12350,17 @@
       const darkId = "custom:" + ct.id + ":dark";
       const lightId = "custom:" + ct.id + ":light";
       return '<div class="ts-ct-item"><span class="ts-ct-dot" style="background:' + esc(ct.seedHex || ct.dark && ct.dark.acc || "#6e7bf2") + '"></span><span class="ts-ct-nm">' + esc(ct.name || ct.id) + '</span><button type="button" class="btn ghost sm ts-ct-apply' + (effective === darkId ? " on" : "") + '" data-ct="' + esc(darkId) + '" style="width:auto">暗</button><button type="button" class="btn ghost sm ts-ct-apply' + (effective === lightId ? " on" : "") + '" data-ct="' + esc(lightId) + '" style="width:auto">浅</button><button type="button" class="iconbtn ts-ct-del" data-ct-del="' + esc(ct.id) + '" title="删除色盘" style="width:28px;height:28px">' + iconSvg("trash", { size: 13 }) + "</button></div>";
-    }).join("") : '<div class="tsd-empty">上传动漫壁纸、角色或照片，离线派生暗/浅双套和谐色盘</div>') + '</div></section><section class="tsd-sec"><div class="tsd-sec-hd"><span>AI 助手头像与称呼</span></div><div class="tsd-ai-row"><div id="tsAiAvPrev">' + avatarHtml(false, 42) + '</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:6px"><input class="inp2" id="tsAiNameInp" value="' + esc(CFG.aiName || "Antigravity") + '" placeholder="AI 助手名称" style="flex:1"><button type="button" class="btn sm" id="tsAiNameSave" style="width:auto">保存</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="btn sm" id="tsAiUpBtn" style="width:auto">' + iconSvg("upload", { size: 13 }) + '<span>上传头像</span></button><button type="button" class="btn ghost sm" id="tsAiClrBtn" style="width:auto">默认</button><button type="button" class="btn ghost sm ts-shape-btn' + (CFG.aiAvatarShape !== "rounded" ? " on" : "") + '" data-shape="circle" style="width:auto">圆形</button><button type="button" class="btn ghost sm ts-shape-btn' + (CFG.aiAvatarShape === "rounded" ? " on" : "") + '" data-shape="rounded" style="width:auto">圆角方</button></div></div></div><div class="tsd-slider-block" style="margin-top:8px"><div class="tsd-slider-hd"><span>聊天头像大小</span><span class="tsd-mono" id="tsAvSizeVal">' + avatarSize + 'px</span></div><input type="range" id="tsAvSizeRng" min="20" max="64" step="2" value="' + avatarSize + '"></div><div class="tsd-sub-block"><div class="tsd-sub-lbl">按当前模型 / 标签独立配置角色头像</div><div style="display:flex;gap:6px"><input class="inp2" id="tsModelKeyInp" placeholder="模型ID 或 tag:标签ID（留空用当前模型）" style="flex:1;font-size:12px"><button type="button" class="btn ghost sm" id="tsModelAvBindBtn" style="width:auto">绑定当前头像</button></div>' + (modelEntries.length ? '<div class="ts-model-av-list">' + modelEntries.map(([k, v]) => {
+    }).join("") : '<div class="tsd-empty">上传动漫壁纸、角色或照片，离线派生暗/浅双套和谐色盘</div>') + '</div></section><section class="tsd-sec"><div class="tsd-sec-hd"><span>AI 助手头像与称呼</span></div><div class="tsd-ai-row"><div id="tsAiAvPrev">' + avatarHtml(false, 42) + '</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:6px"><input class="inp2" id="tsAiNameInp" value="' + esc(CFG.aiName || "Antigravity") + '" placeholder="AI 助手名称" style="flex:1"><button type="button" class="btn sm" id="tsAiNameSave" style="width:auto">保存</button></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="btn sm" id="tsAiUpBtn" style="width:auto">' + iconSvg("upload", { size: 13 }) + '<span>上传头像</span></button><button type="button" class="btn ghost sm" id="tsAiClrBtn" style="width:auto">默认</button><button type="button" class="btn ghost sm ts-shape-btn' + (CFG.aiAvatarShape !== "rounded" ? " on" : "") + '" data-shape="circle" style="width:auto">圆形</button><button type="button" class="btn ghost sm ts-shape-btn' + (CFG.aiAvatarShape === "rounded" ? " on" : "") + '" data-shape="rounded" style="width:auto">圆角方</button></div></div></div><div class="tsd-slider-block" style="margin-top:8px"><div class="tsd-slider-hd"><span>聊天头像大小</span><span class="tsd-mono" id="tsAvSizeVal">' + avatarSize + 'px</span></div><input type="range" id="tsAvSizeRng" min="20" max="64" step="2" value="' + avatarSize + '"></div><div class="tsd-sub-block"><div class="tsd-sub-lbl">思考过程图标（支持原生高刷动效）</div><div class="ts-think-grid">' + THINK_ICON_PRESETS.map((tp) => {
+      const on = thinkIcon === tp.id;
+      return '<button type="button" class="ts-think-card' + (on ? " on is-thinking" : "") + '" data-think-icon="' + tp.id + '" title="' + esc(tp.desc) + '"><span class="ts-think-pv">' + thinkIconSvg(tp.id, { size: 20 }) + '</span><span class="ts-think-nm">' + esc(tp.name) + "</span></button>";
+    }).join("") + '</div></div><div class="tsd-sub-block"><div class="tsd-sub-lbl">按当前模型 / 标签独立配置角色头像</div><div style="display:flex;gap:6px"><input class="inp2" id="tsModelKeyInp" placeholder="模型ID 或 tag:标签ID（留空用当前模型）" style="flex:1;font-size:12px"><button type="button" class="btn ghost sm" id="tsModelAvBindBtn" style="width:auto">绑定当前头像</button></div>' + (modelEntries.length ? '<div class="ts-model-av-list">' + modelEntries.map(([k, v]) => {
       const nm = typeof v === "object" && v.name ? v.name : "";
       return '<div class="ts-mav-chip"><span>' + esc(k) + (nm ? " · " + esc(nm) : "") + '</span><button type="button" class="ts-mav-rm" data-mk="' + esc(k) + '" aria-label="移除">×</button></div>';
     }).join("") + "</div>" : "") + '</div></section><section class="tsd-sec"><div class="tsd-sec-hd"><span>壁纸与趴框桌宠</span><span class="tsd-hint">' + (wpBlur >= 12 && CFG.wallpaper ? "已开启防掉帧降级" : "独立 fixed 图层") + '</span></div><div class="tsd-row-actions"><button type="button" class="btn sm" id="tsWpUpBtn" style="flex:1">' + iconSvg("image", { size: 14 }) + "<span>上传壁纸（自动可取色）</span></button>" + (CFG.wallpaper ? '<button type="button" class="btn ghost sm" id="tsWpClrBtn" style="width:auto">清除</button>' : "") + '</div><div class="tsd-slider-block"><div class="tsd-slider-hd"><span>壁纸通透度</span><span class="tsd-mono" id="tsWpOpVal">' + wpOpacityPct + '%</span></div><input type="range" id="tsWpOpRng" min="5" max="100" step="1" value="' + wpOpacityPct + '"><div class="tsd-slider-hd"><span>柔焦模糊</span><span class="tsd-mono" id="tsWpBlurVal">' + wpBlur + 'px</span></div><input type="range" id="tsWpBlurRng" min="0" max="24" step="1" value="' + wpBlur + '"></div><div class="tsd-sub-block" style="margin-top:10px"><div class="tsd-sub-lbl">内置透明桌宠（一键切换）</div><div class="ts-mascot-grid">' + MASCOT_PRESETS.map((mp) => {
       const on = Boolean(CFG.mascotEnabled && curMascotNorm === mp.path);
       const src = resolveAssetUrl(mp.path);
       return '<button type="button" class="ts-mascot-card' + (on ? " on" : "") + '" data-mascot-preset="' + esc(mp.path) + '" title="' + esc(mp.name) + '"><img src="' + esc(src) + '" alt="' + esc(mp.name) + '" loading="lazy"><span>' + esc(mp.name) + "</span></button>";
-    }).join("") + '</div></div><div class="tsd-mascot-row" style="margin-top:6px"><button type="button" class="btn ghost sm ts-mstyle-btn' + (mascotStyle === "peek" ? " on" : "") + '" data-mstyle="peek" style="flex:1">趴框探头</button><button type="button" class="btn ghost sm ts-mstyle-btn' + (mascotStyle === "badge" ? " on" : "") + '" data-mstyle="badge" style="flex:1">圆形徽章</button></div><div class="tsd-slider-block" style="margin-top:6px"><div class="tsd-slider-hd"><span>桌宠大小</span><span class="tsd-mono" id="tsMascotSizeVal">' + mascotSize + 'px</span></div><input type="range" id="tsMascotSizeRng" min="56" max="160" step="4" value="' + mascotSize + '"></div><div class="tsd-mascot-row" style="margin-top:6px"><button type="button" class="btn ghost sm" id="tsMascotUpBtn" style="flex:1">' + iconSvg("sparkles", { size: 14 }) + '<span>上传自定义 PNG</span></button><button type="button" class="btn ghost sm' + (CFG.mascotEnabled ? " on" : "") + '" id="tsMascotTgBtn" style="width:auto">' + (CFG.mascotEnabled ? "已展示" : "已隐藏") + "</button>" + (CFG.mascotImage ? '<button type="button" class="btn ghost sm" id="tsMascotClrBtn" style="width:auto">清除</button>' : "") + '</div></section><section class="tsd-sec"><div class="tsd-sec-hd"><span>气泡与输入框配色</span><span class="tsd-hint">独立底色 + 磨砂透度</span></div><div class="tsd-color-group"><div class="tsd-slider-hd"><span>聊天气泡底色</span><span class="tsd-mono">' + esc(bubbleColor || "跟随主题") + '</span></div><div class="ts-surf-row"><button type="button" class="ts-ball def' + (!bubbleColor ? " on" : "") + '" data-bubble-col="" title="恢复主题默认气泡色"></button>' + SURFACE_SWATCHES.map(
+    }).join("") + '</div></div><div class="tsd-mascot-row" style="margin-top:6px"><button type="button" class="btn ghost sm ts-mstyle-btn' + (mascotStyle === "peek" ? " on" : "") + '" data-mstyle="peek" style="flex:1">趴框探头</button><button type="button" class="btn ghost sm ts-mstyle-btn' + (mascotStyle === "badge" ? " on" : "") + '" data-mstyle="badge" style="flex:1">圆形徽章</button></div><div class="tsd-slider-block" style="margin-top:6px"><div class="tsd-slider-hd"><span>桌宠大小（长按桌宠可拖动位置）</span><span class="tsd-mono" id="tsMascotSizeVal">' + mascotSize + 'px</span></div><input type="range" id="tsMascotSizeRng" min="56" max="160" step="4" value="' + mascotSize + '"></div><div class="tsd-mascot-row" style="margin-top:6px"><button type="button" class="btn sm primary" id="tsMascotUpBtn" style="flex:1">' + iconSvg("sparkles", { size: 14 }) + "<span>上传照片 / 自定义桌宠</span></button>" + (CFG.mascotImage ? '<button type="button" class="btn ghost sm" id="tsMascotEditBtn" style="width:auto">美化</button>' : "") + (Number(CFG.mascotOffsetX) || Number(CFG.mascotOffsetY) ? '<button type="button" class="btn ghost sm" id="tsMascotResetPosBtn" style="width:auto">归位</button>' : "") + '<button type="button" class="btn ghost sm' + (CFG.mascotEnabled ? " on" : "") + '" id="tsMascotTgBtn" style="width:auto">' + (CFG.mascotEnabled ? "已展示" : "已隐藏") + "</button>" + (CFG.mascotImage ? '<button type="button" class="btn ghost sm" id="tsMascotClrBtn" style="width:auto">清除</button>' : "") + '</div></section><section class="tsd-sec"><div class="tsd-sec-hd"><span>气泡与输入框配色</span><span class="tsd-hint">独立底色 + 磨砂透度</span></div><div class="tsd-color-group"><div class="tsd-slider-hd"><span>聊天气泡底色</span><span class="tsd-mono">' + esc(bubbleColor || "跟随主题") + '</span></div><div class="ts-surf-row"><button type="button" class="ts-ball def' + (!bubbleColor ? " on" : "") + '" data-bubble-col="" title="恢复主题默认气泡色"></button>' + SURFACE_SWATCHES.map(
       (c) => '<button type="button" class="ts-ball' + (bubbleColor.toLowerCase() === c ? " on" : "") + '" data-bubble-col="' + c + '" style="background:' + c + '" title="' + c + '"></button>'
     ).join("") + '<input type="color" id="tsBubbleColorInp" class="ts-color-inp" value="' + esc(/^#[0-9a-f]{6}$/i.test(bubbleColor) ? bubbleColor : "#283352") + '" title="自定义气泡颜色"></div></div><div class="tsd-color-group" style="margin-top:8px"><div class="tsd-slider-hd"><span>底部输入框底色</span><span class="tsd-mono">' + esc(composerColor || "跟随主题") + '</span></div><div class="ts-surf-row"><button type="button" class="ts-ball def' + (!composerColor ? " on" : "") + '" data-composer-col="" title="恢复主题默认输入框色"></button>' + SURFACE_SWATCHES.map(
       (c) => '<button type="button" class="ts-ball' + (composerColor.toLowerCase() === c ? " on" : "") + '" data-composer-col="' + c + '" style="background:' + c + '" title="' + c + '"></button>'
@@ -11571,6 +12501,13 @@
         renderThemeDrawerBody();
       };
     });
+    body.querySelectorAll("[data-think-icon]").forEach((btn) => {
+      btn.onclick = async () => {
+        const st = normalizeThinkIconStyle(btn.dataset.thinkIcon);
+        await patchCfg({ thinkIcon: st });
+        renderThemeDrawerBody();
+      };
+    });
     if ($("tsModelAvBindBtn")) {
       $("tsModelAvBindBtn").onclick = async () => {
         const rawKey = ($("tsModelKeyInp") && $("tsModelKeyInp").value || "").trim();
@@ -11653,6 +12590,13 @@
       };
       wpBlurRng.onchange = () => patchCfg({ wallpaperBlur: Number(wpBlurRng.value) });
     }
+    const applyBeautifiedMascotBlob = async (pngBlob) => {
+      const fileObj = new File([pngBlob], "mascot_beautified.png", { type: "image/png" });
+      const canonical = await uploadVisualAsset(fileObj, { preserveAlpha: true, prefix: "mascot" });
+      await patchCfg({ mascotImage: canonical, mascotEnabled: true, mascotStyle: "peek" });
+      toast("美化桌宠已启用");
+      renderThemeDrawerBody();
+    };
     if ($("tsMascotUpBtn")) {
       $("tsMascotUpBtn").onclick = () => {
         const fi = $("tsMascotInput");
@@ -11661,16 +12605,23 @@
         fi.onchange = async (e) => {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
-          try {
-            const canonical = await uploadVisualAsset(file, { preserveAlpha: true, prefix: "mascot" });
-            await patchCfg({ mascotImage: canonical, mascotEnabled: true });
-            toast("陪伴立绘已启用");
-            renderThemeDrawerBody();
-          } catch (err) {
-            toast("立绘上传失败：" + err.message);
-          }
+          await openMascotBeautifier(file, applyBeautifiedMascotBlob);
         };
         fi.click();
+      };
+    }
+    if ($("tsMascotEditBtn")) {
+      $("tsMascotEditBtn").onclick = async () => {
+        const curUrl = resolveAssetUrl(CFG.mascotImage || "");
+        if (!curUrl) return;
+        await openMascotBeautifier(curUrl, applyBeautifiedMascotBlob);
+      };
+    }
+    if ($("tsMascotResetPosBtn")) {
+      $("tsMascotResetPosBtn").onclick = async () => {
+        await patchCfg({ mascotOffsetX: 0, mascotOffsetY: 0 });
+        toast("桌宠已归位");
+        renderThemeDrawerBody();
       };
     }
     if ($("tsMascotTgBtn")) {
@@ -11782,6 +12733,7 @@
     if (_themeStudioInit) return;
     _themeStudioInit = true;
     hydrateThemeCache();
+    initMascotDrag();
     if (typeof window !== "undefined" && window.matchMedia) {
       const mq = window.matchMedia("(prefers-color-scheme: dark)");
       const onSchemeChange = () => {
@@ -13665,6 +14617,17 @@
   }
 
   // frontend/src/modules/settings.js
+  function gateHref(u, rid) {
+    const base = typeof window !== "undefined" && window.__AGY_BASE__ || "";
+    let href = base + "/static/oauth-gate.html?u=" + encodeURIComponent(u || "") + "&rid=" + encodeURIComponent(rid || 0);
+    let tok = "";
+    try {
+      tok = getToken() || "";
+    } catch (e) {
+    }
+    if (tok) href += "#t=" + encodeURIComponent(tok);
+    return href;
+  }
   function openSettings() {
     const b = $("setBody");
     b.innerHTML = "";
@@ -13691,13 +14654,18 @@
       "afterbegin",
       '<div style="background:var(--bg3);border:1px solid var(--line2);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:11px"><div id="avPrev">' + avatarHtml(true, 48) + '</div><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:14px">' + esc((CFG.userName || "你").trim() || "我的账号") + '</div><div style="font-size:12px;color:var(--acc);margin-top:2px;word-break:break-all">' + (curEmail ? "📧 " + esc(curEmail) : '<span style="color:var(--dim2)">未检测到已登录邮箱</span>') + '</div><div style="font-size:11.5px;color:var(--dim2);margin-top:2px">' + esc(store.TIER && store.TIER.name ? "当前档位：" + store.TIER.name : "Antigravity 账户") + (store.ACCT_INFO && store.ACCT_INFO.projectId ? " · 项目 " + esc(store.ACCT_INFO.projectId) : "") + (CFG.userNote ? " · " + esc(CFG.userNote) : "") + "</div></div>" + (store.TIER && store.TIER.upgradeUri ? '<a href="' + esc(store.TIER.upgradeUri) + '" target="_blank" style="font-size:12px;color:var(--acc);text-decoration:none;flex:0 0 auto">升级 →</a>' : "") + '</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="btn sm" id="avUpBtn" style="width:auto">📷 上传头像</button><button class="btn ghost sm" id="avClrBtn" style="width:auto">重置</button>' + ["😎", "🚀", "🐱", "🦊", "✨"].map(
         (em) => '<button class="btn ghost sm av-em" data-em="' + em + '" style="width:auto;padding:4px 8px">' + em + "</button>"
-      ).join("") + '</div><div style="display:flex;gap:6px"><input class="inp2" id="profName" placeholder="显示昵称（如：你的名字）" value="' + esc(CFG.userName || "") + '" style="flex:1"><input class="inp2" id="profNote" placeholder="备注（可选）" value="' + esc(CFG.userNote || "") + '" style="flex:1.2"><button class="btn sm" id="profSave" style="width:auto">保存</button></div><div id="setVfySlot"></div><div id="agySlotsCard" style="border-top:1px solid var(--line);padding-top:9px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span class="lbl2" style="margin:0;color:var(--acc)">🛡️ 独立指纹槽位与国家硬锁（防跨国封号）</span><span id="slotMetaBadge" style="font-size:11px;color:var(--dim2)">' + esc((store.ACCT_INFO && store.ACCT_INFO.regionLabel || "加载中…") + (store.ACCT_INFO && store.ACCT_INFO.installationIdShort ? " · 指纹 " + store.ACCT_INFO.installationIdShort : "")) + '</span></div><div id="slotDangerBanner" style="display:none;background:rgba(239,68,68,.18);border:2px solid #ef4444;color:#fecaca;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;line-height:1.55;box-shadow:0 0 0 3px rgba(239,68,68,.18)"></div><div id="agySlotsList" style="display:flex;flex-direction:column;gap:6px"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span style="font-size:11px;color:var(--dim2);line-height:1.45;flex:1;min-width:180px">每个槽位<strong>永久硬锁单一国家 IP</strong>（2 个仅限🇺🇸美国 + 2 个仅限🇯🇵日本）与独立设备指纹 <code>installation_id</code>。若选错国家或异国代理离线，系统会直接<strong>红色强警报阻断</strong>，绝不静默串国！</span><button class="btn ghost sm" id="slotAddBtn" style="width:auto">+ 新增槽位</button></div></div><div style="border-top:1px solid var(--line);padding-top:9px;display:flex;flex-direction:column;gap:8px"><span class="lbl2" style="margin:0">当前槽位 Google 登录管理（agy acp --login）</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="acctSwitchBtn" style="flex:1;min-width:150px">🔄 更换当前槽位账号</button><button class="btn ghost sm" id="acctLogoutBtn" style="width:auto;color:var(--err);border-color:var(--err)">退出登录</button></div><div style="display:flex;gap:6px;flex-wrap:wrap"><select id="authMethSel" class="inp2" style="flex:1;min-width:160px">' + authOpts.map((m) => '<option value="' + esc(m.id) + '">' + esc(m.name || m.id) + "</option>").join("") + '</select><button class="btn ghost sm" id="acctAuthBtn" style="width:auto">🔑 重新登录</button></div>' + (loginErr ? '<div style="background:rgba(255,95,109,.1);border:1px solid var(--err);border-radius:10px;padding:9px 11px;font-size:12px;display:flex;flex-direction:column;gap:7px"><div style="color:var(--err);line-height:1.5">⚠️ 上次登录未成功：' + esc(loginErr) + '</div><button class="btn sm" id="acctRetryBtn" style="width:auto;align-self:flex-start">🔄 重新生成新的 Google 登录链接</button></div>' : "") + '<div id="authUrlBox" style="display:' + (hasAuthFlow ? "flex" : "none") + ';flex-direction:column;gap:8px;background:var(--bg);border:1px solid var(--acc);border-radius:10px;padding:10px 11px;font-size:12px"><div style="font-weight:600;color:var(--acc)">Google 授权码登录（3 步完成，不会自动跳回' + esc(runTag) + "）</div>" + (store.ACCT_INFO && store.ACCT_INFO.authUrl ? '<div style="display:flex;gap:6px;flex-wrap:wrap"><a href="' + esc(store.ACCT_INFO.authUrl) + '" target="_blank" rel="noopener" class="btn sm" style="flex:1;text-align:center;text-decoration:none">① 打开 Google 选择账号登录 →</a><button class="btn ghost sm" id="oauthCopyBtn" style="width:auto">📋 复制链接</button><button class="btn ghost sm" id="oauthCancelBtn" style="width:auto">取消</button></div>' : '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="color:var(--dim2)">⏳ 正在向 Google 获取登录链接，请稍候…</span><button class="btn ghost sm" id="oauthCancelBtn" style="width:auto">取消</button></div>') + '<div style="font-size:11.5px;color:var(--dim2);line-height:1.6"><b>①</b> 点上方蓝色按钮打开 Google 页面（每次点「切换」都会作废旧链接，务必用本次新链接），选择新账号并点「允许」。<br><b>②</b> 授权后 Google 会显示一串 <code>4/0A...</code> 授权码，点页面上的黑色 <b>「复制到剪贴板」</b>。<br><b>③</b> 回到这里把授权码粘贴到下方输入框，点 <b>「确认登录」</b>（无需等待自动跳转）。</div><div style="display:flex;gap:6px;flex-wrap:wrap"><input class="inp2" id="oauthCbInp" placeholder="③ 粘贴 4/0A... 授权码（或完整回调网址）" style="flex:1;min-width:180px"><button class="btn ghost sm" id="oauthPasteBtn" style="width:auto">📋 粘贴并登录</button><button class="btn sm" id="oauthCbBtn" style="width:auto">确认登录</button></div><div id="oauthPollStat" style="font-size:11.5px;color:var(--dim2)">' + (store.ACCT_INFO && store.ACCT_INFO.authUrl ? "👉 复制授权码后粘贴到上面并点「确认登录」即可完成换号。" : store.ACCT_INFO && store.ACCT_INFO.loginActive ? "⏳ 正在获取官方登录链接…" : "") + '</div></div><div style="font-size:11px;color:var(--dim2);line-height:1.5">提示：官方 <code>agy acp --login</code> 采用一次性授权码模式；若授权码提交报错，重新点「🔄 切换 Google 账号」生成新链接再授权即可。</div></div></div>'
+      ).join("") + '</div><div style="display:flex;gap:6px"><input class="inp2" id="profName" placeholder="显示昵称（如：你的名字）" value="' + esc(CFG.userName || "") + '" style="flex:1"><input class="inp2" id="profNote" placeholder="备注（可选）" value="' + esc(CFG.userNote || "") + '" style="flex:1.2"><button class="btn sm" id="profSave" style="width:auto">保存</button></div><div id="setVfySlot"></div><div id="agySlotsCard" style="border-top:1px solid var(--line);padding-top:9px;display:flex;flex-direction:column;gap:8px"><button type="button" class="btn sm" id="openAccountCenterFromSet" style="width:100%;background:var(--acc);border-color:var(--acc);color:#061322;font-weight:700">🛡️ 打开统一账号与配额中心 v2（后台零打断绑号 · 推荐切号 · 审计与金库）→</button><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span class="lbl2" style="margin:0;color:var(--acc)">🛡️ 独立指纹槽位与国家硬锁（防跨国封号）</span><span id="slotMetaBadge" style="font-size:11px;color:var(--dim2)">' + esc((store.ACCT_INFO && store.ACCT_INFO.regionLabel || "加载中…") + (store.ACCT_INFO && store.ACCT_INFO.installationIdShort ? " · 指纹 " + store.ACCT_INFO.installationIdShort : "")) + '</span></div><div id="slotDangerBanner" style="display:none;background:rgba(239,68,68,.18);border:2px solid #ef4444;color:#fecaca;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:600;line-height:1.55;box-shadow:0 0 0 3px rgba(239,68,68,.18)"></div><div id="agySlotsList" style="display:flex;flex-direction:column;gap:6px"></div><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap"><span style="font-size:11px;color:var(--dim2);line-height:1.45;flex:1;min-width:180px">每个槽位<strong>永久硬锁单一国家 IP</strong>（2 个仅限🇺🇸美国 + 2 个仅限🇯🇵日本）与独立设备指纹 <code>installation_id</code>。若选错国家或异国代理离线，系统会直接<strong>红色强警报阻断</strong>，绝不静默串国！</span><button class="btn ghost sm" id="slotAddBtn" style="width:auto">+ 新增槽位</button></div></div><div style="border-top:1px solid var(--line);padding-top:9px;display:flex;flex-direction:column;gap:8px"><span class="lbl2" style="margin:0">当前槽位 Google 登录管理（agy acp --login）</span><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" id="acctSwitchBtn" style="flex:1;min-width:150px">🔄 更换当前槽位账号</button><button class="btn ghost sm" id="acctLogoutBtn" style="width:auto;color:var(--err);border-color:var(--err)">退出登录</button></div><div style="display:flex;gap:6px;flex-wrap:wrap"><select id="authMethSel" class="inp2" style="flex:1;min-width:160px">' + authOpts.map((m) => '<option value="' + esc(m.id) + '">' + esc(m.name || m.id) + "</option>").join("") + '</select><button class="btn ghost sm" id="acctAuthBtn" style="width:auto">🔑 重新登录</button></div><a href="' + esc(gateHref("", 0)) + '" target="_blank" rel="noopener" class="btn sm" style="display:block;text-align:center;text-decoration:none;background:var(--acc);border-color:var(--acc);color:#fff">🪟 独立登录页 · 换号 / 账号已满 8 个用这里 →</a><div style="font-size:11.5px;color:var(--dim2);line-height:1.5">独立页面，可把链接复制到无痕/私密窗口打开；页里没有现成链接时会自动向面板申请一条新的，不受本机已满的 Google 账号列表影响。</div>' + (loginErr ? '<div style="background:rgba(255,95,109,.1);border:1px solid var(--err);border-radius:10px;padding:9px 11px;font-size:12px;display:flex;flex-direction:column;gap:7px"><div style="color:var(--err);line-height:1.5">⚠️ 上次登录未成功：' + esc(loginErr) + '</div><button class="btn sm" id="acctRetryBtn" style="width:auto;align-self:flex-start">🔄 重新生成新的 Google 登录链接</button></div>' : "") + '<div id="authUrlBox" style="display:' + (hasAuthFlow ? "flex" : "none") + ';flex-direction:column;gap:8px;background:var(--bg);border:1px solid var(--acc);border-radius:10px;padding:10px 11px;font-size:12px"><div style="font-weight:600;color:var(--acc)">Google 授权码登录（3 步完成，不会自动跳回' + esc(runTag) + "）</div>" + (store.ACCT_INFO && store.ACCT_INFO.authUrl ? '<div style="display:flex;gap:6px;flex-wrap:wrap"><a href="' + esc(store.ACCT_INFO.authUrl) + '" target="_blank" rel="noopener" class="btn sm" style="flex:1;text-align:center;text-decoration:none">① 打开 Google 选择账号登录 →</a><button class="btn ghost sm" id="oauthCopyBtn" style="width:auto">📋 复制链接</button><button class="btn ghost sm" id="oauthCancelBtn" style="width:auto">取消</button></div><a href="' + esc(gateHref(store.ACCT_INFO.authUrl, store.ACCT_INFO.loginRunId)) + '" target="_blank" rel="noopener" class="btn sm" style="display:block;text-align:center;text-decoration:none;background:var(--acc);border-color:var(--acc);color:#fff">🪟 独立登录页 · 账号列表已满/换号用这个 →</a>' : '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="color:var(--dim2)">⏳ 正在向 Google 获取登录链接，请稍候…</span><button class="btn ghost sm" id="oauthCancelBtn" style="width:auto">取消</button></div>') + '<div style="font-size:11.5px;color:var(--dim2);line-height:1.6"><b>①</b> 点上方蓝色按钮打开 Google 页面（每次点「切换」都会作废旧链接，务必用本次新链接），选择新账号并点「允许」。<br><b>⚠️</b> 如果 Google 账号选择页已经列满 8 个账号、加不进新号：<b>不要在这里硬点</b>，改点上面的「🪟 独立登录页」，在无痕/私密窗口里完成换号（那边是全新的空账号列表）。<br><b>②</b> 授权后 Google 会显示一串 <code>4/0A...</code> 授权码，点页面上的黑色 <b>「复制到剪贴板」</b>。<br><b>③</b> 回到这里把授权码粘贴到下方输入框，点 <b>「确认登录」</b>（无需等待自动跳转）。</div><div style="display:flex;gap:6px;flex-wrap:wrap"><input class="inp2" id="oauthCbInp" placeholder="③ 粘贴 4/0A... 授权码（或完整回调网址）" style="flex:1;min-width:180px"><button class="btn ghost sm" id="oauthPasteBtn" style="width:auto">📋 粘贴并登录</button><button class="btn sm" id="oauthCbBtn" style="width:auto">确认登录</button></div><div id="oauthPollStat" style="font-size:11.5px;color:var(--dim2)">' + (store.ACCT_INFO && store.ACCT_INFO.authUrl ? "👉 复制授权码后粘贴到上面并点「确认登录」即可完成换号。" : store.ACCT_INFO && store.ACCT_INFO.loginActive ? "⏳ 正在获取官方登录链接…" : "") + '</div></div><div style="font-size:11px;color:var(--dim2);line-height:1.5">提示：官方 <code>agy acp --login</code> 采用一次性授权码模式；若授权码提交报错，重新点「🔄 切换 Google 账号」生成新链接再授权即可。</div></div></div>'
     );
     b.insertAdjacentHTML(
       "beforeend",
       '<div><span class="lbl2">运行时（改后需重启 ACP）</span><div class="setrow"><div><div class="k">沙箱模式</div><div class="v">限制终端命令范围</div></div><div class="toggle' + (store.RT.sandbox ? " on" : "") + '" id="sbTg"></div></div><div class="setrow"><div><div class="k">Effort</div><div class="v">推理强度，留空用默认</div></div><select id="efSel" class="inp2" style="width:auto">' + ["", "low", "medium", "high", "xhigh", "max"].map((v) => '<option value="' + v + '"' + (store.RT.effort === v ? " selected" : "") + ">" + (v || "默认") + "</option>").join("") + '</select></div><div style="margin-top:8px"><span class="lbl2">附加工作目录</span><div id="adList" style="display:flex;flex-direction:column;gap:5px;margin-bottom:6px"></div><div style="display:flex;gap:6px"><input class="inp2" id="adInp" placeholder="/root/Documents"><button class="btn sm" id="adAdd" style="width:auto">加</button></div></div><div style="display:flex;gap:6px;margin-top:9px"><button class="btn sm" id="rtSave" style="flex:1">保存并重启 ACP</button><button class="btn ghost sm" id="webReloadBtn" style="width:auto">重启 Web 服务</button></div><div style="font-size:11px;color:var(--dim2);margin-top:6px;text-align:right">WebUI 版本：2026.11.24-r18 / 2026.11.25-r19（DSHA 防掉模型 + 思考防丢抢救 + 双端实时全同步）</div></div><div id="peerSyncCard" style="background:var(--bg3);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;display:flex;flex-direction:column;gap:8px;margin-top:10px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span class="lbl2" style="margin:0;color:var(--acc)">🔄 双端实时全同步（平板 ⇄ VPS）</span><span id="syncStatBadge" style="font-size:11px;color:var(--dim2)">加载中…</span></div><div style="font-size:11.5px;color:var(--dim2);line-height:1.5">聊天、思考过程、上传附件、共享记忆与工作区文档自动双向增量同步（排除密钥、日志、node_modules 与运行中服务源码）。</div><div class="setrow"><div><div class="k">开启实时全同步</div><div class="v">每 3 秒自动同步聊天与记忆</div></div><div class="toggle" id="syncEnTg"></div></div><div class="setrow"><div><div class="k">同步工作区文件</div><div class="v">冲突自动保留副本，绝不静默覆盖</div></div><div class="toggle" id="syncFilesTg"></div></div><input class="inp2" id="syncUrlInp" placeholder="远端 VPS 地址，如 https://workbench.example.com"><input class="inp2" id="syncTokInp" type="password" placeholder="远端 VPS Token（留空保持不变）"><input class="inp2" id="syncWsInp" placeholder="本机工作区同步目录"><div id="syncDetailLine" style="font-size:11px;color:var(--dim2)"></div><div style="display:flex;gap:6px"><button class="btn sm" id="syncSaveBtn" style="flex:1">保存同步设置</button><button class="btn ghost sm" id="syncNowBtn" style="width:auto">🔄 立即同步</button></div></div>'
     );
     window.__AGY_HOOKS__.emitSettings(b);
+    const openAcBtn = $("openAccountCenterFromSet");
+    if (openAcBtn) openAcBtn.onclick = () => {
+      if ($("setPanel")) $("setPanel").classList.remove("on");
+      if (typeof window.openAccountCenter === "function") window.openAccountCenter();
+    };
     (async () => {
       try {
         const sr = await fetch("/api/sync/status", { headers: hdrs() });
@@ -14080,6 +15048,870 @@
     };
   }
 
+  // frontend/src/modules/account-center.js
+  var _dialog = null;
+  var _styleInjected = false;
+  var _state = {
+    tab: "slots",
+    // 'slots' | 'audit' | 'policy'
+    view: "grid",
+    // 'grid' | 'list'
+    countryFilter: "ALL",
+    // 'ALL' | 'US' | 'JP'
+    sortBy: "default",
+    // 'default' | 'gemini' | 'claude'
+    openMenuSlotId: "",
+    // slotId whose '...' popover menu is open
+    maskEmails: false,
+    maskInitialized: false,
+    auditOnlyErrors: false,
+    slotsInfo: null,
+    quotaSnap: null,
+    activeFlows: {},
+    auditEntries: [],
+    busy: false,
+    subModal: null
+    // { type: 'login'|'recommend'|'import_token'|'create'|'active_guard', ... }
+  };
+  var _pollTimer2 = null;
+  var _countdownTimer = null;
+  function gateUrlFor(authUrl, runId, slotId) {
+    const base = typeof window !== "undefined" && window.__AGY_BASE__ || "";
+    let href = base + "/static/oauth-gate.html?u=" + encodeURIComponent(authUrl || "") + "&rid=" + encodeURIComponent(runId || 0) + (slotId ? "&slot=" + encodeURIComponent(slotId) : "");
+    let tok = "";
+    try {
+      tok = getToken() || "";
+    } catch (_) {
+    }
+    if (tok) href += "#t=" + encodeURIComponent(tok);
+    return href;
+  }
+  async function apiJson(url, options = {}) {
+    const r = await fetch(url, {
+      ...options,
+      headers: { ...hdrs(), ...options.method ? { "Content-Type": "application/json" } : {} },
+      cache: "no-store"
+    });
+    const d = await r.json().catch(() => ({}));
+    return { ok: r.ok, status: r.status, data: d };
+  }
+  function fmtTime2(ts) {
+    if (!ts) return "尚未查询";
+    return new Date(ts * 1e3).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+  }
+  function fmtReset2(iso) {
+    if (!iso) return "—";
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "—";
+    const diff = d.getTime() - Date.now();
+    if (diff <= 0) return "已到重置点";
+    const mins = Math.round(diff / 6e4);
+    if (mins < 60) return mins + "m 后";
+    const hrs = Math.floor(mins / 60);
+    const rem = mins % 60;
+    if (hrs < 24) return hrs + "h" + (rem ? rem + "m" : "") + " 后";
+    return Math.floor(hrs / 24) + "d" + (hrs % 24 ? hrs % 24 + "h" : "") + " 后";
+  }
+  function fmtCountdown(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+  function pctColor(p) {
+    if (p === null || p === void 0) return "var(--dim2,#64748b)";
+    if (p >= 50) return "var(--ok,#35d29a)";
+    if (p >= 20) return "var(--warn,#ffb454)";
+    return "var(--err,#ff6b81)";
+  }
+  function ringSvg(pct, label, resetSub, estimated, compact = false) {
+    const valid = typeof pct === "number" && Number.isFinite(pct) && pct >= 0 && pct <= 100;
+    const isZero = valid && pct <= 0.05;
+    const col = valid ? pctColor(pct) : "var(--dim2,#64748b)";
+    const trackCol = isZero ? "rgba(255,107,129,.35)" : "var(--line,#293645)";
+    const textCol = isZero ? "var(--err,#ff6b81)" : "var(--txt,#e7eef7)";
+    const dash = valid && pct > 0 ? (pct * 2.51327).toFixed(1) + " 251.327" : "0 252";
+    const szCls = compact ? "ac-ring compact" : "ac-ring";
+    return '<div class="' + szCls + '" title="' + esc(label + (resetSub ? " · " + resetSub : "")) + '"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="' + trackCol + '" stroke-width="8"/><circle cx="48" cy="48" r="40" fill="none" stroke="' + col + '" stroke-width="8" stroke-linecap="round" ' + (estimated ? 'stroke-dasharray="6 4" ' : 'stroke-dasharray="' + dash + '" ') + 'transform="rotate(-90 48 48)"/><text x="48" y="54" text-anchor="middle" style="fill:' + textCol + '">' + (valid ? (estimated ? "≈" : "") + Math.round(pct) + "%" : "—") + '</text></svg><div class="ac-ring-lbl">' + esc(label) + '</div><div class="ac-ring-sub">' + esc(resetSub || "—") + "</div></div>";
+  }
+  function extractFourBuckets(quotas) {
+    const list = Array.isArray(quotas) ? quotas : [];
+    const isClaudeGrp = (q) => /claude|gpt|3p|third/i.test(String(q.group || ""));
+    const isGeminiGrp = (q) => /gemini/i.test(String(q.group || "")) && !isClaudeGrp(q);
+    const pickWin = (arr, kind) => arr.find((q) => {
+      const w = String(q.window || "").toLowerCase();
+      const l = String(q.label || "").toLowerCase();
+      return kind === "5h" ? w === "5h" || /five|5.hour/i.test(l) : w === "weekly" || /week/i.test(l);
+    });
+    const gemArr = list.filter(isGeminiGrp);
+    const cldArr = list.filter(isClaudeGrp);
+    return {
+      gem5h: bucketDisplay(pickWin(gemArr, "5h")),
+      gemWk: bucketDisplay(pickWin(gemArr, "weekly")),
+      cld5h: bucketDisplay(pickWin(cldArr, "5h")),
+      cldWk: bucketDisplay(pickWin(cldArr, "weekly"))
+    };
+  }
+  function renderFourRings(quotas, compact = false) {
+    const b = extractFourBuckets(quotas);
+    return '<div class="ac-rings-4' + (compact ? " compact" : "") + '">' + ringSvg(b.gem5h.pct, "Gemini 5h", b.gem5h.estimated ? "✨已重置" : b.gem5h.reset, b.gem5h.estimated, compact) + ringSvg(b.gemWk.pct, "Gemini 周", b.gemWk.estimated ? "✨已重置" : b.gemWk.reset, b.gemWk.estimated, compact) + ringSvg(b.cld5h.pct, "Claude 5h", b.cld5h.estimated ? "✨已重置" : b.cld5h.reset, b.cld5h.estimated, compact) + ringSvg(b.cldWk.pct, "Claude 周", b.cldWk.estimated ? "✨已重置" : b.cldWk.reset, b.cldWk.estimated, compact) + "</div>";
+  }
+  function slotSortScore(slot, kind) {
+    const b = extractFourBuckets(slot.quotas);
+    const five = kind === "claude" ? b.cld5h.pct : b.gem5h.pct;
+    const wk = kind === "claude" ? b.cldWk.pct : b.gemWk.pct;
+    if (five === null && wk === null) return -1;
+    if (wk !== null && wk <= 5) return 0;
+    return Math.min(five ?? wk, wk ?? five) * 100 + (wk ?? 0);
+  }
+  function bucketDisplay(b) {
+    if (!b) return { pct: null, estimated: false, reset: "—" };
+    if (b.estimatedReset && typeof b.estimatedPct === "number") {
+      return { pct: b.estimatedPct, estimated: true, reset: "预计已重置" };
+    }
+    const p = typeof b.pct === "number" && Number.isFinite(b.pct) ? b.pct : null;
+    return { pct: p, estimated: false, reset: fmtReset2(b.resetAt) };
+  }
+  function displayEmail(slot) {
+    if (!slot || !slot.loggedIn) return "未绑定 Google 账号";
+    if (_state.maskEmails) return slot.maskedEmail || slot.email || "已登录";
+    return slot.email || "已登录";
+  }
+  function injectStyles() {
+    if (_styleInjected) return;
+    _styleInjected = true;
+    const st = document.createElement("style");
+    st.id = "accountCenterStyles";
+    st.textContent = `
+  #accountCenterDialog{width:min(1060px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 28px);margin:auto;padding:0;border:1px solid var(--line2,#354555);border-radius:18px;background:var(--bg2,#111721);color:var(--txt,#e7eef7);box-shadow:0 24px 80px rgba(0,0,0,.65);font-family:inherit;font-size:14px;overflow:hidden;display:none;flex-direction:column}
+  #accountCenterDialog[open]{display:flex}
+  #accountCenterDialog::backdrop{background:rgba(4,9,16,.72);backdrop-filter:blur(4px)}
+  #accountCenterDialog *{box-sizing:border-box}
+  .ac-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line,#293645);background:var(--bg2,#111721);flex-wrap:wrap}
+  .ac-head h2{margin:0;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px;flex:1;min-width:160px}
+  .ac-head-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .ac-btn{font:inherit;font-size:12.5px;font-weight:600;min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid var(--line2,#354555);background:var(--bg3,#1a2431);color:var(--txt,#e7eef7);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:transform .12s ease,opacity .12s ease,border-color .15s ease;white-space:nowrap}
+  .ac-btn:hover:not(:disabled){border-color:var(--acc,#4c9aff)}
+  .ac-btn:active:not(:disabled){transform:scale(.97)}
+  .ac-btn:disabled{opacity:.48;cursor:not-allowed}
+  .ac-btn.primary{background:var(--acc,#4c9aff);border-color:var(--acc,#4c9aff);color:#061322}
+  .ac-btn.ok{background:rgba(53,210,154,.16);border-color:rgba(53,210,154,.5);color:var(--ok,#35d29a)}
+  .ac-btn.danger{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.45);color:#fca5a5}
+  .ac-btn.sm{min-height:30px;padding:4px 9px;font-size:12px;border-radius:8px}
+  .ac-scroll{flex:1;overflow:auto;padding:16px 18px 20px;display:flex;flex-direction:column;gap:14px;position:relative}
+  .ac-hero-slim{background:linear-gradient(135deg,rgba(76,154,255,.10),rgba(53,210,154,.05));border:1px solid var(--line2,#354555);border-radius:12px;padding:9px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px}
+  .ac-hero-slim-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1}
+  .ac-hero-slim-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .ac-pill.pro{background:rgba(245,158,11,.18);color:#fcd34d;border-color:rgba(245,158,11,.45)}
+  .ac-pill.ultra{background:rgba(168,85,247,.20);color:#d8b4fe;border-color:rgba(168,85,247,.48)}
+  .ac-menu-wrap{position:relative;margin-left:auto}
+  .ac-menu-pop{position:absolute;right:0;bottom:calc(100% + 6px);min-width:148px;background:var(--bg2,#111721);border:1px solid var(--line2,#354555);border-radius:11px;padding:5px;box-shadow:0 12px 32px rgba(0,0,0,.6);z-index:15;display:flex;flex-direction:column;gap:3px}
+  .ac-menu-item{font:inherit;font-size:12px;text-align:left;padding:7px 10px;border:none;border-radius:7px;background:transparent;color:var(--txt,#e7eef7);cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .ac-menu-item:hover{background:var(--bg3,#1a2431)}
+  .ac-menu-item.danger{color:#fca5a5}
+  .ac-rings-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:start}
+  .ac-rings-4.compact{gap:6px;padding:4px 0}
+  .ac-ring{width:68px;text-align:center;margin:0 auto}
+  .ac-ring svg{width:64px;height:64px;display:block;margin:0 auto}
+  .ac-ring text{font-size:21px;font-weight:700;fill:var(--txt,#e7eef7);font-variant-numeric:tabular-nums}
+  .ac-ring-lbl{font-size:11px;font-weight:600;color:var(--txt,#e7eef7);margin-top:3px;white-space:nowrap}
+  .ac-ring-sub{font-size:10px;color:var(--dim,#a0afc1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ac-ring.compact{width:100%;max-width:66px}
+  .ac-ring.compact svg{width:54px;height:54px}
+  .ac-ring.compact text{font-size:22px}
+  .ac-ring.compact .ac-ring-lbl{font-size:10.5px}
+  .ac-ring.compact .ac-ring-sub{font-size:9.5px}
+  .ac-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid transparent}
+  .ac-pill.us{background:rgba(59,130,246,.16);color:#93c5fd;border-color:rgba(59,130,246,.4)}
+  .ac-pill.jp{background:rgba(244,63,94,.14);color:#fda4af;border-color:rgba(244,63,94,.38)}
+  .ac-pill.ok{background:rgba(53,210,154,.15);color:var(--ok,#35d29a);border-color:rgba(53,210,154,.35)}
+  .ac-pill.warn{background:rgba(255,180,84,.16);color:var(--warn,#ffb454);border-color:rgba(255,180,84,.38)}
+  .ac-pill.err{background:rgba(239,68,68,.18);color:#fca5a5;border-color:rgba(239,68,68,.45)}
+  .ac-pill.dim{background:var(--bg3,#1a2431);color:var(--dim,#a0afc1);border-color:var(--line,#293645)}
+  .ac-danger-bar{background:rgba(239,68,68,.18);border:1.5px solid #ef4444;color:#fecaca;border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:600;line-height:1.5}
+  .ac-tabs{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line,#293645);padding-bottom:8px;flex-wrap:wrap}
+  .ac-tab{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--dim,#a0afc1);cursor:pointer}
+  .ac-tab.on{background:var(--bg3,#1a2431);color:var(--txt,#e7eef7);border-color:var(--line2,#354555)}
+  .ac-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .ac-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .ac-select,.ac-input,.ac-textarea{font:inherit;font-size:12.5px;background:var(--bg,#0b1017);color:var(--txt,#e7eef7);border:1px solid var(--line2,#354555);border-radius:9px;padding:6px 10px}
+  .ac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .ac-grid.list{grid-template-columns:1fr}
+  .ac-card{background:var(--bg3,#1a2431);border:1px solid var(--line,#293645);border-radius:13px;padding:12px 13px;display:flex;flex-direction:column;gap:9px;min-width:0}
+  .ac-card.active{border-color:var(--acc,#4c9aff);box-shadow:0 0 0 1px rgba(76,154,255,.25)}
+  .ac-card.alert{border-color:#ef4444;background:rgba(239,68,68,.08)}
+  .ac-card.disabled{opacity:.68}
+  .ac-card.logging{border-color:var(--warn,#ffb454);box-shadow:0 0 0 1px rgba(255,180,84,.28)}
+  .ac-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+  .ac-card-name{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+  .ac-card-email{font-size:12px;color:var(--acc,#4c9aff);overflow-wrap:anywhere}
+  .ac-card-note{font-size:11.5px;color:var(--dim,#a0afc1);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .ac-bar-row{display:flex;flex-direction:column;gap:4px}
+  .ac-bar-top{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim,#a0afc1);font-variant-numeric:tabular-nums}
+  .ac-bar-track{height:7px;border-radius:999px;background:var(--bg,#0b1017);overflow:hidden;border:1px solid var(--line,#293645)}
+  .ac-bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+  .ac-card-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:4px;border-top:1px solid var(--line,#293645)}
+  .ac-audit-list{display:flex;flex-direction:column;gap:7px}
+  .ac-audit-row{background:var(--bg3,#1a2431);border:1px solid var(--line,#293645);border-radius:10px;padding:9px 11px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;font-size:12.5px}
+  .ac-policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ac-panel{background:var(--bg3,#1a2431);border:1px solid var(--line,#293645);border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .ac-panel h3{margin:0;font-size:14px}
+  .ac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px}
+  .ac-sub-backdrop{position:fixed;inset:0;background:rgba(4,9,16,.72);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+  .ac-sub-card{width:min(620px,100%);max-height:88dvh;overflow:auto;background:var(--bg2,#111721);border:1px solid var(--line2,#354555);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+  .ac-sub-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ac-sub-head h3{margin:0;font-size:16px}
+  .ac-two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ac-step-box{background:var(--bg3,#1a2431);border:1px solid var(--line2,#354555);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+  @media(max-width:860px){.ac-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-policy-grid,.ac-two-col{grid-template-columns:1fr}}
+  @media(max-width:560px){#accountCenterDialog{width:calc(100vw - 12px);max-height:calc(100dvh - 12px);border-radius:14px}.ac-grid{grid-template-columns:1fr}.ac-head,.ac-scroll{padding:12px}}
+  `;
+    document.head.appendChild(st);
+  }
+  function stopTimers() {
+    if (_pollTimer2) {
+      clearInterval(_pollTimer2);
+      _pollTimer2 = null;
+    }
+    if (_countdownTimer) {
+      clearInterval(_countdownTimer);
+      _countdownTimer = null;
+    }
+  }
+  function startTimers() {
+    stopTimers();
+    _countdownTimer = setInterval(() => {
+      if (!_dialog || !_dialog.open) return;
+      let changed = false;
+      for (const sid of Object.keys(_state.activeFlows || {})) {
+        const f = _state.activeFlows[sid];
+        if (f && f.active && f.expiresIn > 0) {
+          f.expiresIn = Math.max(0, f.expiresIn - 1);
+          changed = true;
+        }
+      }
+      if (changed) {
+        _dialog.querySelectorAll("[data-flow-cd]").forEach((el) => {
+          const sid = el.getAttribute("data-flow-cd");
+          const f = (_state.activeFlows || {})[sid];
+          if (f) el.textContent = fmtCountdown(f.expiresIn);
+        });
+      }
+    }, 1e3);
+    _pollTimer2 = setInterval(async () => {
+      if (!_dialog || !_dialog.open || document.hidden) return;
+      const hasRefresh = Boolean(_state.quotaSnap && _state.quotaSnap.refreshing);
+      const hasFlows = Object.keys(_state.activeFlows || {}).length > 0;
+      if (hasRefresh || hasFlows) {
+        await fetchAll({ quiet: true });
+      }
+    }, 2200);
+  }
+  async function fetchAll({ quiet = false } = {}) {
+    try {
+      const [slotsR, quotaR, loginR] = await Promise.all([
+        apiJson("/api/account/slots"),
+        apiJson("/api/quota/accounts"),
+        apiJson("/api/account/login_status")
+      ]);
+      if (slotsR.ok && slotsR.data) {
+        _state.slotsInfo = slotsR.data;
+        store.ACCT_INFO.slotsInfo = slotsR.data;
+        if (!_state.maskInitialized) {
+          _state.maskEmails = Boolean(slotsR.data.maskEmailsDefault);
+          _state.maskInitialized = true;
+        }
+      }
+      if (quotaR.ok && quotaR.data) {
+        _state.quotaSnap = quotaR.data;
+        const groups = [...new Set((quotaR.data.slots || []).flatMap((s) => (s.quotas || []).map((q) => q.group)))];
+        if (groups.length && !groups.includes(_state.group)) {
+          _state.group = groups.find((g) => /gemini/i.test(g)) || groups[0];
+        }
+      }
+      if (loginR.ok && loginR.data) {
+        _state.activeFlows = loginR.data.activeFlows || {};
+        if (_state.subModal && _state.subModal.type === "login") {
+          const targetSid = _state.subModal.slotId;
+          const lr2 = await apiJson("/api/account/login_status?slotId=" + encodeURIComponent(targetSid));
+          if (lr2.ok && lr2.data) {
+            _state.subModal.flow = lr2.data;
+            if (lr2.data.done && !lr2.data.error && !_state.subModal.notifiedDone) {
+              _state.subModal.notifiedDone = true;
+              toast("✅ 槽位 " + targetSid + " 登录完成" + (lr2.data.email ? "：" + lr2.data.email : ""));
+            }
+          }
+        }
+      }
+      if (_state.tab === "audit") {
+        await fetchAudit();
+      }
+      render();
+    } catch (e) {
+      if (!quiet) toast("加载账号中心失败：" + e.message);
+    }
+  }
+  async function fetchAudit() {
+    const r = await apiJson("/api/account/audit?limit=200" + (_state.auditOnlyErrors ? "&errors=1" : ""));
+    if (r.ok && r.data) _state.auditEntries = r.data.entries || [];
+  }
+  function mergeSlotRows() {
+    const slots = _state.slotsInfo && _state.slotsInfo.slots || [];
+    const qById = new Map((_state.quotaSnap && _state.quotaSnap.slots || []).map((x) => [x.id, x]));
+    return slots.map((s) => {
+      const q = qById.get(s.id) || {};
+      return {
+        ...s,
+        quotas: q.quotas || [],
+        quotaStatus: q.status || "unknown",
+        quotaError: q.error || "",
+        tier: q.tier || "",
+        fetchedAt: q.fetchedAt || 0,
+        stale: Boolean(q.stale),
+        manualRetryAfter: q.manualRetryAfter || 0,
+        estimatedAnyReset: Boolean(q.estimatedAnyReset),
+        flow: (_state.activeFlows || {})[s.id] || null
+      };
+    });
+  }
+  async function doSwitchSlot(slotId, { force = false } = {}) {
+    if (_state.busy) return;
+    _state.busy = true;
+    render();
+    try {
+      const { ok, status, data } = await apiJson("/api/account/slots/switch", {
+        method: "POST",
+        body: JSON.stringify({ slotId, force })
+      });
+      if (!ok) {
+        if (status === 409 && data.code === "ACTIVE_WORK_GUARD") {
+          _state.subModal = { type: "active_guard", slotId, activeRuns: data.activeRuns || 1, message: data.error };
+          render();
+          return;
+        }
+        toast("⚠️ " + (data.error || "切换失败 HTTP " + status));
+        return;
+      }
+      _state.subModal = null;
+      if (data.email !== void 0) store.ACCT_INFO.email = data.email || "";
+      if (data.tier) store.TIER = data.tier;
+      if (Array.isArray(data.models) && data.models.length) fillModels(data.models);
+      if (data.slotsInfo) store.ACCT_INFO.slotsInfo = data.slotsInfo;
+      renderAcctCard();
+      toast("✅ 已切换至 " + (data.slotName || slotId) + (data.email ? "（" + data.email + "）" : ""));
+      await fetchAll({ quiet: true });
+    } finally {
+      _state.busy = false;
+      render();
+    }
+  }
+  async function openLoginModal(slotId, { force = false, logoutFirst = false } = {}) {
+    _state.subModal = { type: "login", slotId, loading: true, flow: null, notifiedDone: false };
+    render();
+    const { ok, data } = await apiJson("/api/account/auth", {
+      method: "POST",
+      body: JSON.stringify({ methodId: "oauth-personal", slotId, force, logoutFirst })
+    });
+    if (!ok) {
+      _state.subModal = { type: "login", slotId, loading: false, flow: { error: data.error || "启动登录失败" } };
+      render();
+      return;
+    }
+    _state.subModal = { type: "login", slotId, loading: false, flow: data, notifiedDone: false };
+    if (data.activeFlows) _state.activeFlows = data.activeFlows;
+    render();
+  }
+  async function openRecommendModal(country = "") {
+    _state.subModal = { type: "recommend", loading: true, country, data: null };
+    render();
+    const url = "/api/account/recommend" + (country ? "?country=" + encodeURIComponent(country) : "");
+    const { ok, data } = await apiJson(url);
+    _state.subModal = { type: "recommend", loading: false, country, data: ok ? data : { error: data.error || "推荐查询失败" } };
+    render();
+  }
+  async function doRefreshQuota(slotId) {
+    const { ok, data } = await apiJson("/api/quota/accounts/refresh", {
+      method: "POST",
+      body: JSON.stringify(slotId ? { slot: slotId } : {})
+    });
+    if (!ok) {
+      toast("刷新失败：" + (data.error || "未知错误"));
+      return;
+    }
+    _state.quotaSnap = data;
+    toast(data.refreshing ? "⏳ 已开始只读查询额度（12s 单槽保护）…" : "当前快照仍在冷却期内，无需重复查询");
+    render();
+  }
+  async function doProbeTunnel(slotId) {
+    toast("⏳ 正在探测该槽位 Google 隧道…");
+    const { ok, data } = await apiJson("/api/account/slots/probe_exit", {
+      method: "POST",
+      body: JSON.stringify({ slotId, force: true })
+    });
+    if (!ok) {
+      toast("探测失败：" + (data.error || "未知错误"));
+      return;
+    }
+    const p = data.probe || {};
+    toast(p.ok ? "✅ Google 隧道正常（" + p.latencyMs + "ms）" : "🚨 " + (p.error || "隧道不可达"));
+    await fetchAll({ quiet: true });
+  }
+  function renderTierPill(tier) {
+    const t = String(tier || "").toUpperCase();
+    if (t === "ULTRA") return '<span class="ac-pill ultra">ULTRA</span>';
+    if (t === "PRO") return '<span class="ac-pill pro">PRO</span>';
+    if (t === "FREE") return '<span class="ac-pill dim">FREE</span>';
+    return "";
+  }
+  function renderHero(rows) {
+    const act = rows.find((r) => r.active) || rows[0];
+    if (!act) return "";
+    const lockedC = act.lockedCountry || "US";
+    const tp = act.tunnelProbe;
+    const tunnelBadge = tp ? tp.ok ? '<span class="ac-pill ok">● 隧道 ' + tp.latencyMs + "ms</span>" : '<span class="ac-pill err">● 隧道异常</span>' : '<span class="ac-pill dim">○ 隧道未测</span>';
+    let html = '<div class="ac-hero-slim"><div class="ac-hero-slim-left"><span class="ac-pill ok">● 当前</span><b>' + esc(act.name) + "</b>" + renderTierPill(act.tier) + '<span style="color:var(--acc);word-break:break-all">' + esc(displayEmail(act)) + '</span><span class="ac-pill ' + (lockedC === "JP" ? "jp" : "us") + '">🔒 ' + esc(act.lockedCountryLabel || lockedC) + "</span>" + tunnelBadge + '</div><div class="ac-hero-slim-right"><button type="button" class="ac-btn sm" data-probe="' + esc(act.id) + '">🛰️ 测隧道</button></div></div>';
+    const alert2 = _state.slotsInfo && _state.slotsInfo.activeAlert;
+    if (alert2 && alert2.message) {
+      html += '<div class="ac-danger-bar">' + esc(alert2.message) + "</div>";
+    }
+    return html;
+  }
+  function renderSlotsTab(rows) {
+    const regions = _state.slotsInfo && _state.slotsInfo.regions || [];
+    let filtered = rows.filter((r) => _state.countryFilter === "ALL" || (r.lockedCountry || "US") === _state.countryFilter);
+    if (_state.sortBy === "gemini" || _state.sortBy === "claude") {
+      filtered = [...filtered].sort((a, b) => slotSortScore(b, _state.sortBy) - slotSortScore(a, _state.sortBy));
+    }
+    const refreshing = Boolean(_state.quotaSnap && _state.quotaSnap.refreshing);
+    const toolbar = '<div class="ac-toolbar"><div class="ac-filters">' + ["ALL", "US", "JP"].map((c) => {
+      const lbl = c === "ALL" ? "全部 (" + rows.length + ")" : c === "US" ? "🇺🇸 美国" : "🇯🇵 日本";
+      return '<button type="button" class="ac-btn sm' + (_state.countryFilter === c ? " primary" : "") + '" data-cf="' + c + '">' + lbl + "</button>";
+    }).join("") + '<select id="acSortSel" class="ac-select"><option value="default"' + (_state.sortBy === "default" ? " selected" : "") + '>默认顺序</option><option value="gemini"' + (_state.sortBy === "gemini" ? " selected" : "") + '>按 Gemini 余量↓</option><option value="claude"' + (_state.sortBy === "claude" ? " selected" : "") + '>按 Claude 余量↓</option></select></div><div class="ac-filters"><button type="button" class="ac-btn sm' + (_state.view === "grid" ? " primary" : "") + '" data-view="grid">⊞ 网格</button><button type="button" class="ac-btn sm' + (_state.view === "list" ? " primary" : "") + '" data-view="list">☰ 列表</button><button type="button" class="ac-btn sm" id="acRefreshAll"' + (refreshing ? " disabled" : "") + ">" + (refreshing ? "⏳ 刷新中…" : "🔄 刷新全部") + "</button></div></div>";
+    const cards = filtered.map((s) => {
+      const lockedC = s.lockedCountry || "US";
+      const hasAlert = Boolean(s.countryAlert && s.countryAlert.message);
+      const cls = ["ac-card"];
+      if (s.active) cls.push("active");
+      if (hasAlert) cls.push("alert");
+      if (s.disabled) cls.push("disabled");
+      if (s.flow && s.flow.active) cls.push("logging");
+      const regOpts = regions.map((r) => {
+        const mismatch = r.country && r.country !== lockedC;
+        return '<option value="' + esc(r.id) + '"' + (s.region === r.id ? " selected" : "") + (mismatch ? " disabled" : "") + ">" + esc(mismatch ? "⛔ [跨国禁止] " + r.label : r.label) + "</option>";
+      }).join("");
+      let statusPill = s.active ? '<span class="ac-pill ok">● 使用中</span>' : s.disabled ? '<span class="ac-pill dim">已禁用</span>' : !s.loggedIn ? '<span class="ac-pill dim">空槽</span>' : s.health === "forbidden" ? '<span class="ac-pill err">403受限</span>' : s.health === "verify_required" ? '<span class="ac-pill warn">需验证</span>' : '<span class="ac-pill ok">就绪</span>';
+      const flowBanner = s.flow && s.flow.active ? '<div style="background:rgba(255,180,84,.14);border:1px solid rgba(255,180,84,.45);border-radius:9px;padding:6px 9px;font-size:11.5px;display:flex;align-items:center;justify-content:space-between;gap:6px"><span>⏳ 绑号会话 #' + esc(s.flow.runId) + ' · 剩余 <b data-flow-cd="' + esc(s.id) + '">' + fmtCountdown(s.flow.expiresIn) + '</b></span><button type="button" class="ac-btn sm primary" data-bind="' + esc(s.id) + '">继续提交</button></div>' : "";
+      const menuOpen = _state.openMenuSlotId === s.id;
+      const menuItems = [
+        s.loggedIn ? '<button type="button" class="ac-menu-item" data-bind="' + esc(s.id) + '">🔑 ' + (s.active ? "换号 / 重登" : "后台换号") + "</button>" : "",
+        '<button type="button" class="ac-menu-item" data-probe="' + esc(s.id) + '">🛰️ 探测 Google 隧道</button>',
+        '<button type="button" class="ac-menu-item" data-note="' + esc(s.id) + '">📝 编辑备注</button>',
+        !s.loggedIn ? "" : '<button type="button" class="ac-menu-item" data-import-tok="' + esc(s.id) + '">📥 覆盖导入凭证</button>',
+        !s.active ? '<button type="button" class="ac-menu-item" data-toggle-dis="' + esc(s.id) + '">' + (s.disabled ? "✅ 启用槽位" : "⏸️ 禁用槽位") + "</button>" : "",
+        !s.active && s.id !== "slot-1" ? '<button type="button" class="ac-menu-item danger" data-del="' + esc(s.id) + '">🗑️ 移除槽位</button>' : ""
+      ].filter(Boolean).join("");
+      const moreMenu = '<div class="ac-menu-wrap"><button type="button" class="ac-btn sm" data-menu-toggle="' + esc(s.id) + '" aria-label="更多操作">⋯</button>' + (menuOpen ? '<div class="ac-menu-pop">' + menuItems + "</div>" : "") + "</div>";
+      const footBtns = s.active ? '<button type="button" class="ac-btn sm" data-bind="' + esc(s.id) + '">🔑 换号</button><button type="button" class="ac-btn sm" data-refresh="' + esc(s.id) + '"' + (!s.loggedIn ? " disabled" : "") + ">🔄 刷新</button>" + moreMenu : s.loggedIn ? '<button type="button" class="ac-btn sm primary" data-switch="' + esc(s.id) + '"' + (_state.busy ? " disabled" : "") + '>切换</button><button type="button" class="ac-btn sm" data-refresh="' + esc(s.id) + '">🔄 刷新</button>' + moreMenu : '<button type="button" class="ac-btn sm primary" data-bind="' + esc(s.id) + '">🔑 后台绑号</button><button type="button" class="ac-btn sm" data-import-tok="' + esc(s.id) + '">📥 导入</button>' + moreMenu;
+      return '<section class="' + cls.join(" ") + '" data-slot="' + esc(s.id) + '"><div class="ac-card-head"><div class="ac-card-name">' + esc(s.name) + '</div><div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end">' + renderTierPill(s.tier) + statusPill + '<span class="ac-pill ' + (lockedC === "JP" ? "jp" : "us") + '">🔒 ' + esc(lockedC) + '</span></div></div><div class="ac-card-email">📧 ' + esc(displayEmail(s)) + '</div><div class="ac-card-note"><span>ID:' + esc(s.installationIdShort || "----") + "</span>" + (s.note ? "<span>· " + esc(s.note) + "</span>" : "") + (s.fetchedAt ? "<span>· " + esc(fmtTime2(s.fetchedAt)) + "</span>" : "") + "</div>" + flowBanner + (hasAlert ? '<div style="font-size:11.5px;color:#fca5a5;font-weight:600">' + esc(s.countryAlert.message) + "</div>" : "") + renderFourRings(s.quotas, true) + (s.quotaError ? '<div style="font-size:11px;color:var(--warn)">⚠️ ' + esc(s.quotaError) + "</div>" : "") + '<select class="ac-select ac-reg-sel" data-slot="' + esc(s.id) + '" style="width:100%">' + regOpts + '</select><div class="ac-card-foot">' + footBtns + "</div></section>";
+    }).join("");
+    return toolbar + '<div class="ac-grid' + (_state.view === "list" ? " list" : "") + '">' + cards + "</div>";
+  }
+  function renderAuditTab() {
+    const bar = '<div class="ac-toolbar"><div class="ac-filters"><label style="display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer"><input type="checkbox" id="acAuditErrOnly"' + (_state.auditOnlyErrors ? " checked" : "") + '> 仅看异常/拦截</label></div><button type="button" class="ac-btn sm" id="acAuditReload">🔄 刷新日志</button></div>';
+    if (!_state.auditEntries.length) {
+      return bar + '<div style="padding:28px;text-align:center;color:var(--dim)">暂无审计日志记录（切号、后台绑号、出口拦截与导入操作都会自动脱敏记录）</div>';
+    }
+    const rows = _state.auditEntries.map((e) => {
+      const st = String(e.status || "ok").toLowerCase();
+      const pillCls = st === "ok" ? "ok" : st === "warn" ? "warn" : "err";
+      return '<div class="ac-audit-row"><div style="min-width:0;flex:1"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span class="ac-pill ' + pillCls + '">' + esc(e.event) + "</span>" + (e.slotId ? '<span class="ac-pill dim">' + esc(e.slotId) + "</span>" : "") + (e.maskedEmail ? '<span style="color:var(--acc)">' + esc(e.maskedEmail) + "</span>" : "") + (e.durationMs ? '<span style="color:var(--dim2);font-size:11px">' + e.durationMs + "ms</span>" : "") + '</div><div style="margin-top:4px;color:var(--txt);line-height:1.45">' + esc(e.detail || "") + '</div></div><div style="font-size:11.5px;color:var(--dim2);white-space:nowrap">' + esc(fmtTime2(e.ts)) + "</div></div>";
+    }).join("");
+    return bar + '<div class="ac-audit-list">' + rows + "</div>";
+  }
+  function renderPolicyTab() {
+    const si = _state.slotsInfo || {};
+    return '<div class="ac-policy-grid"><div class="ac-panel"><h3>🛡️ 切号与防封策略</h3><div class="ac-row"><span>切号防连点冷却（秒）</span><input type="number" id="acPolCooldown" class="ac-input" min="0" max="600" value="' + esc(si.cooldownSec ?? 60) + '" style="width:90px"></div><div class="ac-row"><span>低额度推荐阈值（%）</span><input type="number" id="acPolThresh" class="ac-input" min="1" max="50" value="' + esc(si.lowQuotaThreshold ?? 10) + '" style="width:90px"></div><label class="ac-row" style="cursor:pointer"><span>切号前活跃任务护栏（防中断生成）</span><input type="checkbox" id="acPolGuard"' + (si.activeWorkGuard !== false ? " checked" : "") + '></label><label class="ac-row" style="cursor:pointer"><span>默认脱敏显示邮箱</span><input type="checkbox" id="acPolMask"' + (si.maskEmailsDefault ? " checked" : "") + '></label><button type="button" class="ac-btn primary" id="acPolSave">保存策略</button></div><div class="ac-panel"><h3>🔐 AES-256-GCM 加密金库备份</h3><div style="font-size:12px;color:var(--dim);line-height:1.5">使用你设置的临时口令（PBKDF2-SHA256 + AES-256-GCM）导出或恢复全部槽位凭证与国家锁配置，跨设备迁移零损失。</div><input type="password" id="acVaultPass" class="ac-input" placeholder="设置/输入加密口令（至少 6 位）"><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="ac-btn primary" id="acVaultExport" style="flex:1">📤 导出加密金库 (.agvault.json)</button><button type="button" class="ac-btn" id="acVaultImportBtn" style="flex:1">📥 导入加密金库</button></div><textarea id="acVaultRaw" class="ac-textarea" rows="4" placeholder="导入时粘贴 .agvault.json 全文（提交后立即清空）"></textarea></div></div>';
+  }
+  function renderSubModal() {
+    const m = _state.subModal;
+    if (!m) return "";
+    if (m.type === "login") {
+      const f = m.flow || {};
+      const actId = _state.slotsInfo && _state.slotsInfo.activeSlot || "";
+      const isBg = Boolean(actId && m.slotId !== actId);
+      const slotObj = (_state.slotsInfo && _state.slotsInfo.slots || []).find((x) => x.id === m.slotId) || { id: m.slotId, name: m.slotId };
+      let body = "";
+      if (m.loading) {
+        body = '<div style="padding:18px;text-align:center;color:var(--dim)">⏳ 正在为 <b>' + esc(slotObj.name) + "</b> 启动独立 OAuth 登录进程…</div>";
+      } else if (f.done && !f.error) {
+        const dups = Array.isArray(f.duplicateSlots) && f.duplicateSlots.length ? '<div class="ac-danger-bar" style="margin-top:8px">⚠️ 注意：该邮箱已存在于 ' + esc(f.duplicateSlots.map((d) => d.id).join(", ")) + "。</div>" : "";
+        body = '<div style="padding:14px;background:rgba(53,210,154,.12);border:1px solid var(--ok);border-radius:12px;color:var(--ok);font-weight:600">✅ 登录绑定成功！' + (f.email ? " 账号：" + esc(f.email) : "") + (isBg ? "（后台零打断，当前聊天未受影响）" : "") + "</div>" + dups + '<button type="button" class="ac-btn primary" id="acSubClose">完成并返回</button>';
+      } else if (f.authUrl) {
+        const gUrl = gateUrlFor(f.authUrl, f.runId, m.slotId);
+        body = '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;background:var(--bg3);padding:9px 11px;border-radius:10px"><span>批次 <b>#' + esc(f.runId) + '</b> · 剩余 <b data-flow-cd="' + esc(m.slotId) + '">' + fmtCountdown(f.expiresIn || 540) + "</b>" + (f.reused ? ' · <span style="color:var(--ok)">已自动复用原会话，PKCE未作废</span>' : "") + '</span><span class="ac-pill ' + (isBg ? "ok" : "warn") + '">' + (isBg ? "后台零打断" : "当前活跃槽位") + '</span></div><div class="ac-two-col"><div class="ac-step-box"><b>🕵️ 通道一：无痕窗口（推荐）</b><div style="color:var(--dim)">避开浏览器 7 账号上限，复制链接到无痕/私密窗口打开登录。</div><button type="button" class="ac-btn primary" id="acLoginCopyUrl">📋 复制授权链接</button></div><div class="ac-step-box"><b>📱 通道二：独立登录页 / 扫码</b><div style="color:var(--dim)">支持手机扫码或直接在无痕窗口打开独立登录页。</div><a class="ac-btn" href="' + esc(gUrl) + '" target="_blank" rel="noopener" style="text-decoration:none">🪟 打开独立登录页 →</a></div></div><div class="ac-step-box"><b>第 2 步：粘贴 Google 返回的 4/0A... 授权码（或完整回调网址）</b><div style="display:flex;gap:7px;flex-wrap:wrap"><input type="text" id="acLoginCodeInp" class="ac-input" style="flex:1;min-width:180px" placeholder="粘贴 4/0A... 授权码"><button type="button" class="ac-btn primary" id="acLoginSubmit">确认绑定</button></div><div id="acLoginMsg" style="font-size:12px;color:var(--dim)">' + (f.error ? "⚠️ " + esc(f.error) : "刷新页面或关闭弹窗不会作废本批链接。") + '</div></div><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button type="button" class="ac-btn sm" id="acLoginRegen">🔄 作废旧链接并重生成</button><button type="button" class="ac-btn sm danger" id="acLoginCancel">取消本次登录</button></div>';
+      } else {
+        body = '<div class="ac-danger-bar">❌ ' + esc(f.error || "未能获取授权链接") + '</div><div style="display:flex;gap:8px"><button type="button" class="ac-btn primary" id="acLoginRegen">🔄 重试生成</button><button type="button" class="ac-btn" id="acSubClose">关闭</button></div>';
+      }
+      return '<div class="ac-sub-backdrop"><div class="ac-sub-card"><div class="ac-sub-head"><h3>🔑 绑定账号 · ' + esc(slotObj.name) + '</h3><button type="button" class="ac-btn sm" id="acSubClose">✕</button></div>' + body + "</div></div>";
+    }
+    if (m.type === "recommend") {
+      const d = m.data || {};
+      const rec = d.recommended;
+      const cur = d.current;
+      let body = "";
+      if (m.loading) {
+        body = '<div style="padding:18px;text-align:center;color:var(--dim)">⏳ 正在按双窗口周熔断 + 本地重置推算筛选最佳备用号…</div>';
+      } else if (d.error) {
+        body = '<div class="ac-danger-bar">' + esc(d.error) + "</div>";
+      } else {
+        const cfBar = '<div style="display:flex;gap:6px;flex-wrap:wrap">' + [["", "全部国家"], ["US", "仅限 🇺🇸 美国"], ["JP", "仅限 🇯🇵 日本"]].map(
+          ([v, l]) => '<button type="button" class="ac-btn sm' + (m.country === v ? " primary" : "") + '" data-rec-cf="' + v + '">' + l + "</button>"
+        ).join("") + "</div>";
+        const cmp = rec ? '<div class="ac-two-col"><div class="ac-step-box"><b>当前使用</b><div>' + esc(cur ? cur.name : "—") + '</div><div style="color:var(--dim)">5h: ' + (cur && cur.fiveHourPct != null ? cur.fiveHourPct + "%" : "—") + " · 周: " + (cur && cur.weeklyPct != null ? cur.weeklyPct + "%" : "—") + '</div></div><div class="ac-step-box" style="border-color:var(--ok)"><b style="color:var(--ok)">⚡ 推荐目标</b><div>' + esc(rec.name) + ' <span class="ac-pill ' + (rec.lockedCountry === "JP" ? "jp" : "us") + '">🔒 ' + esc(rec.lockedCountry) + '</span></div><div style="color:var(--acc)">' + esc(_state.maskEmails ? rec.maskedEmail || rec.email : rec.email) + '</div><div style="color:var(--dim)">' + esc(rec.reason) + "</div></div></div>" + (d.cooldownLeft > 0 ? '<div style="font-size:12px;color:var(--warn)">⏳ 防连点冷却剩余 ' + d.cooldownLeft + "s（可等待后切换）</div>" : "") + '<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ac-btn" id="acSubClose">取消</button><button type="button" class="ac-btn primary" id="acRecConfirm" data-sid="' + esc(rec.id) + '">确认切换到 ' + esc(rec.name) + "</button></div>" : '<div style="padding:16px;color:var(--dim)">当前筛选条件下暂无更优的可用备用号（可能均未登录、已禁用、出口阻断或周额度触底）。</div>';
+        body = cfBar + cmp;
+      }
+      return '<div class="ac-sub-backdrop"><div class="ac-sub-card"><div class="ac-sub-head"><h3>⚡ 智能推荐最佳备用号</h3><button type="button" class="ac-btn sm" id="acSubClose">✕</button></div>' + body + "</div></div>";
+    }
+    if (m.type === "active_guard") {
+      return '<div class="ac-sub-backdrop"><div class="ac-sub-card"><div class="ac-sub-head"><h3>🛡️ 活跃任务护栏拦截</h3><button type="button" class="ac-btn sm" id="acSubClose">✕</button></div><div class="ac-danger-bar">' + esc(m.message || "检测到正在运行中的对话，切号将中断当前生成。") + '</div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ac-btn primary" id="acSubClose">取消，等任务跑完</button><button type="button" class="ac-btn danger" id="acForceSwitch" data-sid="' + esc(m.slotId) + '">仍要强制切换（记审计日志）</button></div></div></div>';
+    }
+    if (m.type === "import_token") {
+      const slotObj = (_state.slotsInfo && _state.slotsInfo.slots || []).find((x) => x.id === m.slotId) || { id: m.slotId, name: m.slotId, lockedCountry: "US" };
+      return '<div class="ac-sub-backdrop"><div class="ac-sub-card"><div class="ac-sub-head"><h3>📥 直接导入原生 OAuth 凭证 · ' + esc(slotObj.name) + '</h3><button type="button" class="ac-btn sm" id="acSubClose">✕</button></div><div style="font-size:12px;color:var(--warn);line-height:1.5">⚠️ 防封提醒：请确保导入账号的归属国家与目标槽位国家锁（<b>🔒 ' + esc(slotObj.lockedCountry) + `</b>）一致，且原设备已停用该号。凭证以 <code>0600</code> 写入，绝不入日志。</div><textarea id="acTokJsonInp" class="ac-textarea" rows="6" placeholder='粘贴 antigravity-oauth-token JSON（需含 token.refresh_token）'></textarea><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ac-btn" id="acSubClose">取消</button><button type="button" class="ac-btn primary" id="acTokSubmit" data-sid="` + esc(m.slotId) + '">写入凭证（零打断）</button></div></div></div>';
+    }
+    if (m.type === "create") {
+      return '<div class="ac-sub-backdrop"><div class="ac-sub-card"><div class="ac-sub-head"><h3>+ 新增独立指纹槽位</h3><button type="button" class="ac-btn sm" id="acSubClose">✕</button></div><div class="ac-step-box"><label>永久国家硬锁（创建后不可跨国修改）</label><select id="acNewCountry" class="ac-select"><option value="US">🇺🇸 美国（锁定美国出口）</option><option value="JP">🇯🇵 日本（锁定日本出口）</option></select><input type="text" id="acNewName" class="ac-input" placeholder="槽位名称（可选，如：日本主力 C）"><input type="text" id="acNewNote" class="ac-input" placeholder="备注（可选，如：写代码专用）"></div><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="ac-btn" id="acSubClose">取消</button><button type="button" class="ac-btn primary" id="acCreateSubmit">创建并立即后台绑号</button></div></div></div>';
+    }
+    return "";
+  }
+  function bindEvents() {
+    if (!_dialog) return;
+    const q = (sel2) => _dialog.querySelector(sel2);
+    const qa = (sel2) => _dialog.querySelectorAll(sel2);
+    if (q("#acClose")) q("#acClose").onclick = () => _dialog.close();
+    if (q("#acMaskToggle")) q("#acMaskToggle").onclick = () => {
+      _state.maskEmails = !_state.maskEmails;
+      render();
+    };
+    if (q("#acRecommendBtn")) q("#acRecommendBtn").onclick = () => openRecommendModal("");
+    if (q("#acNewSlotBtn")) q("#acNewSlotBtn").onclick = () => {
+      _state.subModal = { type: "create" };
+      render();
+    };
+    qa("[data-tab]").forEach((b) => {
+      b.onclick = async () => {
+        _state.tab = b.getAttribute("data-tab");
+        if (_state.tab === "audit") await fetchAudit();
+        render();
+      };
+    });
+    qa("[data-cf]").forEach((b) => {
+      b.onclick = () => {
+        _state.countryFilter = b.getAttribute("data-cf");
+        render();
+      };
+    });
+    qa("[data-view]").forEach((b) => {
+      b.onclick = () => {
+        _state.view = b.getAttribute("data-view");
+        render();
+      };
+    });
+    if (q("#acSortSel")) q("#acSortSel").onchange = (e) => {
+      _state.sortBy = e.target.value;
+      render();
+    };
+    qa("[data-menu-toggle]").forEach((b) => {
+      b.onclick = (e) => {
+        e.stopPropagation();
+        const sid = b.getAttribute("data-menu-toggle");
+        _state.openMenuSlotId = _state.openMenuSlotId === sid ? "" : sid;
+        render();
+      };
+    });
+    if (_state.openMenuSlotId) {
+      const sc = q(".ac-scroll");
+      if (sc) sc.onclick = (e) => {
+        if (!e.target.closest(".ac-menu-wrap")) {
+          _state.openMenuSlotId = "";
+          render();
+        }
+      };
+    }
+    if (q("#acRefreshAll")) q("#acRefreshAll").onclick = () => doRefreshQuota(null);
+    qa("[data-refresh]").forEach((b) => {
+      b.onclick = () => doRefreshQuota(b.getAttribute("data-refresh"));
+    });
+    qa("[data-probe]").forEach((b) => {
+      b.onclick = () => doProbeTunnel(b.getAttribute("data-probe"));
+    });
+    qa("[data-switch]").forEach((b) => {
+      b.onclick = () => doSwitchSlot(b.getAttribute("data-switch"));
+    });
+    qa("[data-bind]").forEach((b) => {
+      b.onclick = () => openLoginModal(b.getAttribute("data-bind"));
+    });
+    qa("[data-import-tok]").forEach((b) => {
+      b.onclick = () => {
+        _state.subModal = { type: "import_token", slotId: b.getAttribute("data-import-tok") };
+        render();
+      };
+    });
+    qa("[data-toggle-dis]").forEach((b) => {
+      b.onclick = async () => {
+        const sid = b.getAttribute("data-toggle-dis");
+        const cur = (_state.slotsInfo && _state.slotsInfo.slots || []).find((x) => x.id === sid);
+        const { ok, data } = await apiJson("/api/account/slots/config", {
+          method: "POST",
+          body: JSON.stringify({ slotId: sid, disabled: !(cur && cur.disabled) })
+        });
+        if (!ok) return toast("操作失败：" + (data.error || ""));
+        toast(cur && cur.disabled ? "✅ 已启用槽位" : "✅ 已禁用槽位（推荐切号将自动跳过）");
+        await fetchAll({ quiet: true });
+      };
+    });
+    qa("[data-note]").forEach((b) => {
+      b.onclick = async () => {
+        const sid = b.getAttribute("data-note");
+        const cur = (_state.slotsInfo && _state.slotsInfo.slots || []).find((x) => x.id === sid);
+        const next = window.prompt("编辑槽位备注（最多 64 字，留空清除）：", cur && cur.note || "");
+        if (next === null) return;
+        const { ok, data } = await apiJson("/api/account/slots/config", {
+          method: "POST",
+          body: JSON.stringify({ slotId: sid, note: next.trim() })
+        });
+        if (!ok) return toast("保存备注失败：" + (data.error || ""));
+        toast("✅ 备注已更新");
+        await fetchAll({ quiet: true });
+      };
+    });
+    qa("[data-del]").forEach((b) => {
+      b.onclick = async () => {
+        const sid = b.getAttribute("data-del");
+        if (!window.confirm("确认移除槽位 " + sid + "？（仅移除槽位列表项，不会误删底层 OAuth 目录）")) return;
+        const { ok, data } = await apiJson("/api/account/slots/delete", {
+          method: "POST",
+          body: JSON.stringify({ slotId: sid })
+        });
+        if (!ok) return toast("删除失败：" + (data.error || ""));
+        toast("✅ 槽位已移除");
+        await fetchAll({ quiet: true });
+      };
+    });
+    qa(".ac-reg-sel").forEach((sel2) => {
+      sel2.onchange = async () => {
+        const sid = sel2.getAttribute("data-slot");
+        const { ok, data } = await apiJson("/api/account/slots/config", {
+          method: "POST",
+          body: JSON.stringify({ slotId: sid, region: sel2.value })
+        });
+        if (!ok) {
+          toast("🚨 " + (data.error || "修改出口失败"));
+        } else {
+          toast("✅ 出口节点已更新");
+        }
+        await fetchAll({ quiet: true });
+      };
+    });
+    if (q("#acAuditErrOnly")) q("#acAuditErrOnly").onchange = async (e) => {
+      _state.auditOnlyErrors = e.target.checked;
+      await fetchAudit();
+      render();
+    };
+    if (q("#acAuditReload")) q("#acAuditReload").onclick = async () => {
+      await fetchAudit();
+      render();
+    };
+    if (q("#acPolSave")) q("#acPolSave").onclick = async () => {
+      const policy = {
+        cooldownSec: Number(q("#acPolCooldown").value || 60),
+        lowQuotaThreshold: Number(q("#acPolThresh").value || 10),
+        activeWorkGuard: Boolean(q("#acPolGuard").checked),
+        maskEmailsDefault: Boolean(q("#acPolMask").checked)
+      };
+      const { ok, data } = await apiJson("/api/account/slots/config", {
+        method: "POST",
+        body: JSON.stringify({ policy })
+      });
+      if (!ok) return toast("保存失败：" + (data.error || ""));
+      _state.maskEmails = policy.maskEmailsDefault;
+      toast("✅ 多账号策略已保存");
+      await fetchAll({ quiet: true });
+    };
+    if (q("#acVaultExport")) q("#acVaultExport").onclick = async () => {
+      const pass = (q("#acVaultPass").value || "").trim();
+      if (pass.length < 6) return toast("请先输入至少 6 位加密口令");
+      const { ok, data } = await apiJson("/api/account/vault/export", {
+        method: "POST",
+        body: JSON.stringify({ passphrase: pass })
+      });
+      if (!ok) return toast("导出失败：" + (data.error || ""));
+      const blob = new Blob([JSON.stringify(data.vault, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "antigravity-vault-" + (/* @__PURE__ */ new Date()).toISOString().slice(0, 10) + ".agvault.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2e3);
+      q("#acVaultPass").value = "";
+      toast("✅ 已导出 AES-256-GCM 加密金库（" + data.vault.slotCount + " 个槽位）");
+    };
+    if (q("#acVaultImportBtn")) q("#acVaultImportBtn").onclick = async () => {
+      const pass = (q("#acVaultPass").value || "").trim();
+      const raw = (q("#acVaultRaw").value || "").trim();
+      if (pass.length < 6 || !raw) return toast("请输入解密口令并粘贴加密包 JSON");
+      const { ok, data } = await apiJson("/api/account/vault/import", {
+        method: "POST",
+        body: JSON.stringify({ passphrase: pass, raw })
+      });
+      q("#acVaultPass").value = "";
+      q("#acVaultRaw").value = "";
+      if (!ok) return toast("导入失败：" + (data.error || ""));
+      toast("✅ 导入成功 " + (data.imported || []).length + " 个，跳过 " + (data.skipped || []).length + " 个");
+      await fetchAll({ quiet: true });
+    };
+    qa("#acSubClose").forEach((b) => {
+      b.onclick = () => {
+        _state.subModal = null;
+        render();
+      };
+    });
+    if (q("#acLoginCopyUrl") && _state.subModal && _state.subModal.flow) {
+      q("#acLoginCopyUrl").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(_state.subModal.flow.authUrl);
+          toast("✅ 已复制授权链接！请打开无痕窗口粘贴登录");
+        } catch (_) {
+          window.prompt("请手动复制授权链接：", _state.subModal.flow.authUrl);
+        }
+      };
+    }
+    if (q("#acLoginSubmit") && _state.subModal) {
+      q("#acLoginSubmit").onclick = async () => {
+        const inp2 = (q("#acLoginCodeInp").value || "").trim();
+        if (!inp2) return toast("请先粘贴 4/0A... 授权码");
+        const m = _state.subModal;
+        const btn = q("#acLoginSubmit");
+        btn.disabled = true;
+        btn.textContent = "校验中…";
+        const { ok, data } = await apiJson("/api/account/callback", {
+          method: "POST",
+          body: JSON.stringify({ input: inp2, slotId: m.slotId, runId: m.flow && m.flow.runId || 0 })
+        });
+        if (!ok) {
+          btn.disabled = false;
+          btn.textContent = "确认绑定";
+          if (q("#acLoginMsg")) q("#acLoginMsg").textContent = "❌ " + (data.error || "提交失败");
+          return;
+        }
+        _state.subModal.flow = data;
+        if (data.done && !data.error) {
+          toast("✅ 绑定成功" + (data.email ? "：" + data.email : ""));
+          await fetchAll({ quiet: true });
+        }
+        render();
+      };
+    }
+    if (q("#acLoginRegen") && _state.subModal) {
+      q("#acLoginRegen").onclick = () => {
+        if (!window.confirm("确认作废当前批次链接并重新生成？旧链接拿到的授权码将立即失效。")) return;
+        openLoginModal(_state.subModal.slotId, { force: true });
+      };
+    }
+    if (q("#acLoginCancel") && _state.subModal) {
+      q("#acLoginCancel").onclick = async () => {
+        await apiJson("/api/account/login_cancel", {
+          method: "POST",
+          body: JSON.stringify({ slotId: _state.subModal.slotId })
+        });
+        _state.subModal = null;
+        toast("已取消该槽位登录会话");
+        await fetchAll({ quiet: true });
+      };
+    }
+    qa("[data-rec-cf]").forEach((b) => {
+      b.onclick = () => openRecommendModal(b.getAttribute("data-rec-cf"));
+    });
+    if (q("#acRecConfirm")) q("#acRecConfirm").onclick = () => doSwitchSlot(q("#acRecConfirm").getAttribute("data-sid"));
+    if (q("#acForceSwitch")) q("#acForceSwitch").onclick = () => doSwitchSlot(q("#acForceSwitch").getAttribute("data-sid"), { force: true });
+    if (q("#acTokSubmit")) q("#acTokSubmit").onclick = async () => {
+      const sid = q("#acTokSubmit").getAttribute("data-sid");
+      const raw = (q("#acTokJsonInp").value || "").trim();
+      if (!raw) return toast("请粘贴凭证 JSON");
+      let res = await apiJson("/api/account/slots/import_token", {
+        method: "POST",
+        body: JSON.stringify({ slotId: sid, raw })
+      });
+      if (!res.ok && res.status === 409 && res.data.code === "DUPLICATE_EMAIL") {
+        if (!window.confirm(res.data.error + "\n\n仍要继续导入吗？")) return;
+        res = await apiJson("/api/account/slots/import_token", {
+          method: "POST",
+          body: JSON.stringify({ slotId: sid, raw, allowDuplicate: true })
+        });
+      }
+      q("#acTokJsonInp").value = "";
+      if (!res.ok) return toast("❌ " + (res.data.error || "导入失败"));
+      _state.subModal = null;
+      toast("✅ 凭证导入成功" + (res.data.email ? "（" + res.data.email + "）" : ""));
+      await fetchAll({ quiet: true });
+    };
+    if (q("#acCreateSubmit")) q("#acCreateSubmit").onclick = async () => {
+      const lockedCountry = q("#acNewCountry").value || "US";
+      const name = (q("#acNewName").value || "").trim();
+      const note = (q("#acNewNote").value || "").trim();
+      const { ok, data } = await apiJson("/api/account/slots/create", {
+        method: "POST",
+        body: JSON.stringify({ lockedCountry, name, note })
+      });
+      if (!ok) return toast("创建失败：" + (data.error || ""));
+      toast("✅ 已创建 " + data.slotId + "，正在启动后台绑号…");
+      await fetchAll({ quiet: true });
+      openLoginModal(data.slotId);
+    };
+  }
+  function render() {
+    if (!_dialog) return;
+    const rows = mergeSlotRows();
+    const maxSlots = _state.slotsInfo && _state.slotsInfo.maxSlots || 12;
+    const activeFlowCount = Object.keys(_state.activeFlows || {}).length;
+    let tabBody = "";
+    if (_state.tab === "slots") tabBody = renderSlotsTab(rows);
+    else if (_state.tab === "audit") tabBody = renderAuditTab();
+    else tabBody = renderPolicyTab();
+    _dialog.innerHTML = '<div class="ac-head"><h2>🛡️ 账号与配额中心' + (activeFlowCount ? ' <span class="ac-pill warn">' + activeFlowCount + " 个绑号中</span>" : "") + '</h2><div class="ac-head-actions"><button type="button" class="ac-btn sm" id="acMaskToggle">' + (_state.maskEmails ? "🙈 已脱敏" : "👁️ 显示完整") + '</button><button type="button" class="ac-btn sm primary" id="acRecommendBtn">⚡ 切到最佳备用号</button><button type="button" class="ac-btn sm" id="acNewSlotBtn">+ 新增槽位</button><button type="button" class="ac-btn sm" id="acClose">关闭</button></div></div><div class="ac-scroll">' + renderHero(rows) + '<div class="ac-tabs"><button type="button" class="ac-tab' + (_state.tab === "slots" ? " on" : "") + '" data-tab="slots">账号槽位 (' + rows.length + "/" + maxSlots + ')</button><button type="button" class="ac-tab' + (_state.tab === "audit" ? " on" : "") + '" data-tab="audit">📋 审计日志</button><button type="button" class="ac-tab' + (_state.tab === "policy" ? " on" : "") + '" data-tab="policy">⚙️ 策略与金库</button></div>' + tabBody + "</div>" + renderSubModal();
+    bindEvents();
+  }
+  function openAccountCenter(opts = {}) {
+    injectStyles();
+    if (!_dialog) {
+      _dialog = document.createElement("dialog");
+      _dialog.id = "accountCenterDialog";
+      _dialog.setAttribute("aria-label", "账号与配额中心");
+      _dialog.addEventListener("click", (e) => {
+        if (e.target === _dialog) _dialog.close();
+      });
+      _dialog.addEventListener("close", () => {
+        stopTimers();
+        _state.subModal = null;
+      });
+      document.body.appendChild(_dialog);
+    }
+    if (opts.tab) _state.tab = opts.tab;
+    if (!_dialog.open) {
+      _dialog.showModal();
+    }
+    render();
+    startTimers();
+    fetchAll();
+  }
+  function initAccountCenter() {
+    if (typeof window !== "undefined") {
+      window.openAccountCenter = openAccountCenter;
+    }
+    const btn = document.getElementById("accountCenterBtn");
+    if (btn) btn.onclick = () => openAccountCenter();
+  }
+
   // frontend/src/boot.js
   var _controllersReady = false;
   var _bootPromise = null;
@@ -14114,6 +15946,7 @@
     initCouncilRoom();
     initProvidersModal();
     initSettings();
+    initAccountCenter();
     mountStudioUI();
     applyChromeIcons();
     initUiLangToggle();

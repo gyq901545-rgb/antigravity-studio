@@ -764,6 +764,14 @@ input[type=range]{width:130px;accent-color:var(--acc)}
   if (qs.get('t')){ localStorage.setItem('atok', qs.get('t'));
     history.replaceState({}, '', location.pathname); }
 
+  // 独立登录页 URL：凭据只放 # 片段，不进服务器访问日志
+  function gateHref(u, rid){
+    const base = window.__AGY_BASE__ || '';
+    let href = base + '/static/oauth-gate.html?u=' + encodeURIComponent(u || '') + '&rid=' + encodeURIComponent(rid || 0);
+    if (TOKEN) href += '#t=' + encodeURIComponent(TOKEN);
+    return href;
+  }
+
   const $ = id => document.getElementById(id);
   const log = $('log'), inp = $('inp'), sendBtn = $('send'), stopBtn = $('stop');
   const sel = $('model'), dot = $('dot'), sessList = $('sessList');
@@ -3822,6 +3830,8 @@ input[type=range]{width:130px;accent-color:var(--acc)}
       '</select>' +
       '<button class="btn ghost sm" id="acctAuthBtn" style="width:auto">🔑 重新登录</button>' +
       '</div>' +
+      '<a href="' + esc(gateHref('', 0)) + '" target="_blank" rel="noopener" class="btn sm" style="display:block;text-align:center;text-decoration:none;background:var(--acc);border-color:var(--acc);color:#fff">🪟 独立登录页 · 换号 / 账号已满 8 个用这里 →</a>' +
+      '<div style="font-size:11.5px;color:var(--dim2);line-height:1.5">独立页面，可把链接复制到无痕/私密窗口打开；页里没有现成链接时会自动向面板申请一条新的，不受本机已满的 Google 账号列表影响。</div>' +
       (loginErr ? (
         '<div style="background:rgba(255,95,109,.1);border:1px solid var(--err);border-radius:10px;padding:9px 11px;font-size:12px;display:flex;flex-direction:column;gap:7px">' +
         '<div style="color:var(--err);line-height:1.5">⚠️ 上次登录未成功：' + esc(loginErr) + '</div>' +
@@ -3836,7 +3846,8 @@ input[type=range]{width:130px;accent-color:var(--acc)}
         '<a href="' + esc(ACCT_INFO.authUrl) + '" target="_blank" rel="noopener" class="btn sm" style="flex:1;text-align:center;text-decoration:none">① 打开 Google 选择账号登录 →</a>' +
         '<button class="btn ghost sm" id="oauthCopyBtn" style="width:auto">📋 复制链接</button>' +
         '<button class="btn ghost sm" id="oauthCancelBtn" style="width:auto">取消</button>' +
-        '</div>'
+        '</div>' +
+        '<a href="' + esc(gateHref(ACCT_INFO.authUrl, ACCT_INFO.loginRunId)) + '" target="_blank" rel="noopener" class="btn sm" style="display:block;text-align:center;text-decoration:none;background:var(--acc);border-color:var(--acc);color:#fff">🪟 独立登录页 · 账号列表已满/换号用这个 →</a>'
       ) : (
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">' +
         '<span style="color:var(--dim2)">⏳ 正在向 Google 获取登录链接，请稍候…</span>' +
@@ -3844,6 +3855,7 @@ input[type=range]{width:130px;accent-color:var(--acc)}
       )) +
       '<div style="font-size:11.5px;color:var(--dim2);line-height:1.6">' +
       '<b>①</b> 点上方蓝色按钮打开 Google 页面（每次点「切换」都会作废旧链接，务必用本次新链接），选择新账号并点「允许」。<br>' +
+      '<b>⚠️</b> 如果 Google 账号选择页已经列满 8 个账号、加不进新号：<b>不要在这里硬点</b>，改点上面黑色「🪟 独立登录页」，在无痕/私密窗口里完成换号（那边是全新的空账号列表）。<br>' +
       '<b>②</b> 授权后 Google 会显示一串 <code>4/0A...</code> 授权码，点页面上的黑色 <b>「复制到剪贴板」</b>。<br>' +
       '<b>③</b> 回到这里把授权码粘贴到下方输入框，点 <b>「确认登录」</b>（无需等待自动跳转）。' +
       '</div>' +

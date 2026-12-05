@@ -40,6 +40,7 @@ import { initWorkbench, openFileInWorkbench, openGitDiffInWorkbench } from './mo
 import { initCouncilRoom, openCouncilRoom, closeCouncilRoom, refreshCouncilList } from './modules/council-room.js';
 import { initProvidersModal } from './modules/providers-modal.js';
 import { initSettings } from './modules/settings.js';
+import { initAccountCenter } from './modules/account-center.js';
 
 let _controllersReady = false;
 let _bootPromise = null;
@@ -79,6 +80,7 @@ export function initControllers() {
   initCouncilRoom();
   initProvidersModal();
   initSettings();
+  initAccountCenter();
   mountStudioUI();
   applyChromeIcons();
   initUiLangToggle();

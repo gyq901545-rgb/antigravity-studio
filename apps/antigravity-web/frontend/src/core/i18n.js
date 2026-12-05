@@ -18,6 +18,7 @@ const ELEMENT_MAP = [
     en: 'Click "Confirm" to apply. Keeps current model/effort and never interrupts active tasks.',
   }],
   ['newBtn', { zh: '+ 新建会话', en: '+ New Chat', onlyIfIn: ['+ 新建会话', '+ New Chat', '新建会话', 'New Chat'] }],
+  ['accountCenterBtn', { zh: '🛡️ 账号中心', en: '🛡️ Account Center' }],
   ['send', { zh: '发送', en: 'Send', onlyIfIn: ['发送', 'Send'] }],
 ];
 
@@ -133,6 +134,10 @@ export function applyStandaloneRelayMode(standalone, hasProviders) {
   const slotWrap = document.getElementById('slotPillWrap');
   if (slotWrap) {
     slotWrap.style.display = isStandalone ? 'none' : '';
+  }
+  const acctCenterBtn = document.getElementById('accountCenterBtn');
+  if (acctCenterBtn) {
+    acctCenterBtn.style.display = isStandalone ? 'none' : '';
   }
 
   if (isStandalone && !hasProviders) {

@@ -44,6 +44,8 @@ _ACP_OBSERVATION_PREVIOUS = {}
 
 _EMAIL_LOG_RE = acp_slots._EMAIL_LOG_RE
 _ANSI_CLEAN_RE = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07|\r")
+# Google 授权码有效期约 10 分钟；留 1 分钟余量，超时后强制换新链接
+_LOGIN_URL_TTL = 540.0
 _OAUTH_URL_RE = re.compile(r"https://accounts\.google\.com/[^\s\"'<>)\]]+")
 _FALLBACK_AUTH_URL_RE = re.compile(
     r"https://[^\s\"'<>)\]]*(?:oauth|accounts\.google|login)[^\s\"'<>)\]]*"
@@ -1167,6 +1169,7 @@ class LoginFlow:
         self.email = ""
         self.error = ""
         self.buf = ""
+        self.started_at = 0.0
 
     def _acp(self):
         if callable(self._acp_getter):
@@ -1189,6 +1192,7 @@ class LoginFlow:
             self.active = False
             self.auth_url = ""
             self.error = ""
+            self.started_at = 0.0
         if proc and proc.poll() is None:
             try:
                 proc.terminate()
@@ -1200,8 +1204,27 @@ class LoginFlow:
                     pass
         self._close_fd(fd)
 
-    def start(self, logout_first=False):
+    def start(self, logout_first=False, force=False):
         with self.start_lock:
+            # 复用仍有效的现有授权链接：重复点击/多入口不再重启进程，
+            # 否则旧链接的 PKCE 立即作废，用户拿到的授权码会被 Google 判为 invalid_grant。
+            with self.lock:
+                reusable = bool(
+                    not force
+                    and not logout_first
+                    and self.active
+                    and not self.done
+                    and self.auth_url
+                    and (time.time() - self.started_at) < _LOGIN_URL_TTL
+                )
+                expires_in = max(0, int(_LOGIN_URL_TTL - (time.time() - self.started_at)))
+            if reusable:
+                # status() 内部会取 self.lock（threading.Lock 不可重入），
+                # 必须在锁外调用，否则两线程互等造成死锁，后续 status/cancel 全部挂起。
+                st = self.status()
+                st["reused"] = True
+                st["expiresIn"] = expires_in
+                return st
             self.cancel()
             acp = self._acp()
             if logout_first and acp is not None and not getattr(acp, "logged_out", False):
@@ -1247,6 +1270,7 @@ class LoginFlow:
                 self.email = ""
                 self.error = ""
                 self.buf = ""
+                self.started_at = time.time()
 
             threading.Thread(
                 target=self._reader, args=(proc, master_fd, rid), daemon=True
@@ -1450,5 +1474,7 @@ class LoginFlow:
             "models": getattr(acp, "models", None) if (done and acp is not None) else None,
             "error": err,
             "outputTail": tail,
+            "expiresIn": (max(0, int(_LOGIN_URL_TTL - (time.time() - self.started_at)))
+                          if active and self.started_at else 0),
             "slotsInfo": get_agy_slots_public(),
         }

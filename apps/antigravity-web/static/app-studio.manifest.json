@@ -1,9 +1,9 @@
 {
   "entry": "frontend/src/boot.js",
-  "file": "static/app-studio.c7c5a0c1.js",
-  "filename": "app-studio.c7c5a0c1.js",
-  "url": "/static/app-studio.c7c5a0c1.js",
-  "hash": "c7c5a0c1",
-  "bytes": 631316,
-  "builtAt": "2026-12-04T17:10:36.692Z"
+  "file": "static/app-studio.fd0ecdc5.js",
+  "filename": "app-studio.fd0ecdc5.js",
+  "url": "/static/app-studio.fd0ecdc5.js",
+  "hash": "fd0ecdc5",
+  "bytes": 730901,
+  "builtAt": "2026-12-05T14:35:29.428Z"
 }

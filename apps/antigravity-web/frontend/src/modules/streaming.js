@@ -3,7 +3,7 @@
  */
 import { qs, getToken, hasToken, hdrs, apiFetch, prefixUrl, ensureAuthCookie } from '../core/api-auth.js';
 import { $, log, inp, hTitle, sendBtn, stopBtn, steerBtn, btwBtn, toast, esc, normTextSig, repaintVisibleLog, fmtN, _fmtElapsed, _fmtThinkSec } from '../core/dom-events.js';
-import { iconSvg } from '../core/icons.js';
+import { iconSvg, thinkIconSvg } from '../core/icons.js';
 import {
   CFG, LIVE_STREAMS, _BG_WATCHERS, _STOPPING_PROMISES,
   session, store, _composeBucketKey, _getComposeBucket, syncSessionComposeBucket, migrateNewComposeToSession,
@@ -533,16 +533,35 @@ export function createToolTimelineEntry(rawTool) {
 }
 
 export function renderThinkLabelHtml(titleText, metaText) {
-  return '<span class="tl-think-ico">' + iconSvg('brain', { size: 13 }) + '</span>' +
+  return '<span class="tl-think-ico">' + thinkIconSvg(CFG.thinkIcon, { size: 15 }) + '</span>' +
     '<span class="tl-think-title">' + esc(titleText || '思考过程') + '</span>' +
-    (metaText ? '<span class="tl-think-meta">' + esc(metaText) + '</span>' : '') +
+    (metaText ? '<span class="tl-think-meta">' + esc(metaText) + '</span>' : '<span class="tl-think-meta" style="display:none"></span>') +
     '<span class="tl-chev">' + iconSvg('chevronRight', { size: 13 }) + '</span>';
+}
+
+function updateThinkLabelInPlace(lblEl, titleText, metaText) {
+  if (!lblEl) return;
+  const tEl = lblEl.querySelector('.tl-think-title');
+  const mEl = lblEl.querySelector('.tl-think-meta');
+  if (!tEl || !mEl) {
+    lblEl.innerHTML = renderThinkLabelHtml(titleText, metaText);
+    return;
+  }
+  tEl.textContent = titleText || '思考过程';
+  if (metaText) {
+    mEl.textContent = metaText;
+    mEl.style.display = '';
+  } else {
+    mEl.textContent = '';
+    mEl.style.display = 'none';
+  }
 }
 
 export function createThinkCapsule(opts) {
   const o = opts || {};
+  const isLive = Boolean(o.thinking || o.title === '思考中');
   const tb = document.createElement('div');
-  tb.className = 'think tl-think' + (o.expanded ? '' : ' collapsed');
+  tb.className = 'think tl-think' + (o.expanded ? '' : ' collapsed') + (isLive ? ' is-thinking' : '');
   tb.dataset.chars = String(o.chars || 0);
   if (o.t0) tb._t0 = o.t0;
   const l = document.createElement('span');
@@ -1368,6 +1387,7 @@ export async function send(){
         const closeCurrentThinkBox = () => {
           if (!thinkBox || thinkBox.dataset.closed === '1') return;
           thinkBox.dataset.closed = '1';
+          thinkBox.classList.remove('is-thinking');
           const dtMs = Math.max(100, Date.now() - (thinkBox._t0 || Date.now()));
           thinkBox._sec = dtMs / 1000;
           thinkTotalMs += dtMs;
@@ -1376,18 +1396,19 @@ export async function send(){
           if (prevL){
             const metaBits = [_fmtThinkSec(thinkBox._sec)];
             if (prevN) metaBits.push(fmtN(prevN) + ' 字');
-            prevL.innerHTML = renderThinkLabelHtml('思考过程', metaBits.join(' · '));
+            updateThinkLabelInPlace(prevL, '思考过程', metaBits.join(' · '));
           }
         };
         const refreshThinkLiveLbl = (tb) => {
           if (!tb || tb.dataset.closed === '1') return;
+          tb.classList.add('is-thinking');
           const l = tb.querySelector('.lbl');
           if (!l) return;
           const curSec = Math.max(0, (Date.now() - (tb._t0 || Date.now())) / 1000);
           const curChars = Number(tb.dataset.chars || 0);
           const metaBits = [_fmtThinkSec(curSec)];
           if (curChars) metaBits.push(fmtN(curChars) + ' 字');
-          l.innerHTML = renderThinkLabelHtml('思考中', metaBits.join(' · '));
+          updateThinkLabelInPlace(l, '思考中', metaBits.join(' · '));
         };
         if (ev.think && CFG.showThinking){
           const needNewThink = !thinkBox || lastStreamKind === 'tool';
@@ -1627,12 +1648,13 @@ export async function send(){
           tb.dataset.closed = '1';
           tb._sec = Math.max(0.1, (Date.now() - (tb._t0 || Date.now())) / 1000);
         }
+        tb.classList.remove('is-thinking');
         const l = tb.querySelector('.lbl');
         const n = Number(tb.dataset.chars || 0);
         const mBits = [];
         if (tb._sec) mBits.push(_fmtThinkSec(tb._sec));
         if (n) mBits.push(fmtN(n) + ' 字');
-        if (l) l.innerHTML = renderThinkLabelHtml('思考过程', mBits.join(' · '));
+        if (l) updateThinkLabelInPlace(l, '思考过程', mBits.join(' · '));
       }
     }
     syncStreamUI();

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="noindex,nofollow">
+<title>独立登录页 · Google 授权</title>
+<style>
+  :root{
+    --bg:#0e1117; --card:#161b24; --card2:#1c232e; --line:#2a3442;
+    --txt:#e8eef7; --dim:#9aa8bb; --acc:#4f8cff; --acc2:#2f6fe0;
+    --ok:#37c07f; --warn:#f0b429; --err:#ff5f6d; --radius:14px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f4f6fa; --card:#ffffff; --card2:#f7f9fc; --line:#dde4ee;
+           --txt:#16202c; --dim:#5d6b7d; }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--txt);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Segoe UI",Roboto,sans-serif;
+    padding:max(18px,env(safe-area-inset-top)) 14px max(28px,env(safe-area-inset-bottom));
+    max-width:760px; margin:0 auto;
+  }
+  h1{font-size:20px;margin:0 0 4px;letter-spacing:.2px}
+  .sub{color:var(--dim);font-size:13.5px;margin:0 0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:0 0 12px}
+  .step{display:flex;gap:12px}
+  .num{
+    flex:0 0 28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-top:2px
+  }
+  .step-body{flex:1;min-width:0}
+  .step h2{font-size:15.5px;margin:0 0 6px;font-weight:650}
+  .step p{margin:0 0 10px;font-size:13.5px;color:var(--dim)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:44px;padding:0 16px;border-radius:11px;border:1px solid var(--line);
+    background:var(--card2);color:var(--txt);font-size:14.5px;font-weight:600;
+    text-decoration:none;cursor:pointer;font-family:inherit;line-height:1.2
+  }
+  .btn:active{transform:scale(.985)}
+  .btn.primary{background:var(--acc);border-color:var(--acc);color:#fff;width:100%}
+  .btn.primary:active{background:var(--acc2)}
+  .btn.ok{background:var(--ok);border-color:var(--ok);color:#04180e;width:100%}
+  .btn.sm{min-height:38px;font-size:13.5px;padding:0 12px;flex:1}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .row>.btn{flex:1 1 auto}
+  .inp{
+    width:100%;min-height:44px;padding:10px 12px;border-radius:11px;
+    border:1px solid var(--line);background:var(--card2);color:var(--txt);
+    font-size:15px;font-family:inherit
+  }
+  .inp:focus{outline:2px solid var(--acc);outline-offset:-1px}
+  .hint{font-size:12.5px;color:var(--dim);line-height:1.55;margin:8px 0 0}
+  .badge{
+    display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;
+    border:1px solid var(--line);color:var(--dim);margin-bottom:8px
+  }
+  .warnbox{
+    border-color:rgba(240,180,41,.45);background:rgba(240,180,41,.08)
+  }
+  .warnbox h2{color:var(--warn)}
+  .qrwrap{display:none;flex-direction:column;align-items:center;gap:8px;margin-top:10px}
+  .qrwrap.on{display:flex}
+  .qrbox{background:#fff;padding:10px;border-radius:12px;line-height:0}
+  .qrbox img{width:190px;height:190px;image-rendering:pixelated}
+  .status{
+    border-radius:12px;padding:11px 13px;font-size:13.5px;margin:12px 0 0;
+    border:1px solid var(--line);background:var(--card2);display:none
+  }
+  .status.on{display:block}
+  .status.err{border-color:rgba(255,95,109,.5);background:rgba(255,95,109,.1);color:#ffb3b9}
+  .status.ok{border-color:rgba(55,192,127,.5);background:rgba(55,192,127,.1);color:#8ee6b7}
+  code{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;word-break:break-all}
+  details{margin-top:10px}
+  summary{cursor:pointer;font-size:13px;color:var(--dim);padding:4px 0}
+  .foot{color:var(--dim);font-size:12px;text-align:center;margin-top:18px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<h1>独立登录页</h1>
+<p class="sub">专用于换 Google 账号：本页与主面板分离，可在无痕/私密窗口打开，不受面板里已满的账号列表影响。</p>
+
+<!-- 无参数兜底 -->
+<div class="card" id="noFlow" style="display:none">
+  <h2 style="font-size:15.5px;margin:0 0 6px">没有收到本次登录链接</h2>
+  <p class="hint" style="margin-bottom:10px">可以直接在这里生成一条新的 Google 登录链接。注意：新链接会作废面板里还没用过的旧链接。</p>
+  <button class="btn primary" id="genBtn">🔄 生成新的 Google 登录链接</button>
+  <div class="status" id="genStatus"></div>
+  <details>
+    <summary>已经有一条链接？手动粘贴</summary>
+    <input class="inp" id="manualUrl" placeholder="粘贴 https://accounts.google.com/o/oauth2/... 授权链接" autocomplete="off" style="margin-top:8px">
+    <div class="row" style="margin-top:10px">
+      <button class="btn sm" id="manualGo">载入这个链接</button>
+    </div>
+  </details>
+</div>
+
+<!-- 主流程 -->
+<div id="flow" style="display:none">
+
+  <div class="card step">
+    <div class="num">1</div>
+    <div class="step-body">
+      <h2>打开 Google 授权</h2>
+      <p>点下面的按钮，选择要登录的账号并点「允许」。授权后用页面给的 <code>4/0A...</code> 授权码回到第 3 步。</p>
+      <div class="status" id="slotInfo" style="margin:0 0 10px"></div>
+      <a class="btn primary" id="openBtn" target="_blank" rel="noopener">打开 Google 选择账号 →</a>
+    </div>
+  </div>
+
+  <div class="card step warnbox">
+    <div class="num" style="background:var(--warn);color:#2a1c00">!</div>
+    <div class="step-body">
+      <h2>账号列表满了（8 个）怎么办</h2>
+      <p>Google 的账号选择页最多列 8 个账号，满了就加不进第 9 个。三个逃生通道，任选其一：</p>
+      <div class="row">
+        <button class="btn sm" id="copyBtn">📋 复制授权链接</button>
+        <button class="btn sm" id="qrBtn">📱 二维码</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn sm" id="copySelfBtn" style="flex:1 1 100%">📎 复制本页链接（到私密/无痕窗口打开本页）</button>
+      </div>
+      <div class="hint" id="batchInfo" style="display:none"></div>
+      <div class="qrwrap" id="qrWrap">
+        <div class="qrbox"><img id="qrImg" alt="授权链接二维码"></div>
+        <div class="hint" style="text-align:center;margin:0">用另一台设备（手机）扫码登录，会话完全独立，不受这台设备账号数限制。</div>
+      </div>
+      <div class="hint">
+        <b>通道 A · 无痕/私密窗口（推荐）</b>：复制上面的链接 → 打开 <b>Safari 私密浏览</b>（或 Chrome 无痕）→ 新建标签 → 粘贴打开。私密窗口是全新的空 cookie，账号列表为空，可正常添加新账号，也能避免与面板共用同一登录状态。<br>
+        <b>通道 B · 指定邮箱直达</b>：在下面填目标邮箱，链接会自动带上 <code>login_hint</code>。<b>要在无痕/私密窗口或另一台设备打开才能真正跳过账号列表</b>；在本机普通窗口，Google 仍会先展示那 8 个账号。<br>
+        <b>通道 C · 另一台设备</b>：点「二维码」，用手机扫码完成授权，把授权码抄回本页第 3 步。
+      </div>
+    </div>
+  </div>
+
+  <div class="card step">
+    <div class="num">2</div>
+    <div class="step-body">
+      <h2>指定邮箱直达（可选）</h2>
+      <p>填了就用这条链接打开，Google 会直接定位到这个账号，不再显示 8 个账号的列表。</p>
+      <input class="inp" id="hintMail" type="email" inputmode="email" placeholder="要登录的邮箱，例如 you@example.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="row" style="margin-top:10px">
+        <a class="btn sm" id="hintOpen" target="_blank" rel="noopener" style="visibility:hidden">用这个邮箱打开 →</a>
+        <button class="btn sm" id="hintCopy">复制带邮箱的链接</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card step">
+    <div class="num">3</div>
+    <div class="step-body">
+      <h2>粘贴授权码，完成登录</h2>
+      <p>授权完成后 Google 会给一串 <code>4/0A...</code> 授权码（也可以粘贴整条回调网址）。</p>
+      <input class="inp" id="codeInp" placeholder="③ 粘贴 4/0A... 授权码或完整回调网址" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="row" style="margin-top:10px">
+        <button class="btn sm" id="pasteBtn">📋 从剪贴板粘贴</button>
+        <button class="btn primary" id="submitBtn" style="width:auto;flex:1">✅ 完成登录</button>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+  <details>
+    <summary>本次链接原始内容（排错用）</summary>
+    <div class="mono" id="rawUrl" style="margin-top:6px;color:var(--dim)"></div>
+  </details>
+</div>
+
+<div class="foot">
+  本页不保存任何账号信息。授权码只提交给面板后端完成一次登录即失效。<br>
+  如果这一步走不通，回面板重新点「切换 Google 账号」生成新链接即可。
+</div>
+
+<script src="./qr-lib.js"></script>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  var qs = new URLSearchParams(location.search);
+  var BASE = location.pathname.replace(/\/static\/oauth-gate\.html$/, '');
+  var originalHref = location.href;
+
+  // 1) 取 token：优先 hash（不进服务器访问日志），其次本标签页 sessionStorage，最后同源 localStorage
+  var token = '';
+  try{
+    var hash = location.hash.replace(/^#/, '');
+    if (hash){
+      var hp = new URLSearchParams(hash);
+      token = hp.get('t') || '';
+      if (token){
+        try{ history.replaceState({}, '', location.pathname + location.search); }catch(e){}
+      }
+    }
+  }catch(e){}
+  try{ if (!token) token = sessionStorage.getItem('agtok') || ''; }catch(e){}
+  try{ if (!token) token = localStorage.getItem('atok') || ''; }catch(e){}
+  // 记住凭据：刷新/前进后退后仍能用（sessionStorage 按标签页隔离，关闭即清）
+  try{ if (token) sessionStorage.setItem('agtok', token); }catch(e){}
+
+  var authUrl = (qs.get('u') || '').trim();
+  var runId = (qs.get('rid') || '').trim();
+  var slotId = (qs.get('slot') || '').trim();
+
+  function setStatus(msg, kind){
+    var el = $('status');
+    if (!el) return;
+    el.className = 'status on' + (kind ? ' ' + kind : '');
+    el.innerHTML = msg;
+  }
+  function escHtml(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+
+  // 2) 在 OAuth 链接上安全追加/替换 login_hint（纯字符串操作，不改动其余参数编码）
+  function withLoginHint(url, mail){
+    if (!mail) return url;
+    var i = url.indexOf('#');
+    var frag = i >= 0 ? url.slice(i) : '';
+    var body = i >= 0 ? url.slice(0, i) : url;
+    body = body.replace(/([?&])login_hint=[^&]*/g, '$1');
+    body = body.replace(/\?&/, '?').replace(/[?&]$/, '');
+    var sep = body.indexOf('?') >= 0 ? '&' : '?';
+    return body + sep + 'login_hint=' + encodeURIComponent(mail) + frag;
+  }
+
+  async function copyText(text, okMsg){
+    try{
+      await navigator.clipboard.writeText(text);
+      setStatus('✅ ' + okMsg, 'ok');
+      return true;
+    }catch(e){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var done = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (done){ setStatus('✅ ' + okMsg, 'ok'); return true; }
+      }catch(e2){}
+      window.prompt('自动复制被浏览器拦截，请手动复制下面的链接：', text);
+      return false;
+    }
+  }
+
+  function renderQr(text){
+    var wrap = $('qrWrap'), img = $('qrImg');
+    if (!wrap || !img) return;
+    if (wrap.classList.contains('on')){ wrap.classList.remove('on'); return; }
+    if (typeof window.QRGen !== 'function'){
+      setStatus('二维码组件未加载，请改用「复制链接」通道。', 'err');
+      return;
+    }
+    try{
+      var qr = window.QRGen(0, 'L');
+      qr.addData(text);
+      qr.make();
+      img.src = qr.createDataURL(3, 2);
+      wrap.classList.add('on');
+    }catch(e){
+      setStatus('二维码生成失败（链接过长）：' + e.message + '。请改用「复制链接」通道。', 'err');
+    }
+  }
+
+  function currentHintedUrl(){
+    var mail = ($('hintMail') && $('hintMail').value || '').trim();
+    return withLoginHint(authUrl, mail);
+  }
+
+  // 3) 无参数兜底
+  if (!authUrl){
+    $('noFlow').style.display = 'block';
+    $('manualGo').onclick = function(){
+      var v = ($('manualUrl').value || '').trim();
+      if (!v){ $('genStatus').className='status on err'; $('genStatus').textContent='请先粘贴授权链接'; return; }
+      var next = location.pathname + '?u=' + encodeURIComponent(v) +
+        (runId ? ('&rid=' + encodeURIComponent(runId)) : '') +
+        (token ? ('#t=' + encodeURIComponent(token)) : '');
+      location.replace(next);
+    };
+    var genBusy = false;
+    $('genBtn').onclick = async function(){
+      if (genBusy) return;
+      var st = $('genStatus');
+      if (!token){
+        st.className = 'status on err';
+        st.innerHTML = '本页没有面板凭据（可能是在私密窗口直接打开的）。请先在面板里点「🪟 独立登录页」，或把面板复制的授权链接黏到下面手动载入。';
+        return;
+      }
+      genBusy = true; $('genBtn').disabled = true;
+      st.className = 'status on'; st.textContent = '⏳ 正在让面板后端启动官方登录…';
+      try{
+        var r = await fetch(BASE + '/api/account/auth', {
+          method:'POST',
+          headers:{ 'content-type':'application/json', 'x-local-token':token },
+          body: JSON.stringify({ methodId:'oauth-personal', logoutFirst:false, slotId: slotId || undefined })
+        });
+        var c = await r.json().catch(function(){ return {}; });
+        var go = function(u, rid, sid){
+          location.replace(location.pathname + '?u=' + encodeURIComponent(u) +
+            '&rid=' + encodeURIComponent(rid || 0) +
+            (sid ? ('&slot=' + encodeURIComponent(sid)) : '') +
+            '#t=' + encodeURIComponent(token));
+        };
+        if (c.authUrl){ go(c.authUrl, c.runId, c.slotId || slotId); return; }
+        if (c.error && !c.active){ throw new Error(c.error); }
+        st.textContent = '⏳ 已启动，正在等待 Google 登录链接（约 2~8 秒）…';
+        var n = 0;
+        var timer = setInterval(async function(){
+          n++;
+          if (n > 20){ clearInterval(timer); st.className='status on err'; st.textContent='❌ 等不到登录链接，请回面板点「切换 Google 账号」重试。'; genBusy=false; $('genBtn').disabled=false; return; }
+          try{
+            var rr = await fetch(BASE + '/api/account/login_status', { headers:{ 'x-local-token':token } });
+            var cc = await rr.json();
+            if (cc.authUrl){ clearInterval(timer); go(cc.authUrl, cc.runId); }
+            else if (!cc.active && cc.error){ clearInterval(timer); st.className='status on err'; st.textContent='❌ ' + cc.error; genBusy=false; $('genBtn').disabled=false; }
+          }catch(e){}
+        }, 1200);
+      }catch(e){
+        st.className='status on err'; st.textContent='❌ ' + e.message;
+        genBusy = false; $('genBtn').disabled = false;
+      }
+    };
+    return;
+  }
+
+  $('flow').style.display = 'block';
+  (function showBatch(){
+    var el = $('batchInfo');
+    if (!el) return;
+    el.style.display = 'block';
+    var html = '<b>本批链接' + (runId ? (' #' + escHtml(runId)) : '') + '</b>：重新生成链接会让之前打开的旧链接立即失效；'
+      + '授权码只能用一次，且必须与<b>当前这批</b>链接配套（约 9 分钟内有效）。';
+    if ((qs.get('regen') || '') === '1'){
+      html += '<br><b style="color:var(--err)">你上一批链接的授权码已作废，请务必用本页新二维码 / 新链接重新授权。</b>';
+    }
+    el.innerHTML = html;
+  })();
+  $('openBtn').href = authUrl;
+  if ($('rawUrl')) $('rawUrl').textContent = authUrl;
+
+  // 直接告知这次登录会写入哪个账号槽（避免误覆盖已有账号）
+  (async function(){
+    var el = $('slotInfo');
+    if (!el || !token) return;
+    try{
+      var r = await fetch(BASE + '/api/account/slots', { headers:{ 'x-local-token':token } });
+      var d = await r.json();
+      var act = slotId || d.activeSlot || '';
+      var cur = (d.slots || []).filter(function(x){ return x.id === act; })[0] || null;
+      var mail = cur && (cur.email || '');
+      var isBg = Boolean(slotId && d.activeSlot && slotId !== d.activeSlot);
+      if (!act){ el.className = 'status on'; el.textContent = '未知当前槽位：登录成功后会写入面板选中的账号槽。'; return; }
+      if (mail){
+        el.className = 'status on err';
+        el.innerHTML = '⚠ <b>本次登录会写入 ' + escHtml(act) + (isBg ? '（后台零打断）' : '') + '，该槽已有账号 ' + escHtml(mail) + '，登录成功后会被替换。</b>';
+      } else {
+        el.className = 'status on ok';
+        el.innerHTML = '✅ 本次登录将写入 <b>' + escHtml(act) + '</b>' + (isBg ? '（后台零打断，不影响当前对话）' : '') + '（空槽，不会覆盖任何已有账号）。';
+      }
+    }catch(e){}
+  })();
+  // 首次加载直接把二维码展开（手机扫码是本页主用途）
+  if (authUrl) renderQr(authUrl);
+
+  // 第 4 步：复制 / 二维码
+  $('copyBtn').onclick = function(){ copyText(authUrl, '已复制授权链接，去 Safari 私密标签页粘贴打开'); };
+  $('qrBtn').onclick = function(){ renderQr(authUrl); };
+  if ($('copySelfBtn')){
+    $('copySelfBtn').onclick = function(){
+      if (!token){
+        setStatus('本页没有凭据：请从面板重新点「独立登录页」进来，或把面板地址后的 ?t= 参数拼上。', 'err');
+        return;
+      }
+      // 即使刷新后 hash 已被清除，也把凭据补回链接，保证无痕窗口能用
+      var selfUrl;
+      if (originalHref.indexOf('#') >= 0 && /(?:^|[#&])t=/.test(originalHref)){
+        selfUrl = originalHref;
+      } else {
+        selfUrl = location.origin + location.pathname + location.search + '#t=' + encodeURIComponent(token);
+      }
+      copyText(selfUrl, '已复制本页链接：打开无痕/私密窗口，粘贴到地址栏即可（凭据只在 # 片段里，不会发到服务器）');
+    };
+  }
+
+  // 指定邮箱直达
+  function syncHint(){
+    var mail = ($('hintMail').value || '').trim();
+    var url = withLoginHint(authUrl, mail);
+    var a = $('hintOpen');
+    if (mail){
+      a.href = url; a.style.visibility = 'visible';
+    } else {
+      a.style.visibility = 'hidden';
+    }
+    return url;
+  }
+  $('hintMail').addEventListener('input', syncHint);
+  $('hintCopy').onclick = function(){
+    var mail = ($('hintMail').value || '').trim();
+    if (!mail){ setStatus('先填要登录的邮箱，再复制链接', 'err'); return; }
+    copyText(withLoginHint(authUrl, mail), '已复制带 login_hint 的链接');
+  };
+
+  // 粘贴授权码
+  $('pasteBtn').onclick = async function(){
+    try{
+      var txt = await navigator.clipboard.readText();
+      if (!txt){ setStatus('剪贴板是空的。先在 Google 页面点「复制到剪贴板」。', 'err'); return; }
+      $('codeInp').value = txt.trim();
+      setStatus('已读入剪贴板内容，确认后点「完成登录」。', 'ok');
+    }catch(e){
+      setStatus('浏览器不允许读剪贴板，请在输入框里长按手动粘贴。', 'err');
+      $('codeInp').focus();
+    }
+  };
+
+  // 提交授权码
+  var busy = false;
+  async function submit(){
+    if (busy) return;
+    var raw = ($('codeInp').value || '').trim();
+    if (!raw){ setStatus('请先粘贴 4/0A... 授权码', 'err'); return; }
+    if (!token){
+      setStatus('本页没有面板凭据（可能是在私密窗口直接打开的）。请把授权码复制回面板第 ③ 步粘贴，或从面板的「独立登录页」按钮重新进入。', 'err');
+      return;
+    }
+    busy = true;
+    $('submitBtn').disabled = true;
+    setStatus('⏳ 正在向 Google 校验授权码并重启 ACP（约 3~10 秒）…', '');
+
+    // 仅由用户显式点击才重生成新链接，绝不静默覆盖正在使用的 PKCE 会话
+    async function manualRegen(){
+      if (!token) return;
+      if (!window.confirm('确认作废当前批次链接 #' + (runId || '?') + ' 并生成一批新链接？旧链接拿到的授权码将立即失效。')) return;
+      setStatus('⏳ 正在作废旧会话并生成新链接…', '');
+      try{
+        var rr = await fetch(BASE + '/api/account/auth', {
+          method:'POST',
+          headers:{ 'content-type':'application/json', 'x-local-token':token },
+          body: JSON.stringify({ methodId:'oauth-personal', logoutFirst:false, force:true, slotId: slotId || undefined })
+        });
+        var cc = await rr.json().catch(function(){ return {}; });
+        if (cc.authUrl){
+          location.replace(location.pathname + '?u=' + encodeURIComponent(cc.authUrl) +
+            '&rid=' + encodeURIComponent(cc.runId || 0) +
+            ((cc.slotId || slotId) ? ('&slot=' + encodeURIComponent(cc.slotId || slotId)) : '') +
+            '&regen=1' + (token ? ('#t=' + encodeURIComponent(token)) : ''));
+          return;
+        }
+        setStatus('❌ 换新链接失败：' + escHtml(cc.error || '未拿到新链接'), 'err');
+      }catch(e){
+        setStatus('❌ 换新链接失败：' + escHtml(e.message), 'err');
+      }
+    }
+    function showManualRegenBtn(why){
+      setStatus('❌ ' + escHtml(why) + '<br><button type="button" id="manualRegenBtn" class="btn ghost" style="margin-top:8px;width:auto">🔄 作废旧链接并重新生成</button>', 'err');
+      var rb = $('manualRegenBtn');
+      if (rb) rb.onclick = manualRegen;
+    }
+    try{
+      var r = await fetch(BASE + '/api/account/callback', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-local-token': token },
+        body: JSON.stringify({ input: raw, runId: runId ? Number(runId) : 0, slotId: slotId || undefined })
+      });
+      var c = await r.json().catch(function(){ return {}; });
+      if (!r.ok){
+        var em = String(c.error || ('HTTP ' + r.status));
+        if (/invalid_grant|会话已结束|已被新一次点击覆盖|批次号不匹配|登录终端已关闭/.test(em)){
+          showManualRegenBtn(em);
+          return;
+        }
+        setStatus('❌ 登录未完成：' + escHtml(em), 'err');
+        return;
+      }
+      if (c.done && !c.error){
+        var dupNote = (Array.isArray(c.duplicateSlots) && c.duplicateSlots.length)
+          ? ('<br>⚠️ 注意：该邮箱已存在于 ' + escHtml(c.duplicateSlots.map(function(x){return x.id;}).join(', ')) + '。')
+          : '';
+        setStatus('✅ 登录完成' + (c.email ? ('：<b>' + escHtml(c.email) + '</b>') : '') + dupNote +
+          '<br>可以关闭本页，回面板刷新即可。' + (c.verifyUrl ? '<br>⚠️ 该账号还需完成 Google 账号验证，请到账号中心查看。' : ''), 'ok');
+      } else if (c.error){
+        var em2 = String(c.error);
+        if (/invalid_grant|会话已结束|已被新一次点击覆盖|批次号不匹配|登录终端已关闭/.test(em2)){
+          showManualRegenBtn(em2);
+          return;
+        }
+        setStatus('❌ 登录未完成：' + escHtml(em2), 'err');
+      } else {
+        setStatus('⏳ ' + escHtml(c.detail || '已提交，正在校验完成，请稍候…'), '');
+        pollUntilDone();
+      }
+    }catch(e){
+      setStatus('❌ 提交失败：' + escHtml(e.message), 'err');
+    }finally{
+      busy = false;
+      $('submitBtn').disabled = false;
+    }
+  }
+  $('submitBtn').onclick = submit;
+  $('codeInp').addEventListener('keydown', function(e){
+    if (e.key === 'Enter'){ e.preventDefault(); submit(); }
+  });
+
+  function pollUntilDone(){
+    var n = 0;
+    var timer = setInterval(async function(){
+      n++;
+      if (n > 40){ clearInterval(timer); return; }
+      try{
+        var r = await fetch(BASE + '/api/account/login_status' + (slotId ? ('?slotId=' + encodeURIComponent(slotId)) : ''), { headers: { 'x-local-token': token } });
+        var c = await r.json();
+        if (c.done && !c.error){
+          clearInterval(timer);
+          setStatus('✅ 登录完成' + (c.email ? ('：<b>' + escHtml(c.email) + '</b>') : '') + '<br>可以关闭本页，回面板刷新。', 'ok');
+        } else if (!c.active && c.error){
+          clearInterval(timer);
+          setStatus('❌ ' + escHtml(c.error), 'err');
+        }
+      }catch(e){}
+    }, 2500);
+  }
+})();
+</script>
+</body>
+</html>

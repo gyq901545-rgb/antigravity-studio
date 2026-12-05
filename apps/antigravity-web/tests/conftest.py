@@ -7,6 +7,12 @@ import os
 from pathlib import Path
 import tempfile
 
+if os.environ.get("PYTEST_XDIST_WORKER"):
+    raise SystemExit(
+        "Anti-OOM guard: parallel pytest (-n / pytest-xdist) is forbidden on this host "
+        "(3.8G RAM / MemoryMax=1800M). Run pytest strictly serially."
+    )
+
 _ROOT = tempfile.TemporaryDirectory(prefix="agy-pytest-sandbox-")
 atexit.register(_ROOT.cleanup)
 base = Path(_ROOT.name)
@@ -45,6 +51,15 @@ from _frontend_helpers import (  # noqa: E402, F401
     studio_bundle_url,
     studio_entry_source,
 )
+
+
+def pytest_configure(config):
+    num = getattr(config.option, "numprocesses", None)
+    if num not in (None, 0, "0"):
+        raise pytest.UsageError(
+            "Anti-OOM guard: pytest -n / xdist is forbidden on this host (3.8G RAM / MemoryMax=1800M). "
+            "Run pytest strictly serially."
+        )
 
 
 @pytest.fixture(autouse=True)
