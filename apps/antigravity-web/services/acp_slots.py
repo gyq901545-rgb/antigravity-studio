@@ -45,8 +45,8 @@ if _HOST_COUNTRY not in AGY_COUNTRIES:
     _HOST_COUNTRY = "US"
 
 # 仅对 Google/Antigravity 域名走对应地区出口（sing-box 本地精准分流，非 Google 走 direct 不污染节点 IP）
-_DIRECT_LABEL = (os.environ.get("AGY_DIRECT_LABEL") or "🇺🇸 盐湖城本机 (144.225.45.5)").strip()
-_DIRECT_SHORT = (os.environ.get("AGY_DIRECT_SHORT") or "🇺🇸 盐湖城").strip()
+_DIRECT_LABEL = (os.environ.get("AGY_DIRECT_LABEL") or "🇺🇸 本机直连 (Direct)").strip()
+_DIRECT_SHORT = (os.environ.get("AGY_DIRECT_SHORT") or "🇺🇸 本机直连").strip()
 AGY_REGIONS = {
     "direct": {
         "id": "direct",
@@ -58,22 +58,22 @@ AGY_REGIONS = {
     "jp": {
         "id": "jp",
         "country": "JP",
-        "label": "🇯🇵 日本东京 (104.233.167.148)",
+        "label": (os.environ.get("AGY_JP_LABEL") or "🇯🇵 日本出口 (JP Proxy)").strip(),
         "short": "🇯🇵 日本",
         "proxyUrl": (os.environ.get("AGY_PROXY_JP_URL") or "http://127.0.0.1:10809").strip(),
     },
     "us_isp": {
         "id": "us_isp",
         "country": "US",
-        "label": "🇺🇸 美西双ISP (204.202.2.34)",
-        "short": "🇺🇸 双ISP",
+        "label": (os.environ.get("AGY_US_ISP_LABEL") or "🇺🇸 美国 ISP 出口 (US ISP)").strip(),
+        "short": "🇺🇸 美西ISP",
         "proxyUrl": (os.environ.get("AGY_PROXY_US_URL") or os.environ.get("AGY_PROXY_URL") or "http://127.0.0.1:10808").strip(),
     },
     "us_home": {
         "id": "us_home",
         "country": "US",
-        "label": "🏠 美国朋友真家宽 (T-Mobile 5G)",
-        "short": "🏠 美国真家宽",
+        "label": (os.environ.get("AGY_US_HOME_LABEL") or "🏠 美国住宅出口 (US Residential)").strip(),
+        "short": "🏠 美国住宅",
         "proxyUrl": (os.environ.get("AGY_PROXY_US_HOME_URL") or "http://127.0.0.1:10810").strip(),
     },
 }
