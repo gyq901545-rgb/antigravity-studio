@@ -72,9 +72,14 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
   - 15 built-in open-source themes, auto day/night pairing, OKLCH accent slider, and Material You image palette extraction;
   - Lossless original-resolution wallpapers with crisp clear-glass panels, independent bubble/composer colors, adjustable chat avatars, and 5 built-in dock mascots;
   - Publication-grade code blocks, click-to-zoom KaTeX/mhchem math & images, compact micro-timeline tool cards, `edit/write` inline Diff cards, and color-coded session tags.
-- **Production Reliability**:
+- **Multi-Account Center v2 & Cross-Browser OAuth Gate (`oauth-gate.html`)**:
+  - Manage up to **12 isolated account slots** (`MAX_AGY_SLOTS = 12`) with strict country-lock proxy enforcement and AES-256-GCM encrypted vault backup;
+  - **Break Google's ~7-account single-browser login ceiling**: copy the standalone OAuth Gate link into any incognito window, secondary browser, or device, sign in cleanly without browser session collisions, and paste the callback back into Account Center to bind new slots seamlessly;
+  - **Zero-friction switching & anti-ban quota safety**: zero-cooldown slot switching (`cooldownSec = 0` default) and pure manual-only read-only quota refresh (3s debounce, never auto-polling on modal open or slot switch).
+- **Production Reliability & Tablet Ergonomics**:
+  - **Classic UI Switch Confirmation**: built-in confirmation prompt before switching between Studio and Classic UI to prevent accidental mis-taps on tablets (non-destructive, preserves running background tasks);
   - 15-second subagent activity heartbeat keepalive (1h idle / 8h total defaults, configurable to unlimited);
-  - Graceful hot reload (`/api/server/reload` drains active chats and scheduled jobs), region-locked multi-slot proxy protection, and Cloudflare Access JWT verification.
+  - Graceful hot reload (`/api/server/reload` with one-click **Cancel Drain** button), region-locked multi-slot proxy protection, and Cloudflare Access JWT verification.
 
 ### 2. Xiaoguo TPS Telemetry Panel (`apps/xiaoguo-panel`)
 - Offline self-contained with prebuilt `dist/ui/` (zero runtime dependencies, requires only Node.js `>= 22.5`);
@@ -97,6 +102,7 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 | [Bundled MCP Plugins (`docs/mcp-plugins.md`)](./docs/mcp-plugins.md) | `relay-agents` & `ag-toolkit` tools + copy-paste MCP client config |
 | [Configuration & Security (`docs/configuration.md`)](./docs/configuration.md) | Full `.env` table + Cloudflare Access fail-closed JWT setup |
 | [🛡️ Cloud-Isolated Sandbox (`docs/cloud-sandbox.md`)](./docs/cloud-sandbox.md) | Hardened non-root Docker sandbox for Claude / AI Agents (fixed egress IP + zero-port Tunnel) |
+| [🚀 ModelScope Studio Deploy (`deploy/modelscope-studio/README.md`)](./deploy/modelscope-studio/README.md) | One-click Docker SDK template (port 7860, Standalone Relay Mode) for ModelScope Studio (魔搭创空间) |
 | [Interactive Live Demo](https://gyq901545-rgb.github.io/antigravity-studio/demo/) | Try Theme Customizer, Mascots, Council Simulator & Telemetry right in your browser |
 
 ---

@@ -102,6 +102,7 @@
       btn.title = '0.2 秒无损切回只读经典版界面（随时可切回 Studio，不中断后台任务）';
       btn.innerHTML = SVG.history + '<span>经典版</span>';
       btn.onclick = async () => {
+        if (!confirm('确定要切换到经典版界面吗？（不会中断后台任务，可随时切回 Studio）')) return;
         try {
           await fetch('/api/ui/edition', {
             method: 'POST',

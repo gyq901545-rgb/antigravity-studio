@@ -425,7 +425,7 @@ async function doRefreshQuota(slotId) {
     return;
   }
   _state.quotaSnap = data;
-  toast(data.refreshing ? '⏳ 已开始只读查询额度（12s 单槽保护）…' : '当前快照仍在冷却期内，无需重复查询');
+  toast(data.refreshing ? '⏳ 已开始手动只读查询额度（12s 单槽保护）…' : '暂无可刷新的账号或刚刷新过（3s 防抖）');
   render();
 }
 
@@ -611,9 +611,9 @@ function renderPolicyTab() {
   const si = _state.slotsInfo || {};
   return '<div class="ac-policy-grid">' +
     '<div class="ac-panel"><h3>🛡️ 切号与防封策略</h3>' +
-    '<div class="ac-row"><span>切号防连点冷却（秒）</span><input type="number" id="acPolCooldown" class="ac-input" min="0" max="600" value="' + esc(si.cooldownSec ?? 60) + '" style="width:90px"></div>' +
+    '<div class="ac-row"><span>切号防连点冷却（秒）</span><input type="number" id="acPolCooldown" class="ac-input" min="0" max="600" value="' + esc(si.cooldownSec ?? 0) + '" style="width:90px"></div>' +
     '<div class="ac-row"><span>低额度推荐阈值（%）</span><input type="number" id="acPolThresh" class="ac-input" min="1" max="50" value="' + esc(si.lowQuotaThreshold ?? 10) + '" style="width:90px"></div>' +
-    '<label class="ac-row" style="cursor:pointer"><span>切号前活跃任务护栏（防中断生成）</span><input type="checkbox" id="acPolGuard"' + (si.activeWorkGuard !== false ? ' checked' : '') + '></label>' +
+    '<label class="ac-row" style="cursor:pointer"><span>切号前活跃任务护栏（防中断生成）</span><input type="checkbox" id="acPolGuard"' + (si.activeWorkGuard === true ? ' checked' : '') + '></label>' +
     '<label class="ac-row" style="cursor:pointer"><span>默认脱敏显示邮箱</span><input type="checkbox" id="acPolMask"' + (si.maskEmailsDefault ? ' checked' : '') + '></label>' +
     '<button type="button" class="ac-btn primary" id="acPolSave">保存策略</button></div>' +
     '<div class="ac-panel"><h3>🔐 AES-256-GCM 加密金库备份</h3>' +

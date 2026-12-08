@@ -231,9 +231,9 @@ def handle_get(h, ctx, p):
             target_id = active.get("id") or (ctx.get_active_agy_slot() or {}).get("id")
             target = active or next((x for x in snapshot.get("slots", [])
                                      if x.get("id") == target_id), {})
-            if target_id and (force or not target.get("fetchedAt") or target.get("stale")):
+            if target_id and force:
                 try:
-                    snapshot = qd.refresh(slot_id=target_id, manual=force)
+                    snapshot = qd.refresh(slot_id=target_id, manual=True)
                 except TypeError:
                     snapshot = qd.refresh(slot_id=target_id)
             rows = [row for row in snapshot.get("slots", []) if row.get("active")]
@@ -249,7 +249,7 @@ def handle_get(h, ctx, p):
                 "quotas": quotas,
                 "credits": {"remaining": "", "upgradeUrl": ""},
                 "fetchedAt": row.get("fetchedAt") or 0,
-                "rawError": "" if known else (row.get("error") or "额度查询已排队、账号未登录或暂无可用快照"),
+                "rawError": "" if known else (row.get("error") or "暂无额度快照（已关闭自动刷新，请点击刷新手动查询）"),
                 "refreshing": is_refreshing,
                 "status": row_status,
                 "queryGen": int(snapshot.get("queryGen") or 0),
@@ -464,8 +464,8 @@ def handle_post(h, ctx, p):
                     "countryAlert": target_alert,
                     "slotsInfo": ctx.get_agy_slots_public(),
                 })
-            # Active-Work Guard: prevent cutting off streaming chats unless explicitly forced
-            if data["activeSlot"] != slot_id and data.get("activeWorkGuard", True) and not force:
+            # Active-Work Guard: off by default; when explicitly enabled, prevent cutting off streaming chats unless forced
+            if data["activeSlot"] != slot_id and data.get("activeWorkGuard", False) and not force:
                 active_runs = 0
                 try:
                     with ctx.ACP.active_lock:

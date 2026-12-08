@@ -72,9 +72,14 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
   - 内置 15 套开源护眼主题、日夜双绑定、OKLCH 强调色、Material You 传图取色；
   - 原画无损壁纸 + 清晰透明玻璃板、聊天气泡/输入框独立配色、聊天头像大小调节、5 款内置透明趴框桌宠 + 自定义立绘；
   - 印刷级代码块、KaTeX/mhchem 公式与配图全屏放大、微时间轴折叠工具卡、`edit/write` Diff 高亮卡、自定义会话标签色标。
-- **长任务与工程稳定性**：
+- **多账号中心 v2 & 跨浏览器独立 OAuth 登录页（`oauth-gate.html`）**：
+  - 最多管理 **12 个独立隔离槽位**（`MAX_AGY_SLOTS = 12`），严格单槽位国家硬锁 + AES-256-GCM 加密金库备份；
+  - **突破谷歌单浏览器 7 账号上限**：登满 7 个谷歌号后，可直接复制独立 OAuth 登录链接到任意其他浏览器、无痕窗口或另一台设备完成授权，再复制回调链接粘回账号中心，即可轻松继续绑定更多槽位；
+  - **丝滑切号与防封手动查额**：切号默认零冷却（`cooldownSec = 0`），额度总览改为纯手动刷新（3 秒防抖，打开面板或切号时不自动轮询官方接口）。
+- **防误触交互与长任务稳定性**：
+  - **切回经典版弹窗确认**：点击「经典版」按钮时弹出二次确认框（确认/取消），彻底防止平板浏览时误触切换（且切换无损、不中断后台任务）；
   - 15 秒子智能体活跃心跳保活（默认 1 小时静默超时 / 8 小时总上限，支持设为无限）；
-  - 平滑热重载（`/api/server/reload` 在途任务与定时任务自动排空）、多槽位锁区代理防护与 Cloudflare Access JWT 源站验签。
+  - 平滑热重载（`/api/server/reload` 支持排队任务一键 **「取消排空」**）、多槽位锁区代理防护与 Cloudflare Access JWT 源站验签。
 
 ### 2. Xiaoguo TPS 性能遥测看板 (`apps/xiaoguo-panel`)
 - 离线自包含（内置预构建 `dist/ui/`，仅需 Node `>= 22.5` 即可运行，无需 `npm install`）；
@@ -97,6 +102,7 @@ Inference supported by [bf16.ai](https://bf16.ai) (1M-context uncensored LLM API
 | [MCP 插件手册 (`docs/mcp-plugins.md`)](./docs/mcp-plugins.md) | `relay-agents` 与 `ag-toolkit` 工具清单及一键接入配置 |
 | [配置与公网安全指南 (`docs/configuration.md`)](./docs/configuration.md) | 全部环境变量参数表 + Cloudflare Access 源站 JWT 验签指南 |
 | [🛡️ Claude / AI 云端隔离沙箱模板 (`docs/cloud-sandbox.md`)](./docs/cloud-sandbox.md) | 非 root 硬隔离 Docker 沙箱（降权/限额/固定出口 IP/Cloudflare Tunnel 零开端口/可选 Claude Code CLI） |
+| [🚀 魔搭创空间一键部署模板 (`deploy/modelscope-studio/README.md`)](./deploy/modelscope-studio/README.md) | 魔搭创空间 Docker SDK（7860 端口 · Standalone Relay 模式），免 CLI 开箱接入魔搭 / AMD / Cloudflare 免费模型 |
 | [🚀 零门槛在线互动 Demo](https://gyq901545-rgb.github.io/antigravity-studio/demo/) | 免部署直接在浏览器试玩主题装扮、5 款桌宠、议会室模拟与 TPS 看板 |
 
 ---

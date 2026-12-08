@@ -399,7 +399,8 @@ def _default_slots_data():
     return {
         "activeSlot": "slot-1",
         "lastSwitchTs": 0.0,
-        "cooldownSec": 60,
+        "cooldownSec": 0,
+        "activeWorkGuard": False,
         "slots": [
             {"id": "slot-1", "name": "槽位 1 · 美国主力 A", "appDataDir": "antigravity-cli", "lockedCountry": "US", "region": _default_region_for_country("US")},
             {"id": "slot-2", "name": "槽位 2 · 美国主力 B", "appDataDir": "antigravity-cli-slot2", "lockedCountry": "US", "region": _default_region_for_country("US")},
@@ -481,9 +482,9 @@ def load_agy_slots():
         out = {
             "activeSlot": active_id,
             "lastSwitchTs": float(data.get("lastSwitchTs") or 0.0),
-            "cooldownSec": max(0, min(600, int(data.get("cooldownSec") if data.get("cooldownSec") is not None else 60))),
+            "cooldownSec": max(0, min(600, int(data.get("cooldownSec") if data.get("cooldownSec") is not None else 0))),
             "lowQuotaThreshold": low_thresh,
-            "activeWorkGuard": bool(data.get("activeWorkGuard") if data.get("activeWorkGuard") is not None else True),
+            "activeWorkGuard": bool(data.get("activeWorkGuard") if data.get("activeWorkGuard") is not None else False),
             "maskEmailsDefault": bool(data.get("maskEmailsDefault") or False),
             "slots": clean_slots,
         }
@@ -576,7 +577,7 @@ def get_agy_slots_public():
         "cooldownLeft": left,
         "maxSlots": MAX_AGY_SLOTS,
         "lowQuotaThreshold": data.get("lowQuotaThreshold", 10),
-        "activeWorkGuard": bool(data.get("activeWorkGuard", True)),
+        "activeWorkGuard": bool(data.get("activeWorkGuard", False)),
         "maskEmailsDefault": bool(data.get("maskEmailsDefault", False)),
         "countries": list(AGY_COUNTRIES.values()),
         "regions": avail_regions,

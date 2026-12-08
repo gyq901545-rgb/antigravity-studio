@@ -34,7 +34,7 @@ window.AGAccountQuota = {create({headers}) {
   @media(max-width:470px){#accountQuotaDialog .aq-grid{grid-template-columns:1fr}#accountQuotaDialog .aq-body{padding:12px 16px}#accountQuotaDialog .aq-head{padding:12px 16px}#accountQuotaDialog .aq-toolbar select{max-width:180px}#accountQuotaDialog .aq-ring{width:118px;flex-basis:118px}}
   `;document.head.append(style);
   const dialog=document.createElement('dialog');dialog.id='accountQuotaDialog';dialog.setAttribute('aria-labelledby','aqTitle');
-  dialog.innerHTML='<div class="aq-head"><h2 id="aqTitle">账号额度总览</h2><button id="aqClose" aria-label="关闭账号额度总览">关闭</button></div><div class="aq-body"><div class="aq-toolbar"><label>模型组 <select id="aqGroup" aria-label="选择额度模型组"></select></label><button id="aqRefresh">刷新全部</button></div><p class="aq-note">圆环表示剩余额度，账号之间不合并。只读查询，不切换账号、不发送模型消息。过期快照会标注；每个账号至少间隔3分钟查询一次。</p><div id="aqMessage" role="status" aria-live="polite"></div><div class="aq-grid" id="aqGrid"></div></div>';
+  dialog.innerHTML='<div class="aq-head"><h2 id="aqTitle">账号额度总览</h2><button id="aqClose" aria-label="关闭账号额度总览">关闭</button></div><div class="aq-body"><div class="aq-toolbar"><label>模型组 <select id="aqGroup" aria-label="选择额度模型组"></select></label><button id="aqRefresh">刷新全部</button></div><p class="aq-note">圆环表示剩余额度，账号之间不合并。只读查询，不切换账号、不发送模型消息。已关闭自动刷新，仅在你手动点击刷新按钮时才查询官方；过期快照会标注更新时间。</p><div id="aqMessage" role="status" aria-live="polite"></div><div class="aq-grid" id="aqGrid"></div></div>';
   document.body.append(dialog);
   const $=id=>dialog.querySelector('#'+id);
   let timer=null,epoch=0,inflight=false,data=null,lastFocus=null;
@@ -74,27 +74,27 @@ window.AGAccountQuota = {create({headers}) {
       $('aqGrid').append(card);
     }
     $('aqRefresh').disabled=!!d.refreshing;
-    $('aqMessage').textContent=d.refreshing?'正在逐个查询（当前账号优先），先完成的账号先显示；关闭面板不会中断已提交的只读查询。':(d.slots||[]).length+'个账号 · '+(d.slots||[]).filter(s=>s.fetchedAt).length+'个已有快照 · 非连续实时监控';
+    $('aqMessage').textContent=d.refreshing?'正在逐个查询（当前账号优先），先完成的账号先显示；关闭面板不会中断已提交的只读查询。':(d.slots||[]).length+'个账号 · '+(d.slots||[]).filter(s=>s.fetchedAt).length+'个已有快照 · 纯手动刷新模式';
   }
   function schedule(){clearTimeout(timer);if(dialog.open&&!document.hidden&&data&&data.refreshing)timer=setTimeout(()=>load(false),1500);}
   async function request(url,options={}){
     const r=await fetch(url,{...options,headers:{...headers(),...(options.method?{'Content-Type':'application/json'}:{})},cache:'no-store',signal:AbortSignal.timeout(12000)});
     const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||(r.status===404?'后台尚未加载账号总览，请等待空闲加载':'查询失败：HTTP '+r.status));return d;
   }
-  async function load(auto){
-    if(inflight||!dialog.open)return;inflight=true;const e=epoch;let shouldRefresh=false;
-    try{const d=await request('/api/quota/accounts');if(e!==epoch)return;render(d);shouldRefresh=auto&&!d.refreshing&&(d.slots||[]).some(s=>s.loggedIn&&s.status!=='blocked'&&(!s.fetchedAt||s.stale)&&!s.retryAfter);}
+  async function load(){
+    if(inflight||!dialog.open)return;inflight=true;const e=epoch;
+    try{const d=await request('/api/quota/accounts');if(e!==epoch)return;render(d);}
     catch(err){if(e===epoch)$('aqMessage').textContent=err.message;}
-    finally{inflight=false;if(e===epoch){if(shouldRefresh)refresh();else schedule();}else if(dialog.open)load(true);}
+    finally{inflight=false;if(e===epoch)schedule();else if(dialog.open)load();}
   }
   async function refresh(slot){
     if(inflight||!dialog.open)return;inflight=true;clearTimeout(timer);const e=epoch;$('aqRefresh').disabled=true;$('aqMessage').textContent='提交只读额度查询…';
-    try{const d=await request('/api/quota/accounts/refresh',{method:'POST',body:JSON.stringify(slot?{slot}:{})});if(e!==epoch)return;render(d);if(!d.refreshing){const targetSlot=slot?(d.slots||[]).find(x=>x.id===slot):null;const waitSec=targetSlot&&typeof targetSlot.manualRetryAfter==='number'?targetSlot.manualRetryAfter:Math.min(...(d.slots||[]).filter(x=>x.loggedIn&&x.status!=='blocked'&&typeof x.manualRetryAfter==='number'&&x.manualRetryAfter>0).map(x=>x.manualRetryAfter),0);$('aqMessage').textContent=waitSec>0?('手动刷新防抖冷却中，请约 '+waitSec+' 秒后再试（自动刷新间隔 3分钟）；请查看各账号更新时间。'):'快照已是近期查询结果，3分钟内不重复请求官方；请查看各账号更新时间。';}}
+    try{const d=await request('/api/quota/accounts/refresh',{method:'POST',body:JSON.stringify(slot?{slot}:{})});if(e!==epoch)return;render(d);if(!d.refreshing){const targetSlot=slot?(d.slots||[]).find(x=>x.id===slot):null;const waitSec=targetSlot&&typeof targetSlot.manualRetryAfter==='number'?targetSlot.manualRetryAfter:Math.min(...(d.slots||[]).filter(x=>x.loggedIn&&x.status!=='blocked'&&typeof x.manualRetryAfter==='number'&&x.manualRetryAfter>0).map(x=>x.manualRetryAfter),0);$('aqMessage').textContent=waitSec>0?('手动刷新防抖中，请约 '+waitSec+' 秒后再试；请查看各账号更新时间。'):'暂无可刷新的已登录账号（请检查登录状态或出口保护）。';}}
     catch(err){if(e===epoch){$('aqMessage').textContent=err.message;$('aqRefresh').disabled=false;}}
-    finally{inflight=false;if(e===epoch)schedule();else if(dialog.open)load(true);}
+    finally{inflight=false;if(e===epoch)schedule();else if(dialog.open)load();}
   }
   function open(){
-    if(dialog.open)return;lastFocus=document.activeElement;epoch++;dialog.showModal();$('aqMessage').textContent='读取账号快照…';load(true);
+    if(dialog.open)return;lastFocus=document.activeElement;epoch++;dialog.showModal();$('aqMessage').textContent='读取本地账号快照…';load();
   }
   $('aqGroup').onchange=()=>{if(data)render(data);};
   $('aqRefresh').onclick=()=>refresh();$('aqClose').onclick=()=>dialog.close();

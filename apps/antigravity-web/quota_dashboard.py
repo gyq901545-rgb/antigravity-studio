@@ -104,7 +104,7 @@ def parse_usage(raw):
 
 class QuotaDashboard:
     cooldown = 180
-    manual_cooldown = 35
+    manual_cooldown = 3
     query_timeout_sec = 12.0
 
     def __init__(self, state, slots, query, clock=time.time):

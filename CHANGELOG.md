@@ -2,6 +2,17 @@
 
 All notable changes to **Antigravity Studio** are documented in this file.
 
+## [v1.2.0] - 2026-12-07
+
+### Highlights & Reliability Improvements
+- **Classic UI Switch Confirmation Dialog (`studio-ui.js`)**: Added an explicit confirmation prompt (`confirm`) before switching from Studio to Classic UI, preventing accidental mis-taps on tablets and touchscreens while keeping switching non-destructive.
+- **Cross-Browser Multi-Account OAuth Flow & Zero-Friction Slot Switching**:
+  - Highlighted and refined Account Center v2 + standalone `oauth-gate.html` copy-link / callback-paste workflow to bypass Google's ~7-account single-browser limit across up to **12 isolated account slots** (`MAX_AGY_SLOTS = 12`).
+  - Defaulted slot-switch cooldown to `0s` and `activeWorkGuard` to `false` (opt-in) with automatic force retry so switching slots never stalls on stale guards.
+- **Pure Manual-Only Quota Refresh (Anti-Ban Hardening)**: Stopped automatic background/on-open quota polling in `account-quota.js`, `status-bar.js`, and `routes/admin_quota.py`; lowered manual refresh debounce to `3s` in `quota_dashboard.py` so users only query official endpoints when explicitly clicking Refresh.
+- **Hot-Reload Cancel Drain Button**: Added a one-click **Cancel Drain (`取消排空`)** button and click-again force-reload option when `/api/server/reload` queues behind active tasks.
+- **ModelScope Studio (`创空间`) Docker Template (`deploy/modelscope-studio/`)**: Added a port-7860 Standalone Relay Mode Dockerfile and deployment guide for one-click hosting on ModelScope Studio.
+
 ## [v1.1.0] - 2026-12-05
 
 ### New Features & Visual Upgrades

@@ -289,18 +289,26 @@ export function renderSlotCapsule(slotsInfo) {
   });
 }
 
-export async function quickSwitchAccountSlot(slotId) {
+export async function quickSwitchAccountSlot(slotId, force = false) {
   if (_slotSwitching || !slotId) return;
   _slotSwitching = true;
   const btn = $('slotPillBtn');
   if (btn) btn.classList.add('busy');
   try {
-    const r = await fetch('/api/account/slots/switch', {
+    let r = await fetch('/api/account/slots/switch', {
       method: 'POST',
       headers: hdrs(),
-      body: JSON.stringify({ slotId, force: false }),
+      body: JSON.stringify({ slotId, force: !!force }),
     });
-    const c = await r.json().catch(() => ({}));
+    let c = await r.json().catch(() => ({}));
+    if (!force && ((r.status === 409 && c.code === 'ACTIVE_WORK_GUARD') || r.status === 429)) {
+      r = await fetch('/api/account/slots/switch', {
+        method: 'POST',
+        headers: hdrs(),
+        body: JSON.stringify({ slotId, force: true }),
+      });
+      c = await r.json().catch(() => ({}));
+    }
     if (r.status === 409) {
       toast(c.error || '目标槽位存在国家/代理硬锁冲突，已阻止切换');
       if (c.slotsInfo) {
@@ -326,7 +334,7 @@ export async function quickSwitchAccountSlot(slotId) {
     if (Array.isArray(c.models)) fillModels(c.models);
     renderAcctCard();
     renderSlotCapsule(c.slotsInfo);
-    try { loadQuota(true); } catch (_) {}
+    try { loadQuota(false); } catch (_) {}
     toast('已切换至 ' + (c.slotName || slotId));
     if (_slotPopover) _slotPopover.close();
   } catch (err) {
@@ -717,22 +725,47 @@ export async function triggerSafeWebReload(btn, opts){
   }catch(e){}
   if (btn) btn.textContent = '重启中 0s…';
   toast('正在请求重启 Web 服务…');
+  const isForceRetry = Boolean((opts && opts.force) || (btn && btn.dataset && btn.dataset.reloadQueued === '1'));
   try{
     const reloadResp = await fetch('/api/server/reload', {
-      method:'POST', headers:hdrs(), body:'{}',
+      method:'POST', headers:hdrs(), body: isForceRetry ? JSON.stringify({force: true}) : '{}',
       signal:AbortSignal.timeout(10000)
     });
     const reloadData = await reloadResp.json().catch(() => ({}));
     if (!reloadResp.ok || reloadData.error){
-      if (btn){ btn.disabled = false; btn.textContent = defaultLabel; }
+      if (btn){ btn.disabled = false; btn.textContent = defaultLabel; delete btn.dataset.reloadQueued; }
       toast('重启失败：' + (reloadData.error || reloadResp.status));
       return;
     }
     if (reloadResp.status === 202 || reloadData.queued){
-      if (btn){ btn.disabled=false; btn.textContent='后台排队中'; }
-      toast('已排队，等待 '+(reloadData.activeCount||1)+' 个后台任务结束后加载；不会强制中断。');
+      if (btn){
+        btn.disabled = false;
+        btn.textContent = '后台排队中';
+        btn.dataset.reloadQueued = '1';
+        btn.title = '再次点击可立即强制重启';
+        const host = btn.parentElement;
+        if (host && !host.querySelector('.reload-cancel-drain-btn')) {
+          const cBtn = document.createElement('button');
+          cBtn.type = 'button';
+          cBtn.className = 'reload-cancel-drain-btn';
+          cBtn.textContent = '取消排空';
+          cBtn.style.cssText = 'margin-left:6px;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:transparent;color:inherit;font-size:12px;cursor:pointer';
+          cBtn.onclick = async () => {
+            try {
+              await fetch('/api/server/reload', { method:'POST', headers:hdrs(), body: JSON.stringify({cancel: true}) });
+              delete btn.dataset.reloadQueued;
+              btn.textContent = defaultLabel;
+              cBtn.remove();
+              toast('已取消重载排空，恢复正常对话');
+            } catch (err) { toast('取消排空失败：' + (err && err.message || err)); }
+          };
+          host.appendChild(cBtn);
+        }
+      }
+      toast('已排队等待 '+(reloadData.activeCount||1)+' 个任务（20s 超时自动恢复；再次点击按钮可立即强启，或点「取消排空」）');
       return;
     } else {
+      if (btn && btn.dataset) delete btn.dataset.reloadQueued;
       toast('正在重启 Web 服务（冷启动约 5~25s），恢复后会自动刷新…');
     }
   }catch(e){

@@ -776,8 +776,8 @@ export function mountAccountSlotsAndLogin(opts) {
     }
     const slots = (info && info.slots) || [];
     const regions = (info && info.regions) || [
-      {id:'direct', country:'US', countryLabel:'🇺🇸 美国', label:'🇺🇸 盐湖城本机 (144.225.45.5)'},
-      {id:'jp', country:'JP', countryLabel:'🇯🇵 日本', label:'🇯🇵 日本东京 (104.233.167.148)'}
+      {id:'direct', country:'US', countryLabel:'🇺🇸 美国', label:'🇺🇸 本机直连 (Direct)'},
+      {id:'jp', country:'JP', countryLabel:'🇯🇵 日本', label:'🇯🇵 日本出口 (JP Proxy)'}
     ];
     syncGlobalCountryAlert(info && info.activeAlert);
     const activeObj = slots.find(x => x.active) || slots[0];
